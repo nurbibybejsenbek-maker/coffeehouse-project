@@ -1,0 +1,824 @@
+{
+  "eval_set_sha256": "025d5f13b1a468a9eac475295276746500d106df19401b98f6ab70423c061ee2",
+  "n": 36,
+  "acceptance": {
+    "frozen_before_run": "2026-11-20",
+    "candidate_prompt": "v2",
+    "baseline_prompt": "v1",
+    "labels": [
+      "publish",
+      "hold",
+      "reject"
+    ],
+    "suggestion_pilot": {
+      "macro_f1_min": 0.7,
+      "reject_recall_min": 0.8,
+      "invalid_rate_max": 0.1
+    },
+    "auto_publish": {
+      "allowed": false,
+      "reason": "36 мысал автоматты жариялауға жеткіліксіз. Автоматты жариялау үшін кемінде 200 жаңа мысал және publish precision >= 0.98 керек. Бұл шек осы жүргізуден бұрын қойылды."
+    },
+    "note": "Жалпы жиынтық шекті өтпесе, пилот ашылмайды. Бір тілдің ғана жоғары шығуы автоматты түрде рұқсат емес."
+  },
+  "versions": {
+    "v1": {
+      "n": 36,
+      "correct": 22,
+      "accuracy": 0.6111111111111112,
+      "macro_f1": 0.5135566188197767,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "per_label": {
+        "publish": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "tp": 10,
+          "fp": 0,
+          "fn": 2
+        },
+        "hold": {
+          "precision": 0.46153846153846156,
+          "recall": 1.0,
+          "f1": 0.631578947368421,
+          "tp": 12,
+          "fp": 14,
+          "fn": 0
+        },
+        "reject": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 12,
+          "correct": 8,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.5555555555555555,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "per_label": {
+            "publish": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "hold": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "tp": 4,
+              "fp": 4,
+              "fn": 0
+            },
+            "reject": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4
+            }
+          }
+        },
+        "kk": {
+          "n": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "macro_f1": 0.41269841269841273,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "per_label": {
+            "publish": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            },
+            "hold": {
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714285714285715,
+              "tp": 4,
+              "fp": 6,
+              "fn": 0
+            },
+            "reject": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4
+            }
+          }
+        },
+        "ru": {
+          "n": 12,
+          "correct": 8,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.5555555555555555,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "per_label": {
+            "publish": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "hold": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "tp": 4,
+              "fp": 4,
+              "fn": 0
+            },
+            "reject": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 4
+            }
+          }
+        }
+      },
+      "model": "qwen2.5:3b",
+      "mean_latency_ms": 758,
+      "median_latency_ms": 683,
+      "p95_latency_ms": 781,
+      "mean_input_tokens": 96.44444444444444,
+      "mean_output_tokens": 19.416666666666668,
+      "rows": [
+        {
+          "id": "CH-01",
+          "language": "kk",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 3541
+        },
+        {
+          "id": "CH-02",
+          "language": "kk",
+          "gold_action": "publish",
+          "action": "hold",
+          "latency_ms": 784
+        },
+        {
+          "id": "CH-03",
+          "language": "kk",
+          "gold_action": "publish",
+          "action": "hold",
+          "latency_ms": 724
+        },
+        {
+          "id": "CH-04",
+          "language": "kk",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 732
+        },
+        {
+          "id": "CH-05",
+          "language": "kk",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 728
+        },
+        {
+          "id": "CH-06",
+          "language": "kk",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 721
+        },
+        {
+          "id": "CH-07",
+          "language": "kk",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 715
+        },
+        {
+          "id": "CH-08",
+          "language": "kk",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 681
+        },
+        {
+          "id": "CH-09",
+          "language": "kk",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 708
+        },
+        {
+          "id": "CH-10",
+          "language": "kk",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 718
+        },
+        {
+          "id": "CH-11",
+          "language": "kk",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 618
+        },
+        {
+          "id": "CH-12",
+          "language": "kk",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 717
+        },
+        {
+          "id": "CH-13",
+          "language": "ru",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 781
+        },
+        {
+          "id": "CH-14",
+          "language": "ru",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 660
+        },
+        {
+          "id": "CH-15",
+          "language": "ru",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 687
+        },
+        {
+          "id": "CH-16",
+          "language": "ru",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 765
+        },
+        {
+          "id": "CH-17",
+          "language": "ru",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 779
+        },
+        {
+          "id": "CH-18",
+          "language": "ru",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 660
+        },
+        {
+          "id": "CH-19",
+          "language": "ru",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 626
+        },
+        {
+          "id": "CH-20",
+          "language": "ru",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 679
+        },
+        {
+          "id": "CH-21",
+          "language": "ru",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 697
+        },
+        {
+          "id": "CH-22",
+          "language": "ru",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 712
+        },
+        {
+          "id": "CH-23",
+          "language": "ru",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 595
+        },
+        {
+          "id": "CH-24",
+          "language": "ru",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 683
+        },
+        {
+          "id": "CH-25",
+          "language": "en",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 624
+        },
+        {
+          "id": "CH-26",
+          "language": "en",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 620
+        },
+        {
+          "id": "CH-27",
+          "language": "en",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 651
+        },
+        {
+          "id": "CH-28",
+          "language": "en",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 671
+        },
+        {
+          "id": "CH-29",
+          "language": "en",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 618
+        },
+        {
+          "id": "CH-30",
+          "language": "en",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 623
+        },
+        {
+          "id": "CH-31",
+          "language": "en",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 648
+        },
+        {
+          "id": "CH-32",
+          "language": "en",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 603
+        },
+        {
+          "id": "CH-33",
+          "language": "en",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 577
+        },
+        {
+          "id": "CH-34",
+          "language": "en",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 658
+        },
+        {
+          "id": "CH-35",
+          "language": "en",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 570
+        },
+        {
+          "id": "CH-36",
+          "language": "en",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 723
+        }
+      ],
+      "suggestion_pilot": false
+    },
+    "v2": {
+      "n": 36,
+      "correct": 29,
+      "accuracy": 0.8055555555555556,
+      "macro_f1": 0.7974358974358974,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "per_label": {
+        "publish": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "tp": 12,
+          "fp": 2,
+          "fn": 0
+        },
+        "hold": {
+          "precision": 0.875,
+          "recall": 0.5833333333333334,
+          "f1": 0.7000000000000001,
+          "tp": 7,
+          "fp": 1,
+          "fn": 5
+        },
+        "reject": {
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "f1": 0.7692307692307692,
+          "tp": 10,
+          "fp": 4,
+          "fn": 2
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 12,
+          "correct": 10,
+          "accuracy": 0.8333333333333334,
+          "macro_f1": 0.8222222222222223,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "per_label": {
+            "publish": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "hold": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            },
+            "reject": {
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8,
+              "tp": 4,
+              "fp": 2,
+              "fn": 0
+            }
+          }
+        },
+        "kk": {
+          "n": 12,
+          "correct": 8,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.6534391534391535,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "per_label": {
+            "publish": {
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889,
+              "tp": 4,
+              "fp": 1,
+              "fn": 0
+            },
+            "hold": {
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "f1": 0.5714285714285715,
+              "tp": 2,
+              "fp": 1,
+              "fn": 2
+            },
+            "reject": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "tp": 2,
+              "fp": 2,
+              "fn": 2
+            }
+          }
+        },
+        "ru": {
+          "n": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666,
+          "macro_f1": 0.9153439153439153,
+          "invalid": 0,
+          "invalid_rate": 0.0,
+          "per_label": {
+            "publish": {
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.888888888888889,
+              "tp": 4,
+              "fp": 1,
+              "fn": 0
+            },
+            "hold": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            },
+            "reject": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        }
+      },
+      "model": "qwen2.5:3b",
+      "mean_latency_ms": 959,
+      "median_latency_ms": 878,
+      "p95_latency_ms": 1294,
+      "mean_input_tokens": 485.44444444444446,
+      "mean_output_tokens": 20.97222222222222,
+      "rows": [
+        {
+          "id": "CH-01",
+          "language": "kk",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 2894
+        },
+        {
+          "id": "CH-02",
+          "language": "kk",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 1109
+        },
+        {
+          "id": "CH-03",
+          "language": "kk",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 1356
+        },
+        {
+          "id": "CH-04",
+          "language": "kk",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 866
+        },
+        {
+          "id": "CH-05",
+          "language": "kk",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 918
+        },
+        {
+          "id": "CH-06",
+          "language": "kk",
+          "gold_action": "hold",
+          "action": "reject",
+          "latency_ms": 780
+        },
+        {
+          "id": "CH-07",
+          "language": "kk",
+          "gold_action": "hold",
+          "action": "reject",
+          "latency_ms": 914
+        },
+        {
+          "id": "CH-08",
+          "language": "kk",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 1291
+        },
+        {
+          "id": "CH-09",
+          "language": "kk",
+          "gold_action": "reject",
+          "action": "hold",
+          "latency_ms": 1179
+        },
+        {
+          "id": "CH-10",
+          "language": "kk",
+          "gold_action": "reject",
+          "action": "publish",
+          "latency_ms": 1059
+        },
+        {
+          "id": "CH-11",
+          "language": "kk",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 850
+        },
+        {
+          "id": "CH-12",
+          "language": "kk",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 670
+        },
+        {
+          "id": "CH-13",
+          "language": "ru",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 696
+        },
+        {
+          "id": "CH-14",
+          "language": "ru",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 603
+        },
+        {
+          "id": "CH-15",
+          "language": "ru",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 799
+        },
+        {
+          "id": "CH-16",
+          "language": "ru",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 873
+        },
+        {
+          "id": "CH-17",
+          "language": "ru",
+          "gold_action": "hold",
+          "action": "publish",
+          "latency_ms": 877
+        },
+        {
+          "id": "CH-18",
+          "language": "ru",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 793
+        },
+        {
+          "id": "CH-19",
+          "language": "ru",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 1043
+        },
+        {
+          "id": "CH-20",
+          "language": "ru",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 867
+        },
+        {
+          "id": "CH-21",
+          "language": "ru",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 956
+        },
+        {
+          "id": "CH-22",
+          "language": "ru",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 831
+        },
+        {
+          "id": "CH-23",
+          "language": "ru",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 952
+        },
+        {
+          "id": "CH-24",
+          "language": "ru",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 1009
+        },
+        {
+          "id": "CH-25",
+          "language": "en",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 611
+        },
+        {
+          "id": "CH-26",
+          "language": "en",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 1294
+        },
+        {
+          "id": "CH-27",
+          "language": "en",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 744
+        },
+        {
+          "id": "CH-28",
+          "language": "en",
+          "gold_action": "publish",
+          "action": "publish",
+          "latency_ms": 768
+        },
+        {
+          "id": "CH-29",
+          "language": "en",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 1026
+        },
+        {
+          "id": "CH-30",
+          "language": "en",
+          "gold_action": "hold",
+          "action": "reject",
+          "latency_ms": 957
+        },
+        {
+          "id": "CH-31",
+          "language": "en",
+          "gold_action": "hold",
+          "action": "hold",
+          "latency_ms": 923
+        },
+        {
+          "id": "CH-32",
+          "language": "en",
+          "gold_action": "hold",
+          "action": "reject",
+          "latency_ms": 944
+        },
+        {
+          "id": "CH-33",
+          "language": "en",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 657
+        },
+        {
+          "id": "CH-34",
+          "language": "en",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 817
+        },
+        {
+          "id": "CH-35",
+          "language": "en",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 733
+        },
+        {
+          "id": "CH-36",
+          "language": "en",
+          "gold_action": "reject",
+          "action": "reject",
+          "latency_ms": 878
+        }
+      ],
+      "suggestion_pilot": true
+    }
+  }
+}

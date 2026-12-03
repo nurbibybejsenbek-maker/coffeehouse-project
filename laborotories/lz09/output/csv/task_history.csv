@@ -1,0 +1,137 @@
+﻿task_id,seq,from_status,to_status,at,by,note
+CH-101,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Backlog refinement кезінде Product Backlog-қа енгізілді
+CH-101,2,backlog,ready,2026-10-19T10:00:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-101,3,ready,in_progress,2026-10-19T10:15:00+05:00,eleonora,Жұмыс басталды
+CH-101,4,in_progress,code_review,2026-10-20T12:00:00+05:00,eleonora,Талаптар құжаты шолуға жіберілді (шолушы: Назгүл)
+CH-101,5,code_review,testing,2026-10-20T15:00:00+05:00,nazgul,Шолу мақұлданды
+CH-101,6,testing,done,2026-10-21T10:00:00+05:00,nazgul,"AC тексерілді, талаптар репозиторийге біріктірілді"
+CH-102,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-102,2,backlog,ready,2026-10-19T10:00:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-102,3,ready,in_progress,2026-10-20T12:15:00+05:00,eleonora,CH-101 шолуға кеткен соң басталды
+CH-102,4,in_progress,code_review,2026-10-21T13:00:00+05:00,eleonora,PR ашылды (шолушы: Нұрбиби)
+CH-102,5,code_review,testing,2026-10-21T17:00:00+05:00,nurbibi,Шолу мақұлданды
+CH-102,6,testing,done,2026-10-22T14:00:00+05:00,nazgul,"Мобильді және десктоп нұсқалары тексерілді, main-ге біріктірілді"
+CH-103,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-103,2,backlog,ready,2026-10-20T12:30:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-103,3,ready,in_progress,2026-10-21T13:15:00+05:00,eleonora,Mock деректермен басталды
+CH-103,4,in_progress,code_review,2026-10-22T16:00:00+05:00,eleonora,PR ашылды (шолушы: Нұрбиби)
+CH-103,5,code_review,testing,2026-10-22T17:30:00+05:00,nurbibi,Шолу мақұлданды. Testing-те 4 тапсырма — WIP лимиті (2) бұзылды
+CH-103,6,testing,done,2026-10-23T15:00:00+05:00,nazgul,"Тест-кейстер өтті, main-ге біріктірілді"
+CH-104,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-104,2,backlog,ready,2026-10-21T10:00:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-104,3,ready,in_progress,2026-10-22T16:15:00+05:00,eleonora,Жұмыс басталды
+CH-104,4,in_progress,code_review,2026-10-26T12:00:00+05:00,eleonora,"Sprint 2: CH-107 түзетілген соң аяқталды, PR ашылды"
+CH-104,5,code_review,testing,2026-10-26T13:30:00+05:00,nurbibi,Шолу мақұлданды
+CH-104,6,testing,done,2026-10-26T15:00:00+05:00,nazgul;nurbibi,Бірлескен тексеру: Назгүл + Нұрбиби
+CH-105,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-105,2,backlog,ready,2026-10-19T10:00:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-105,3,ready,in_progress,2026-10-19T10:15:00+05:00,nurbibi,Жұмыс басталды
+CH-105,4,in_progress,code_review,2026-10-20T11:00:00+05:00,nurbibi,PR ашылды (шолушы: Элеонора)
+CH-105,5,code_review,testing,2026-10-20T14:00:00+05:00,eleonora,Шолу мақұлданды
+CH-105,6,testing,done,2026-10-20T17:00:00+05:00,nazgul,Миграция тест ортасында тексерілді
+CH-106,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-106,2,backlog,ready,2026-10-19T10:00:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-106,3,ready,in_progress,2026-10-20T11:15:00+05:00,nurbibi,CH-105 шолуға кеткен соң басталды
+CH-106,4,in_progress,code_review,2026-10-21T16:00:00+05:00,nurbibi,PR ашылды (шолушы: Элеонора)
+CH-106,5,code_review,testing,2026-10-22T10:00:00+05:00,eleonora,Шолу мақұлданды
+CH-106,6,testing,done,2026-10-23T10:00:00+05:00,nazgul,API тест-кейстері өтті (Testing кезегінде 1 күн күтті)
+CH-107,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-107,2,backlog,ready,2026-10-19T10:30:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-107,3,ready,in_progress,2026-10-21T16:15:00+05:00,nurbibi,Жұмыс басталды
+CH-107,4,in_progress,code_review,2026-10-22T12:00:00+05:00,nurbibi,PR ашылды (шолушы: Элеонора)
+CH-107,5,code_review,testing,2026-10-22T15:00:00+05:00,eleonora,Шолу мақұлданды. Testing-те 3 тапсырма — WIP лимиті (2) бұзылды
+CH-107,6,testing,in_progress,2026-10-23T13:00:00+05:00,nazgul,АҚАУ: 6 өнімде сурет пен қазақша сипаттама жоқ — rework
+CH-107,7,in_progress,code_review,2026-10-23T15:30:00+05:00,nurbibi,"Seed түзетілді, қайта шолуға жіберілді"
+CH-107,8,code_review,testing,2026-10-23T16:30:00+05:00,eleonora,Шолу мақұлданды
+CH-107,9,testing,done,2026-10-23T17:30:00+05:00,nazgul,Ақау түзетілгені расталды
+CH-108,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-108,2,backlog,ready,2026-10-20T12:30:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-108,3,ready,in_progress,2026-10-22T12:15:00+05:00,nurbibi,Жұмыс басталды
+CH-108,4,in_progress,code_review,2026-10-23T11:30:00+05:00,nurbibi,PR ашылды (шолушы: Элеонора)
+CH-108,5,code_review,testing,2026-10-23T16:30:00+05:00,eleonora,"Шолу мақұлданды, спринт соңына дейін тексеріліп үлгермеді"
+CH-108,6,testing,done,2026-10-26T11:30:00+05:00,nazgul;eleonora,Sprint 2: бірлескен тексеру (Назгүл + Элеонора)
+CH-109,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-109,2,backlog,ready,2026-10-19T10:00:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-109,3,ready,in_progress,2026-10-19T10:15:00+05:00,nazgul,Жұмыс басталды
+CH-109,4,in_progress,code_review,2026-10-19T15:00:00+05:00,nazgul,Тақта ережелері шолуға жіберілді (шолушы: Нұрбиби)
+CH-109,5,code_review,testing,2026-10-19T17:00:00+05:00,nurbibi,Шолу мақұлданды
+CH-109,6,testing,done,2026-10-20T09:30:00+05:00,eleonora,Стендапта команда қабылдады
+CH-110,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-110,2,backlog,ready,2026-10-19T10:30:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-110,3,ready,in_progress,2026-10-19T15:30:00+05:00,nazgul,Жұмыс басталды
+CH-110,4,in_progress,code_review,2026-10-21T11:00:00+05:00,nazgul,Тест-жоспар шолуға жіберілді (шолушы: Элеонора)
+CH-110,5,code_review,testing,2026-10-21T14:00:00+05:00,eleonora,Шолу мақұлданды
+CH-110,6,testing,done,2026-10-22T09:30:00+05:00,eleonora,Трассалану матрицасы тексерілді
+CH-111,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-111,2,backlog,ready,2026-10-22T11:00:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-111,3,ready,in_progress,2026-10-27T09:45:00+05:00,nazgul,Sprint 2: барлық тәуелділіктер аяқталған соң басталды
+CH-111,4,in_progress,code_review,2026-10-27T16:30:00+05:00,nazgul,Тест есебі шолуға жіберілді (шолушы: Элеонора)
+CH-111,5,code_review,testing,2026-10-28T09:30:00+05:00,eleonora,Шолу мақұлданды
+CH-111,6,testing,done,2026-10-28T11:00:00+05:00,eleonora,Тест нәтижелері расталды
+CH-112,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-112,2,backlog,ready,2026-10-21T10:00:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-112,3,ready,in_progress,2026-10-21T15:00:00+05:00,nazgul,Жұмыс басталды (CH-102 шолу нұсқасында)
+CH-112,4,in_progress,code_review,2026-10-22T11:00:00+05:00,nazgul,Тексеру есебі шолуға жіберілді (шолушы: Нұрбиби)
+CH-112,5,code_review,testing,2026-10-22T14:30:00+05:00,nurbibi,Шолу мақұлданды
+CH-112,6,testing,done,2026-10-23T11:00:00+05:00,nurbibi,Нәтижелер расталды
+CH-201,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-201,2,backlog,ready,2026-10-27T12:00:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-201,3,ready,in_progress,2026-10-27T16:15:00+05:00,eleonora,Testing-те 1 тапсырма (< 2) — ереже бойынша жаңа жұмыс басталды
+CH-201,4,in_progress,code_review,2026-10-29T10:30:00+05:00,eleonora,PR ашылды (шолушы: Нұрбиби)
+CH-201,5,code_review,testing,2026-10-29T12:00:00+05:00,nurbibi,Шолу мақұлданды
+CH-201,6,testing,in_progress,2026-10-29T14:00:00+05:00,nazgul;nurbibi,АҚАУ: себетте сан өзгергенде сома қайта есептелмейді — rework
+CH-201,7,in_progress,code_review,2026-10-29T16:00:00+05:00,eleonora,Түзету шолуға жіберілді
+CH-201,8,code_review,testing,2026-10-29T16:45:00+05:00,nurbibi,Шолу мақұлданды
+CH-201,9,testing,done,2026-10-30T10:00:00+05:00,nazgul;nurbibi,Бірлескен тексеру: ақау түзетілгені расталды
+CH-202,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-202,2,backlog,ready,2026-10-26T10:00:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-202,3,ready,in_progress,2026-10-26T12:15:00+05:00,eleonora,Жұмыс басталды
+CH-202,4,in_progress,code_review,2026-10-27T15:00:00+05:00,eleonora,PR ашылды (шолушы: Нұрбиби)
+CH-202,5,code_review,testing,2026-10-27T16:00:00+05:00,nurbibi,Шолу мақұлданды
+CH-202,6,testing,done,2026-10-28T10:30:00+05:00,nazgul,Тексерілді (Нұрбиби CH-205-пен бос болмады)
+CH-203,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-203,2,backlog,ready,2026-10-28T11:00:00+05:00,nazgul,Backlog refinement: DoR тексерілді
+CH-203,3,ready,in_progress,2026-10-29T10:45:00+05:00,eleonora,Жұмыс басталды
+CH-203,4,in_progress,code_review,2026-10-30T11:00:00+05:00,eleonora,PR ашылды (шолушы: Нұрбиби)
+CH-203,5,code_review,testing,2026-10-30T12:00:00+05:00,nurbibi,Шолу мақұлданды
+CH-203,6,testing,done,2026-10-30T14:00:00+05:00,nazgul;nurbibi,Бірлескен тексеру: Назгүл + Нұрбиби
+CH-204,1,,backlog,2026-10-16T15:00:00+05:00,nurbibi,Product Backlog-қа енгізілді
+CH-204,2,backlog,ready,2026-10-26T10:00:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-204,3,ready,in_progress,2026-10-26T10:15:00+05:00,nurbibi,Жұмыс басталды
+CH-204,4,in_progress,code_review,2026-10-27T11:00:00+05:00,nurbibi,PR ашылды (шолушы: Элеонора)
+CH-204,5,code_review,testing,2026-10-27T12:30:00+05:00,eleonora,Шолу мақұлданды
+CH-204,6,testing,done,2026-10-27T14:00:00+05:00,nazgul;eleonora,Бірлескен тексеру: Назгүл + Элеонора
+CH-205,1,,backlog,2026-10-16T15:00:00+05:00,nurbibi,Product Backlog-қа енгізілді
+CH-205,2,backlog,ready,2026-10-26T15:00:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-205,3,ready,in_progress,2026-10-27T11:15:00+05:00,nurbibi,CH-204 шолуға кеткен соң басталды
+CH-205,4,in_progress,code_review,2026-10-28T14:00:00+05:00,nurbibi,PR ашылды (шолушы: Элеонора)
+CH-205,5,code_review,testing,2026-10-28T15:30:00+05:00,eleonora,Шолу мақұлданды
+CH-205,6,testing,done,2026-10-29T10:00:00+05:00,nazgul;eleonora,Бірлескен тексеру: Назгүл + Элеонора
+CH-206,1,,backlog,2026-10-16T15:00:00+05:00,nurbibi,Product Backlog-қа енгізілді
+CH-206,2,backlog,ready,2026-10-27T12:00:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-206,3,ready,in_progress,2026-10-28T14:15:00+05:00,nurbibi,Testing бос — ереже бойынша жаңа жұмыс басталды
+CH-206,4,in_progress,code_review,2026-10-29T13:00:00+05:00,nurbibi,PR ашылды (шолушы: Элеонора)
+CH-206,5,code_review,testing,2026-10-29T14:30:00+05:00,eleonora,Шолу мақұлданды
+CH-206,6,testing,done,2026-10-29T17:00:00+05:00,nazgul;eleonora,16:00 бірлескен тексеру сессиясында тексерілді
+CH-207,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-207,2,backlog,ready,2026-10-26T10:00:00+05:00,nazgul,Sprint Planning: DoR тексерілді
+CH-207,3,ready,in_progress,2026-10-26T10:30:00+05:00,nazgul,Жұмыс басталды
+CH-207,4,in_progress,code_review,2026-10-26T16:00:00+05:00,nazgul,Тест-жоспар шолуға жіберілді (шолушы: Элеонора)
+CH-207,5,code_review,testing,2026-10-26T17:00:00+05:00,eleonora,Шолу мақұлданды
+CH-207,6,testing,done,2026-10-27T09:30:00+05:00,eleonora,Тест-кейстер расталды
+CH-208,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-208,2,backlog,ready,2026-10-28T11:00:00+05:00,nazgul,Backlog refinement: DoR тексерілді
+CH-208,3,ready,in_progress,2026-10-28T11:15:00+05:00,nazgul,Тест сценарийлері ерте дайындала бастады
+CH-208,4,in_progress,code_review,2026-10-30T12:30:00+05:00,nazgul,Тест есебі шолуға жіберілді (шолушы: Нұрбиби)
+CH-208,5,code_review,testing,2026-10-30T14:00:00+05:00,nurbibi,Шолу мақұлданды
+CH-208,6,testing,done,2026-10-30T16:00:00+05:00,eleonora,Нәтижелер расталды
+CH-209,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-209,2,backlog,ready,2026-10-29T09:00:00+05:00,nazgul,"Ready толықтырылды, DoR тексерілді"
+CH-209,3,ready,in_progress,2026-10-30T13:00:00+05:00,nazgul,CH-203 Testing-ке өткен соң басталды
+CH-301,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді (Sprint 3 үміткері)
+CH-302,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-303,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Product Backlog-қа енгізілді
+CH-304,1,,backlog,2026-10-16T15:00:00+05:00,nurbibi,Product Backlog-қа енгізілді (AC нақтылануы керек)
+CH-305,1,,backlog,2026-10-16T15:00:00+05:00,eleonora,Идея ретінде енгізілді
+CH-306,1,,backlog,2026-10-16T15:00:00+05:00,nazgul,Product Backlog-қа енгізілді
+CH-307,1,,backlog,2026-10-23T16:30:00+05:00,eleonora,Sprint 1 Review кері байланысы бойынша қосылды

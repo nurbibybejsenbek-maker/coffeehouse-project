@@ -1,0 +1,4369 @@
+{
+  "method": {
+    "cycle_time": "Cycle Time = t(алғаш Done) − t(алғаш In Progress); күнтізбелік уақыт, күнмен (сағат / 24).",
+    "throughput": "Throughput = спринт терезесінде [басы; соңы] Done күйіне жеткен тапсырмалар саны.",
+    "p85": "P85 — nearest-rank әдісі: k = ⌈0,85 · n⌉, өсу ретімен сұрыпталған Cycle Time қатарының k-шы мәні. Салыстыру үшін сызықтық интерполяция (Excel PERCENTILE.INC) мәні де беріледі.",
+    "wip": "WIP = In Progress + Code Review + Testing. Күн соңындағы мән 18:00-дегі сурет бойынша; жұмыс уақыты бойынша орташа — 09:00–18:00 аралығындағы 15 минуттық үлгілердің орташасы.",
+    "age": "Work Item Age = өлшеу сәті − алғаш In Progress уақыты (аяқталмаған тапсырмалар үшін).",
+    "cfd": "CFD — спринт басындағы және әр жұмыс күнінің 18:00 кезіндегі әр бағандағы тапсырмалар саны (спринт ауқымындағы тапсырмалар бойынша).",
+    "bottleneck": "Тар орын: In Progress, Code Review, Testing кезеңдерінің ішінен шың жүктемесінің WIP лимитіне қатынасы (peak / WIP) ең үлкен кезең; тең болса — күн соңындағы орташа жүктеме / WIP."
+  },
+  "sprints": {
+    "1": {
+      "id": 1,
+      "name": "Sprint 1",
+      "goal": "CoffeeHouse веб-сайтының негізгі құрылымын, мәзірді көрсету және өнімдер туралы ақпаратты ұсыну функционалдарын әзірлеу.",
+      "start": "2026-10-19T09:00:00+05:00",
+      "end": "2026-10-23T18:00:00+05:00",
+      "days": [
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23"
+      ],
+      "scope": [
+        "CH-101",
+        "CH-102",
+        "CH-103",
+        "CH-104",
+        "CH-105",
+        "CH-106",
+        "CH-107",
+        "CH-108",
+        "CH-109",
+        "CH-110",
+        "CH-111",
+        "CH-112"
+      ],
+      "scope_count": 12,
+      "carry_over": [],
+      "tasks": [
+        {
+          "id": "CH-101",
+          "title": "Функционалдық талаптар және Acceptance Criteria (мәзір, өнім)",
+          "assignee": "eleonora",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-19T10:15:00+05:00",
+          "done": "2026-10-21T10:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 47.75,
+          "cycle_time_days": 1.9895833333333333,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-102",
+          "title": "UI/UX: басты бет макеті, навигация және футер",
+          "assignee": "eleonora",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-20T12:15:00+05:00",
+          "done": "2026-10-22T14:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 49.75,
+          "cycle_time_days": 2.0729166666666665,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-103",
+          "title": "Мәзір беті: санаттар, іздеу және сүзгі",
+          "assignee": "eleonora",
+          "priority": "Жоғары",
+          "story_points": 5,
+          "carried_over": false,
+          "start": "2026-10-21T13:15:00+05:00",
+          "done": "2026-10-23T15:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 49.75,
+          "cycle_time_days": 2.0729166666666665,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-104",
+          "title": "Өнім карточкасы және өнімнің толық беті",
+          "assignee": "eleonora",
+          "priority": "Орташа",
+          "story_points": 5,
+          "carried_over": false,
+          "start": "2026-10-22T16:15:00+05:00",
+          "done": "2026-10-26T15:00:00+05:00",
+          "completed_in_sprint": false,
+          "status_end": "in_progress",
+          "started_in_sprint": true,
+          "cycle_time_hours": null,
+          "cycle_time_days": null,
+          "age_end_hours": 25.75,
+          "age_end_days": 1.0729166666666667
+        },
+        {
+          "id": "CH-105",
+          "title": "Жүйелік архитектура және ДБ сызбасы (Category, MenuItem)",
+          "assignee": "nurbibi",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-19T10:15:00+05:00",
+          "done": "2026-10-20T17:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 30.75,
+          "cycle_time_days": 1.28125,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-106",
+          "title": "Мәзір API: GET /api/menu (санат және іздеу сүзгісі)",
+          "assignee": "nurbibi",
+          "priority": "Жоғары",
+          "story_points": 5,
+          "carried_over": false,
+          "start": "2026-10-20T11:15:00+05:00",
+          "done": "2026-10-23T10:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 70.75,
+          "cycle_time_days": 2.9479166666666665,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-107",
+          "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+          "assignee": "nurbibi",
+          "priority": "Орташа",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-21T16:15:00+05:00",
+          "done": "2026-10-23T17:30:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 49.25,
+          "cycle_time_days": 2.0520833333333335,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-108",
+          "title": "Тапсырма тарихын жүргізу (event log, CSV экспорт)",
+          "assignee": "nurbibi",
+          "priority": "Төмен",
+          "story_points": 2,
+          "carried_over": false,
+          "start": "2026-10-22T12:15:00+05:00",
+          "done": "2026-10-26T11:30:00+05:00",
+          "completed_in_sprint": false,
+          "status_end": "testing",
+          "started_in_sprint": true,
+          "cycle_time_hours": null,
+          "cycle_time_days": null,
+          "age_end_hours": 29.75,
+          "age_end_days": 1.2395833333333333
+        },
+        {
+          "id": "CH-109",
+          "title": "Kanban тақтасын, WIP лимиттерін және DoR/DoD баптау",
+          "assignee": "nazgul",
+          "priority": "Жоғары",
+          "story_points": 2,
+          "carried_over": false,
+          "start": "2026-10-19T10:15:00+05:00",
+          "done": "2026-10-20T09:30:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 23.25,
+          "cycle_time_days": 0.96875,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-110",
+          "title": "Sprint 1 тест-жоспары және тест-кейстер (мәзір, өнім)",
+          "assignee": "nazgul",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-19T15:30:00+05:00",
+          "done": "2026-10-22T09:30:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 66.0,
+          "cycle_time_days": 2.75,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-111",
+          "title": "Мәзір мен өнім беттерінің регрессиялық тестілеуі",
+          "assignee": "nazgul",
+          "priority": "Орташа",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-27T09:45:00+05:00",
+          "done": "2026-10-28T11:00:00+05:00",
+          "completed_in_sprint": false,
+          "status_end": "ready",
+          "started_in_sprint": true,
+          "cycle_time_hours": null,
+          "cycle_time_days": null,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-112",
+          "title": "Бейімделгіш дизайн және қолжетімділік тексерісі",
+          "assignee": "nazgul",
+          "priority": "Орташа",
+          "story_points": 2,
+          "carried_over": false,
+          "start": "2026-10-21T15:00:00+05:00",
+          "done": "2026-10-23T11:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 44.0,
+          "cycle_time_days": 1.8333333333333333,
+          "age_end_hours": null,
+          "age_end_days": null
+        }
+      ],
+      "completed": [
+        "CH-101",
+        "CH-102",
+        "CH-103",
+        "CH-105",
+        "CH-106",
+        "CH-107",
+        "CH-109",
+        "CH-110",
+        "CH-112"
+      ],
+      "not_completed": [
+        {
+          "id": "CH-104",
+          "status": "in_progress"
+        },
+        {
+          "id": "CH-108",
+          "status": "testing"
+        },
+        {
+          "id": "CH-111",
+          "status": "ready"
+        }
+      ],
+      "throughput": 9,
+      "throughput_per_day": [
+        {
+          "date": "2026-10-19",
+          "label": "Дс 19.10",
+          "count": 0,
+          "cumulative": 0,
+          "ids": []
+        },
+        {
+          "date": "2026-10-20",
+          "label": "Сс 20.10",
+          "count": 2,
+          "cumulative": 2,
+          "ids": [
+            "CH-105",
+            "CH-109"
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "label": "Ср 21.10",
+          "count": 1,
+          "cumulative": 3,
+          "ids": [
+            "CH-101"
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "label": "Бс 22.10",
+          "count": 2,
+          "cumulative": 5,
+          "ids": [
+            "CH-102",
+            "CH-110"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "label": "Жм 23.10",
+          "count": 4,
+          "cumulative": 9,
+          "ids": [
+            "CH-103",
+            "CH-106",
+            "CH-107",
+            "CH-112"
+          ]
+        }
+      ],
+      "throughput_avg_per_day": 1.8,
+      "completion_pct": 75.0,
+      "sp_scope": 39,
+      "sp_done": 29,
+      "sp_completion_pct": 74.35897435897436,
+      "cycle_time": {
+        "n": 9,
+        "avg_days": 1.9965277777777777,
+        "median_days": 2.0520833333333335,
+        "p85_days": 2.75,
+        "p85_rank": 8,
+        "p85_linear_days": 2.6145833333333335,
+        "min_days": 0.96875,
+        "max_days": 2.9479166666666665,
+        "values": [
+          {
+            "id": "CH-109",
+            "hours": 23.25,
+            "days": 0.96875
+          },
+          {
+            "id": "CH-105",
+            "hours": 30.75,
+            "days": 1.28125
+          },
+          {
+            "id": "CH-112",
+            "hours": 44.0,
+            "days": 1.8333333333333333
+          },
+          {
+            "id": "CH-101",
+            "hours": 47.75,
+            "days": 1.9895833333333333
+          },
+          {
+            "id": "CH-107",
+            "hours": 49.25,
+            "days": 2.0520833333333335
+          },
+          {
+            "id": "CH-102",
+            "hours": 49.75,
+            "days": 2.0729166666666665
+          },
+          {
+            "id": "CH-103",
+            "hours": 49.75,
+            "days": 2.0729166666666665
+          },
+          {
+            "id": "CH-110",
+            "hours": 66.0,
+            "days": 2.75
+          },
+          {
+            "id": "CH-106",
+            "hours": 70.75,
+            "days": 2.9479166666666665
+          }
+        ]
+      },
+      "cycle_time_new": {
+        "n": 9,
+        "avg_days": 1.9965277777777777,
+        "median_days": 2.0520833333333335,
+        "p85_days": 2.75,
+        "p85_rank": 8,
+        "p85_linear_days": 2.6145833333333335,
+        "min_days": 0.96875,
+        "max_days": 2.9479166666666665,
+        "values": [
+          {
+            "id": "CH-109",
+            "hours": 23.25,
+            "days": 0.96875
+          },
+          {
+            "id": "CH-105",
+            "hours": 30.75,
+            "days": 1.28125
+          },
+          {
+            "id": "CH-112",
+            "hours": 44.0,
+            "days": 1.8333333333333333
+          },
+          {
+            "id": "CH-101",
+            "hours": 47.75,
+            "days": 1.9895833333333333
+          },
+          {
+            "id": "CH-107",
+            "hours": 49.25,
+            "days": 2.0520833333333335
+          },
+          {
+            "id": "CH-102",
+            "hours": 49.75,
+            "days": 2.0729166666666665
+          },
+          {
+            "id": "CH-103",
+            "hours": 49.75,
+            "days": 2.0729166666666665
+          },
+          {
+            "id": "CH-110",
+            "hours": 66.0,
+            "days": 2.75
+          },
+          {
+            "id": "CH-106",
+            "hours": 70.75,
+            "days": 2.9479166666666665
+          }
+        ]
+      },
+      "cfd": [
+        {
+          "t": "2026-10-19T09:00:00+05:00",
+          "label": "Басы",
+          "counts": {
+            "backlog": 12,
+            "ready": 0,
+            "in_progress": 0,
+            "code_review": 0,
+            "testing": 0,
+            "done": 0
+          }
+        },
+        {
+          "t": "2026-10-19T18:00:00+05:00",
+          "label": "Дс 19.10",
+          "counts": {
+            "backlog": 5,
+            "ready": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1,
+            "done": 0
+          }
+        },
+        {
+          "t": "2026-10-20T18:00:00+05:00",
+          "label": "Сс 20.10",
+          "counts": {
+            "backlog": 3,
+            "ready": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1,
+            "done": 2
+          }
+        },
+        {
+          "t": "2026-10-21T18:00:00+05:00",
+          "label": "Ср 21.10",
+          "counts": {
+            "backlog": 1,
+            "ready": 2,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 2,
+            "done": 3
+          }
+        },
+        {
+          "t": "2026-10-22T18:00:00+05:00",
+          "label": "Бс 22.10",
+          "counts": {
+            "backlog": 0,
+            "ready": 1,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 4,
+            "done": 5
+          }
+        },
+        {
+          "t": "2026-10-23T18:00:00+05:00",
+          "label": "Жм 23.10",
+          "counts": {
+            "backlog": 0,
+            "ready": 1,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 1,
+            "done": 9
+          }
+        }
+      ],
+      "wip": {
+        "eod": [
+          {
+            "label": "Дс 19.10",
+            "value": 4
+          },
+          {
+            "label": "Сс 20.10",
+            "value": 4
+          },
+          {
+            "label": "Ср 21.10",
+            "value": 6
+          },
+          {
+            "label": "Бс 22.10",
+            "value": 6
+          },
+          {
+            "label": "Жм 23.10",
+            "value": 2
+          }
+        ],
+        "avg_eod": 4.4,
+        "tw_avg": 4.15,
+        "peak": 6,
+        "limit_total": 7,
+        "hourly": [
+          {
+            "t": "2026-10-19T09:00:00+05:00",
+            "label": "Дс 19.10 09:00",
+            "wip": 0,
+            "in_progress": 0,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-19T10:00:00+05:00",
+            "label": "Дс 19.10 10:00",
+            "wip": 0,
+            "in_progress": 0,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-19T11:00:00+05:00",
+            "label": "Дс 19.10 11:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-19T12:00:00+05:00",
+            "label": "Дс 19.10 12:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-19T13:00:00+05:00",
+            "label": "Дс 19.10 13:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-19T14:00:00+05:00",
+            "label": "Дс 19.10 14:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-19T15:00:00+05:00",
+            "label": "Дс 19.10 15:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-19T16:00:00+05:00",
+            "label": "Дс 19.10 16:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-19T17:00:00+05:00",
+            "label": "Дс 19.10 17:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-19T18:00:00+05:00",
+            "label": "Дс 19.10 18:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-20T09:00:00+05:00",
+            "label": "Сс 20.10 09:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-20T10:00:00+05:00",
+            "label": "Сс 20.10 10:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-20T11:00:00+05:00",
+            "label": "Сс 20.10 11:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-20T12:00:00+05:00",
+            "label": "Сс 20.10 12:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 2,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-20T13:00:00+05:00",
+            "label": "Сс 20.10 13:00",
+            "wip": 5,
+            "in_progress": 3,
+            "code_review": 2,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-20T14:00:00+05:00",
+            "label": "Сс 20.10 14:00",
+            "wip": 5,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-20T15:00:00+05:00",
+            "label": "Сс 20.10 15:00",
+            "wip": 5,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-20T16:00:00+05:00",
+            "label": "Сс 20.10 16:00",
+            "wip": 5,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-20T17:00:00+05:00",
+            "label": "Сс 20.10 17:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-20T18:00:00+05:00",
+            "label": "Сс 20.10 18:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-21T09:00:00+05:00",
+            "label": "Ср 21.10 09:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-21T10:00:00+05:00",
+            "label": "Ср 21.10 10:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-21T11:00:00+05:00",
+            "label": "Ср 21.10 11:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-21T12:00:00+05:00",
+            "label": "Ср 21.10 12:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-21T13:00:00+05:00",
+            "label": "Ср 21.10 13:00",
+            "wip": 3,
+            "in_progress": 1,
+            "code_review": 2,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-21T14:00:00+05:00",
+            "label": "Ср 21.10 14:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-21T15:00:00+05:00",
+            "label": "Ср 21.10 15:00",
+            "wip": 5,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-21T16:00:00+05:00",
+            "label": "Ср 21.10 16:00",
+            "wip": 5,
+            "in_progress": 2,
+            "code_review": 2,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-21T17:00:00+05:00",
+            "label": "Ср 21.10 17:00",
+            "wip": 6,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-21T18:00:00+05:00",
+            "label": "Ср 21.10 18:00",
+            "wip": 6,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-22T09:00:00+05:00",
+            "label": "Бс 22.10 09:00",
+            "wip": 6,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-22T10:00:00+05:00",
+            "label": "Бс 22.10 10:00",
+            "wip": 5,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-22T11:00:00+05:00",
+            "label": "Бс 22.10 11:00",
+            "wip": 5,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-22T12:00:00+05:00",
+            "label": "Бс 22.10 12:00",
+            "wip": 5,
+            "in_progress": 1,
+            "code_review": 2,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-22T13:00:00+05:00",
+            "label": "Бс 22.10 13:00",
+            "wip": 6,
+            "in_progress": 2,
+            "code_review": 2,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-22T14:00:00+05:00",
+            "label": "Бс 22.10 14:00",
+            "wip": 5,
+            "in_progress": 2,
+            "code_review": 2,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-22T15:00:00+05:00",
+            "label": "Бс 22.10 15:00",
+            "wip": 5,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 3
+          },
+          {
+            "t": "2026-10-22T16:00:00+05:00",
+            "label": "Бс 22.10 16:00",
+            "wip": 5,
+            "in_progress": 1,
+            "code_review": 1,
+            "testing": 3
+          },
+          {
+            "t": "2026-10-22T17:00:00+05:00",
+            "label": "Бс 22.10 17:00",
+            "wip": 6,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 3
+          },
+          {
+            "t": "2026-10-22T18:00:00+05:00",
+            "label": "Бс 22.10 18:00",
+            "wip": 6,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 4
+          },
+          {
+            "t": "2026-10-23T09:00:00+05:00",
+            "label": "Жм 23.10 09:00",
+            "wip": 6,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 4
+          },
+          {
+            "t": "2026-10-23T10:00:00+05:00",
+            "label": "Жм 23.10 10:00",
+            "wip": 5,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 3
+          },
+          {
+            "t": "2026-10-23T11:00:00+05:00",
+            "label": "Жм 23.10 11:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-23T12:00:00+05:00",
+            "label": "Жм 23.10 12:00",
+            "wip": 4,
+            "in_progress": 1,
+            "code_review": 1,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-23T13:00:00+05:00",
+            "label": "Жм 23.10 13:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-23T14:00:00+05:00",
+            "label": "Жм 23.10 14:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-23T15:00:00+05:00",
+            "label": "Жм 23.10 15:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-23T16:00:00+05:00",
+            "label": "Жм 23.10 16:00",
+            "wip": 3,
+            "in_progress": 1,
+            "code_review": 2,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-23T17:00:00+05:00",
+            "label": "Жм 23.10 17:00",
+            "wip": 3,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-23T18:00:00+05:00",
+            "label": "Жм 23.10 18:00",
+            "wip": 2,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 1
+          }
+        ]
+      },
+      "testing": {
+        "eod": [
+          {
+            "label": "Дс 19.10",
+            "value": 1
+          },
+          {
+            "label": "Сс 20.10",
+            "value": 1
+          },
+          {
+            "label": "Ср 21.10",
+            "value": 2
+          },
+          {
+            "label": "Бс 22.10",
+            "value": 4
+          },
+          {
+            "label": "Жм 23.10",
+            "value": 1
+          }
+        ],
+        "avg_eod": 1.8,
+        "tw_avg": 1.1,
+        "peak": 4,
+        "violations": 2,
+        "over_limit_hours": 5.0,
+        "avg_time_hours": 18.666666666666668,
+        "avg_review_hours": 4.666666666666667
+      },
+      "column_stats": {
+        "backlog": {
+          "wip_limit": null,
+          "peak": 12,
+          "avg_eod": 1.8,
+          "tw_avg": 2.2222222222222223,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "ready": {
+          "wip_limit": 5,
+          "peak": 5,
+          "avg_eod": 2.0,
+          "tw_avg": 2.55,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "in_progress": {
+          "wip_limit": 3,
+          "peak": 3,
+          "avg_eod": 2.4,
+          "tw_avg": 2.338888888888889,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "code_review": {
+          "wip_limit": 2,
+          "peak": 2,
+          "avg_eod": 0.2,
+          "tw_avg": 0.7111111111111111,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "testing": {
+          "wip_limit": 2,
+          "peak": 4,
+          "avg_eod": 1.8,
+          "tw_avg": 1.1,
+          "violations": 2,
+          "violation_events": [
+            {
+              "t": "2026-10-22T15:00:00+05:00",
+              "task": "CH-107",
+              "count": 3,
+              "limit": 2
+            },
+            {
+              "t": "2026-10-22T17:30:00+05:00",
+              "task": "CH-103",
+              "count": 4,
+              "limit": 2
+            }
+          ],
+          "over_limit_hours": 5.0
+        },
+        "done": {
+          "wip_limit": null,
+          "peak": 9,
+          "avg_eod": 3.8,
+          "tw_avg": 3.077777777777778,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        }
+      },
+      "bottleneck": {
+        "stage": "testing",
+        "peak_ratio": 2.0,
+        "avg_ratio": 0.9,
+        "violations": 2,
+        "over_limit_hours": 5.0
+      },
+      "bottleneck_ranking": [
+        {
+          "stage": "testing",
+          "peak_ratio": 2.0,
+          "avg_ratio": 0.9,
+          "violations": 2,
+          "over_limit_hours": 5.0
+        },
+        {
+          "stage": "in_progress",
+          "peak_ratio": 1.0,
+          "avg_ratio": 0.7999999999999999,
+          "violations": 0,
+          "over_limit_hours": 0.0
+        },
+        {
+          "stage": "code_review",
+          "peak_ratio": 1.0,
+          "avg_ratio": 0.1,
+          "violations": 0,
+          "over_limit_hours": 0.0
+        }
+      ],
+      "age_end": [
+        {
+          "id": "CH-104",
+          "status": "in_progress",
+          "age_hours": 25.75,
+          "age_days": 1.0729166666666667,
+          "assignee": "eleonora"
+        },
+        {
+          "id": "CH-108",
+          "status": "testing",
+          "age_hours": 29.75,
+          "age_days": 1.2395833333333333,
+          "assignee": "nurbibi"
+        }
+      ],
+      "not_started": [
+        {
+          "id": "CH-111",
+          "status": "ready"
+        }
+      ],
+      "aging_daily": [
+        {
+          "label": "Дс 19.10",
+          "t": "2026-10-19T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-101",
+              "status": "in_progress",
+              "age_days": 0.3229166666666667
+            },
+            {
+              "id": "CH-105",
+              "status": "in_progress",
+              "age_days": 0.3229166666666667
+            },
+            {
+              "id": "CH-109",
+              "status": "testing",
+              "age_days": 0.3229166666666667
+            },
+            {
+              "id": "CH-110",
+              "status": "in_progress",
+              "age_days": 0.10416666666666667
+            }
+          ]
+        },
+        {
+          "label": "Сс 20.10",
+          "t": "2026-10-20T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-101",
+              "status": "testing",
+              "age_days": 1.3229166666666667
+            },
+            {
+              "id": "CH-102",
+              "status": "in_progress",
+              "age_days": 0.23958333333333334
+            },
+            {
+              "id": "CH-106",
+              "status": "in_progress",
+              "age_days": 0.28125
+            },
+            {
+              "id": "CH-110",
+              "status": "in_progress",
+              "age_days": 1.1041666666666667
+            }
+          ]
+        },
+        {
+          "label": "Ср 21.10",
+          "t": "2026-10-21T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-102",
+              "status": "testing",
+              "age_days": 1.2395833333333333
+            },
+            {
+              "id": "CH-103",
+              "status": "in_progress",
+              "age_days": 0.19791666666666666
+            },
+            {
+              "id": "CH-106",
+              "status": "code_review",
+              "age_days": 1.28125
+            },
+            {
+              "id": "CH-107",
+              "status": "in_progress",
+              "age_days": 0.07291666666666667
+            },
+            {
+              "id": "CH-110",
+              "status": "testing",
+              "age_days": 2.1041666666666665
+            },
+            {
+              "id": "CH-112",
+              "status": "in_progress",
+              "age_days": 0.125
+            }
+          ]
+        },
+        {
+          "label": "Бс 22.10",
+          "t": "2026-10-22T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-103",
+              "status": "testing",
+              "age_days": 1.1979166666666667
+            },
+            {
+              "id": "CH-104",
+              "status": "in_progress",
+              "age_days": 0.07291666666666667
+            },
+            {
+              "id": "CH-106",
+              "status": "testing",
+              "age_days": 2.28125
+            },
+            {
+              "id": "CH-107",
+              "status": "testing",
+              "age_days": 1.0729166666666667
+            },
+            {
+              "id": "CH-108",
+              "status": "in_progress",
+              "age_days": 0.23958333333333334
+            },
+            {
+              "id": "CH-112",
+              "status": "testing",
+              "age_days": 1.125
+            }
+          ]
+        },
+        {
+          "label": "Жм 23.10",
+          "t": "2026-10-23T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-104",
+              "status": "in_progress",
+              "age_days": 1.0729166666666667
+            },
+            {
+              "id": "CH-108",
+              "status": "testing",
+              "age_days": 1.2395833333333333
+            }
+          ]
+        }
+      ],
+      "rework": [
+        {
+          "task": "CH-107",
+          "t": "2026-10-23T13:00:00+05:00",
+          "from": "testing",
+          "to": "in_progress",
+          "note": "АҚАУ: 6 өнімде сурет пен қазақша сипаттама жоқ — rework"
+        }
+      ],
+      "cross_testing": {
+        "dev_done": 6,
+        "with_dev": 0,
+        "pct": 0.0
+      },
+      "per_person": {
+        "nazgul": {
+          "tasks": [
+            "CH-109",
+            "CH-110",
+            "CH-111",
+            "CH-112"
+          ],
+          "task_count": 4,
+          "done": [
+            "CH-109",
+            "CH-110",
+            "CH-112"
+          ],
+          "done_count": 3,
+          "sp_total": 10,
+          "sp_done": 7,
+          "avg_ct_days": 1.8506944444444444,
+          "testing_participations": 6,
+          "reviews": 1
+        },
+        "eleonora": {
+          "tasks": [
+            "CH-101",
+            "CH-102",
+            "CH-103",
+            "CH-104"
+          ],
+          "task_count": 4,
+          "done": [
+            "CH-101",
+            "CH-102",
+            "CH-103"
+          ],
+          "done_count": 3,
+          "sp_total": 16,
+          "sp_done": 11,
+          "avg_ct_days": 2.045138888888889,
+          "testing_participations": 2,
+          "reviews": 6
+        },
+        "nurbibi": {
+          "tasks": [
+            "CH-105",
+            "CH-106",
+            "CH-107",
+            "CH-108"
+          ],
+          "task_count": 4,
+          "done": [
+            "CH-105",
+            "CH-106",
+            "CH-107"
+          ],
+          "done_count": 3,
+          "sp_total": 13,
+          "sp_done": 11,
+          "avg_ct_days": 2.09375,
+          "testing_participations": 1,
+          "reviews": 4
+        }
+      },
+      "daily_log": [
+        {
+          "date": "2026-10-19",
+          "label": "Дс 19.10",
+          "events": [
+            {
+              "t": "2026-10-19T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-101",
+              "title": "Функционалдық талаптар және Acceptance Criteria (мәзір, өнім)",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-19T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-102",
+              "title": "UI/UX: басты бет макеті, навигация және футер",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-19T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-105",
+              "title": "Жүйелік архитектура және ДБ сызбасы (Category, MenuItem)",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-19T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-106",
+              "title": "Мәзір API: GET /api/menu (санат және іздеу сүзгісі)",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-19T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-109",
+              "title": "Kanban тақтасын, WIP лимиттерін және DoR/DoD баптау",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-19T10:15:00+05:00",
+              "time": "10:15",
+              "task": "CH-101",
+              "title": "Функционалдық талаптар және Acceptance Criteria (мәзір, өнім)",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-19T10:15:00+05:00",
+              "time": "10:15",
+              "task": "CH-105",
+              "title": "Жүйелік архитектура және ДБ сызбасы (Category, MenuItem)",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-19T10:15:00+05:00",
+              "time": "10:15",
+              "task": "CH-109",
+              "title": "Kanban тақтасын, WIP лимиттерін және DoR/DoD баптау",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-19T10:30:00+05:00",
+              "time": "10:30",
+              "task": "CH-107",
+              "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-19T10:30:00+05:00",
+              "time": "10:30",
+              "task": "CH-110",
+              "title": "Sprint 1 тест-жоспары және тест-кейстер (мәзір, өнім)",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-19T15:00:00+05:00",
+              "time": "15:00",
+              "task": "CH-109",
+              "title": "Kanban тақтасын, WIP лимиттерін және DoR/DoD баптау",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тақта ережелері шолуға жіберілді (шолушы: Нұрбиби)"
+            },
+            {
+              "t": "2026-10-19T15:30:00+05:00",
+              "time": "15:30",
+              "task": "CH-110",
+              "title": "Sprint 1 тест-жоспары және тест-кейстер (мәзір, өнім)",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-19T17:00:00+05:00",
+              "time": "17:00",
+              "task": "CH-109",
+              "title": "Kanban тақтасын, WIP лимиттерін және DoR/DoD баптау",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-20",
+          "label": "Сс 20.10",
+          "events": [
+            {
+              "t": "2026-10-20T09:30:00+05:00",
+              "time": "09:30",
+              "task": "CH-109",
+              "title": "Kanban тақтасын, WIP лимиттерін және DoR/DoD баптау",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Стендапта команда қабылдады"
+            },
+            {
+              "t": "2026-10-20T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-105",
+              "title": "Жүйелік архитектура және ДБ сызбасы (Category, MenuItem)",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "PR ашылды (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-20T11:15:00+05:00",
+              "time": "11:15",
+              "task": "CH-106",
+              "title": "Мәзір API: GET /api/menu (санат және іздеу сүзгісі)",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "CH-105 шолуға кеткен соң басталды"
+            },
+            {
+              "t": "2026-10-20T12:00:00+05:00",
+              "time": "12:00",
+              "task": "CH-101",
+              "title": "Функционалдық талаптар және Acceptance Criteria (мәзір, өнім)",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Талаптар құжаты шолуға жіберілді (шолушы: Назгүл)"
+            },
+            {
+              "t": "2026-10-20T12:15:00+05:00",
+              "time": "12:15",
+              "task": "CH-102",
+              "title": "UI/UX: басты бет макеті, навигация және футер",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "eleonora"
+              ],
+              "note": "CH-101 шолуға кеткен соң басталды"
+            },
+            {
+              "t": "2026-10-20T12:30:00+05:00",
+              "time": "12:30",
+              "task": "CH-103",
+              "title": "Мәзір беті: санаттар, іздеу және сүзгі",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-20T12:30:00+05:00",
+              "time": "12:30",
+              "task": "CH-108",
+              "title": "Тапсырма тарихын жүргізу (event log, CSV экспорт)",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-20T14:00:00+05:00",
+              "time": "14:00",
+              "task": "CH-105",
+              "title": "Жүйелік архитектура және ДБ сызбасы (Category, MenuItem)",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-20T15:00:00+05:00",
+              "time": "15:00",
+              "task": "CH-101",
+              "title": "Функционалдық талаптар және Acceptance Criteria (мәзір, өнім)",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-20T17:00:00+05:00",
+              "time": "17:00",
+              "task": "CH-105",
+              "title": "Жүйелік архитектура және ДБ сызбасы (Category, MenuItem)",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Миграция тест ортасында тексерілді"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "label": "Ср 21.10",
+          "events": [
+            {
+              "t": "2026-10-21T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-101",
+              "title": "Функционалдық талаптар және Acceptance Criteria (мәзір, өнім)",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul"
+              ],
+              "note": "AC тексерілді, талаптар репозиторийге біріктірілді"
+            },
+            {
+              "t": "2026-10-21T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-104",
+              "title": "Өнім карточкасы және өнімнің толық беті",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-21T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-112",
+              "title": "Бейімделгіш дизайн және қолжетімділік тексерісі",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-21T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-110",
+              "title": "Sprint 1 тест-жоспары және тест-кейстер (мәзір, өнім)",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тест-жоспар шолуға жіберілді (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-21T13:00:00+05:00",
+              "time": "13:00",
+              "task": "CH-102",
+              "title": "UI/UX: басты бет макеті, навигация және футер",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "eleonora"
+              ],
+              "note": "PR ашылды (шолушы: Нұрбиби)"
+            },
+            {
+              "t": "2026-10-21T13:15:00+05:00",
+              "time": "13:15",
+              "task": "CH-103",
+              "title": "Мәзір беті: санаттар, іздеу және сүзгі",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Mock деректермен басталды"
+            },
+            {
+              "t": "2026-10-21T14:00:00+05:00",
+              "time": "14:00",
+              "task": "CH-110",
+              "title": "Sprint 1 тест-жоспары және тест-кейстер (мәзір, өнім)",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-21T15:00:00+05:00",
+              "time": "15:00",
+              "task": "CH-112",
+              "title": "Бейімделгіш дизайн және қолжетімділік тексерісі",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Жұмыс басталды (CH-102 шолу нұсқасында)"
+            },
+            {
+              "t": "2026-10-21T16:00:00+05:00",
+              "time": "16:00",
+              "task": "CH-106",
+              "title": "Мәзір API: GET /api/menu (санат және іздеу сүзгісі)",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "PR ашылды (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-21T16:15:00+05:00",
+              "time": "16:15",
+              "task": "CH-107",
+              "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-21T17:00:00+05:00",
+              "time": "17:00",
+              "task": "CH-102",
+              "title": "UI/UX: басты бет макеті, навигация және футер",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "label": "Бс 22.10",
+          "events": [
+            {
+              "t": "2026-10-22T09:30:00+05:00",
+              "time": "09:30",
+              "task": "CH-110",
+              "title": "Sprint 1 тест-жоспары және тест-кейстер (мәзір, өнім)",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Трассалану матрицасы тексерілді"
+            },
+            {
+              "t": "2026-10-22T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-106",
+              "title": "Мәзір API: GET /api/menu (санат және іздеу сүзгісі)",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-22T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-111",
+              "title": "Мәзір мен өнім беттерінің регрессиялық тестілеуі",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-22T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-112",
+              "title": "Бейімделгіш дизайн және қолжетімділік тексерісі",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тексеру есебі шолуға жіберілді (шолушы: Нұрбиби)"
+            },
+            {
+              "t": "2026-10-22T12:00:00+05:00",
+              "time": "12:00",
+              "task": "CH-107",
+              "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "PR ашылды (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-22T12:15:00+05:00",
+              "time": "12:15",
+              "task": "CH-108",
+              "title": "Тапсырма тарихын жүргізу (event log, CSV экспорт)",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-22T14:00:00+05:00",
+              "time": "14:00",
+              "task": "CH-102",
+              "title": "UI/UX: басты бет макеті, навигация және футер",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Мобильді және десктоп нұсқалары тексерілді, main-ге біріктірілді"
+            },
+            {
+              "t": "2026-10-22T14:30:00+05:00",
+              "time": "14:30",
+              "task": "CH-112",
+              "title": "Бейімделгіш дизайн және қолжетімділік тексерісі",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-22T15:00:00+05:00",
+              "time": "15:00",
+              "task": "CH-107",
+              "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды. Testing-те 3 тапсырма — WIP лимиті (2) бұзылды"
+            },
+            {
+              "t": "2026-10-22T16:00:00+05:00",
+              "time": "16:00",
+              "task": "CH-103",
+              "title": "Мәзір беті: санаттар, іздеу және сүзгі",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "eleonora"
+              ],
+              "note": "PR ашылды (шолушы: Нұрбиби)"
+            },
+            {
+              "t": "2026-10-22T16:15:00+05:00",
+              "time": "16:15",
+              "task": "CH-104",
+              "title": "Өнім карточкасы және өнімнің толық беті",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-22T17:30:00+05:00",
+              "time": "17:30",
+              "task": "CH-103",
+              "title": "Мәзір беті: санаттар, іздеу және сүзгі",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды. Testing-те 4 тапсырма — WIP лимиті (2) бұзылды"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "label": "Жм 23.10",
+          "events": [
+            {
+              "t": "2026-10-23T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-106",
+              "title": "Мәзір API: GET /api/menu (санат және іздеу сүзгісі)",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul"
+              ],
+              "note": "API тест-кейстері өтті (Testing кезегінде 1 күн күтті)"
+            },
+            {
+              "t": "2026-10-23T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-112",
+              "title": "Бейімделгіш дизайн және қолжетімділік тексерісі",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Нәтижелер расталды"
+            },
+            {
+              "t": "2026-10-23T11:30:00+05:00",
+              "time": "11:30",
+              "task": "CH-108",
+              "title": "Тапсырма тарихын жүргізу (event log, CSV экспорт)",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "PR ашылды (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-23T13:00:00+05:00",
+              "time": "13:00",
+              "task": "CH-107",
+              "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+              "from": "testing",
+              "to": "in_progress",
+              "by": [
+                "nazgul"
+              ],
+              "note": "АҚАУ: 6 өнімде сурет пен қазақша сипаттама жоқ — rework"
+            },
+            {
+              "t": "2026-10-23T15:00:00+05:00",
+              "time": "15:00",
+              "task": "CH-103",
+              "title": "Мәзір беті: санаттар, іздеу және сүзгі",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тест-кейстер өтті, main-ге біріктірілді"
+            },
+            {
+              "t": "2026-10-23T15:30:00+05:00",
+              "time": "15:30",
+              "task": "CH-107",
+              "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Seed түзетілді, қайта шолуға жіберілді"
+            },
+            {
+              "t": "2026-10-23T16:30:00+05:00",
+              "time": "16:30",
+              "task": "CH-107",
+              "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-23T16:30:00+05:00",
+              "time": "16:30",
+              "task": "CH-108",
+              "title": "Тапсырма тарихын жүргізу (event log, CSV экспорт)",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды, спринт соңына дейін тексеріліп үлгермеді"
+            },
+            {
+              "t": "2026-10-23T16:30:00+05:00",
+              "time": "16:30",
+              "task": "CH-307",
+              "title": "Өнім карточкасында аллергендерді көрсету",
+              "from": null,
+              "to": "backlog",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Sprint 1 Review кері байланысы бойынша қосылды"
+            },
+            {
+              "t": "2026-10-23T17:30:00+05:00",
+              "time": "17:30",
+              "task": "CH-107",
+              "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ақау түзетілгені расталды"
+            }
+          ]
+        }
+      ],
+      "stage_time_hours": {
+        "CH-101": {
+          "backlog": 67.0,
+          "ready": 0.25,
+          "in_progress": 25.75,
+          "code_review": 3.0,
+          "testing": 19.0,
+          "done": 56.0
+        },
+        "CH-102": {
+          "backlog": 67.0,
+          "ready": 26.25,
+          "in_progress": 24.75,
+          "code_review": 4.0,
+          "testing": 21.0,
+          "done": 28.0
+        },
+        "CH-103": {
+          "backlog": 93.5,
+          "ready": 24.75,
+          "in_progress": 26.75,
+          "code_review": 1.5,
+          "testing": 21.5,
+          "done": 3.0
+        },
+        "CH-104": {
+          "backlog": 115.0,
+          "ready": 30.25,
+          "in_progress": 25.75,
+          "code_review": 0.0,
+          "testing": 0.0,
+          "done": 0.0
+        },
+        "CH-105": {
+          "backlog": 67.0,
+          "ready": 0.25,
+          "in_progress": 24.75,
+          "code_review": 3.0,
+          "testing": 3.0,
+          "done": 73.0
+        },
+        "CH-106": {
+          "backlog": 67.0,
+          "ready": 25.25,
+          "in_progress": 28.75,
+          "code_review": 18.0,
+          "testing": 24.0,
+          "done": 8.0
+        },
+        "CH-107": {
+          "backlog": 67.5,
+          "ready": 53.75,
+          "in_progress": 22.25,
+          "code_review": 4.0,
+          "testing": 23.0,
+          "done": 0.5
+        },
+        "CH-108": {
+          "backlog": 93.5,
+          "ready": 47.75,
+          "in_progress": 23.25,
+          "code_review": 5.0,
+          "testing": 1.5,
+          "done": 0.0
+        },
+        "CH-109": {
+          "backlog": 67.0,
+          "ready": 0.25,
+          "in_progress": 4.75,
+          "code_review": 2.0,
+          "testing": 16.5,
+          "done": 80.5
+        },
+        "CH-110": {
+          "backlog": 67.5,
+          "ready": 5.0,
+          "in_progress": 43.5,
+          "code_review": 3.0,
+          "testing": 19.5,
+          "done": 32.5
+        },
+        "CH-111": {
+          "backlog": 140.0,
+          "ready": 31.0,
+          "in_progress": 0.0,
+          "code_review": 0.0,
+          "testing": 0.0,
+          "done": 0.0
+        },
+        "CH-112": {
+          "backlog": 115.0,
+          "ready": 5.0,
+          "in_progress": 20.0,
+          "code_review": 3.5,
+          "testing": 20.5,
+          "done": 7.0
+        }
+      }
+    },
+    "2": {
+      "id": 2,
+      "name": "Sprint 2",
+      "goal": "CoffeeHouse веб-сайтында онлайн тапсырыс беру және үстел брондау функционалдарын іске асыру.",
+      "start": "2026-10-26T09:00:00+05:00",
+      "end": "2026-10-30T18:00:00+05:00",
+      "days": [
+        "2026-10-26",
+        "2026-10-27",
+        "2026-10-28",
+        "2026-10-29",
+        "2026-10-30"
+      ],
+      "scope": [
+        "CH-104",
+        "CH-108",
+        "CH-111",
+        "CH-201",
+        "CH-202",
+        "CH-203",
+        "CH-204",
+        "CH-205",
+        "CH-206",
+        "CH-207",
+        "CH-208",
+        "CH-209"
+      ],
+      "scope_count": 12,
+      "carry_over": [
+        "CH-104",
+        "CH-108",
+        "CH-111"
+      ],
+      "tasks": [
+        {
+          "id": "CH-104",
+          "title": "Өнім карточкасы және өнімнің толық беті",
+          "assignee": "eleonora",
+          "priority": "Орташа",
+          "story_points": 5,
+          "carried_over": true,
+          "start": "2026-10-22T16:15:00+05:00",
+          "done": "2026-10-26T15:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": false,
+          "cycle_time_hours": 94.75,
+          "cycle_time_days": 3.9479166666666665,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-108",
+          "title": "Тапсырма тарихын жүргізу (event log, CSV экспорт)",
+          "assignee": "nurbibi",
+          "priority": "Төмен",
+          "story_points": 2,
+          "carried_over": true,
+          "start": "2026-10-22T12:15:00+05:00",
+          "done": "2026-10-26T11:30:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": false,
+          "cycle_time_hours": 95.25,
+          "cycle_time_days": 3.96875,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-111",
+          "title": "Мәзір мен өнім беттерінің регрессиялық тестілеуі",
+          "assignee": "nazgul",
+          "priority": "Орташа",
+          "story_points": 3,
+          "carried_over": true,
+          "start": "2026-10-27T09:45:00+05:00",
+          "done": "2026-10-28T11:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 25.25,
+          "cycle_time_days": 1.0520833333333333,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-201",
+          "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+          "assignee": "eleonora",
+          "priority": "Жоғары",
+          "story_points": 5,
+          "carried_over": false,
+          "start": "2026-10-27T16:15:00+05:00",
+          "done": "2026-10-30T10:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 65.75,
+          "cycle_time_days": 2.7395833333333335,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-202",
+          "title": "Үстел брондау формасы (UI)",
+          "assignee": "eleonora",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-26T12:15:00+05:00",
+          "done": "2026-10-28T10:30:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 46.25,
+          "cycle_time_days": 1.9270833333333333,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-203",
+          "title": "API интеграциясы: тапсырыс және брондау формаларын backend-ке қосу",
+          "assignee": "eleonora",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-29T10:45:00+05:00",
+          "done": "2026-10-30T14:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 27.25,
+          "cycle_time_days": 1.1354166666666667,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-204",
+          "title": "Тапсырыс модельдері (Order, OrderItem) және API келісімшарты",
+          "assignee": "nurbibi",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-26T10:15:00+05:00",
+          "done": "2026-10-27T14:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 27.75,
+          "cycle_time_days": 1.15625,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-205",
+          "title": "Онлайн тапсырыс API және бизнес-логика (POST/GET /api/orders)",
+          "assignee": "nurbibi",
+          "priority": "Жоғары",
+          "story_points": 5,
+          "carried_over": false,
+          "start": "2026-10-27T11:15:00+05:00",
+          "done": "2026-10-29T10:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 46.75,
+          "cycle_time_days": 1.9479166666666667,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-206",
+          "title": "Брондау деректерін сақтау: Reservation моделі және POST /api/reservations",
+          "assignee": "nurbibi",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-28T14:15:00+05:00",
+          "done": "2026-10-29T17:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 26.75,
+          "cycle_time_days": 1.1145833333333333,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-207",
+          "title": "Sprint 2 тест-жоспары: тапсырыс және брондау тест-кейстері",
+          "assignee": "nazgul",
+          "priority": "Жоғары",
+          "story_points": 2,
+          "carried_over": false,
+          "start": "2026-10-26T10:30:00+05:00",
+          "done": "2026-10-27T09:30:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 23.0,
+          "cycle_time_days": 0.9583333333333334,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-208",
+          "title": "Онлайн тапсырыс ағынының функционалдық (E2E) тестілеуі",
+          "assignee": "nazgul",
+          "priority": "Жоғары",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-28T11:15:00+05:00",
+          "done": "2026-10-30T16:00:00+05:00",
+          "completed_in_sprint": true,
+          "status_end": "done",
+          "started_in_sprint": true,
+          "cycle_time_hours": 52.75,
+          "cycle_time_days": 2.1979166666666665,
+          "age_end_hours": null,
+          "age_end_days": null
+        },
+        {
+          "id": "CH-209",
+          "title": "Брондау ағынының функционалдық тестілеуі",
+          "assignee": "nazgul",
+          "priority": "Орташа",
+          "story_points": 3,
+          "carried_over": false,
+          "start": "2026-10-30T13:00:00+05:00",
+          "done": null,
+          "completed_in_sprint": false,
+          "status_end": "in_progress",
+          "started_in_sprint": true,
+          "cycle_time_hours": null,
+          "cycle_time_days": null,
+          "age_end_hours": 5.0,
+          "age_end_days": 0.20833333333333334
+        }
+      ],
+      "completed": [
+        "CH-104",
+        "CH-108",
+        "CH-111",
+        "CH-201",
+        "CH-202",
+        "CH-203",
+        "CH-204",
+        "CH-205",
+        "CH-206",
+        "CH-207",
+        "CH-208"
+      ],
+      "not_completed": [
+        {
+          "id": "CH-209",
+          "status": "in_progress"
+        }
+      ],
+      "throughput": 11,
+      "throughput_per_day": [
+        {
+          "date": "2026-10-26",
+          "label": "Дс 26.10",
+          "count": 2,
+          "cumulative": 2,
+          "ids": [
+            "CH-104",
+            "CH-108"
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "label": "Сс 27.10",
+          "count": 2,
+          "cumulative": 4,
+          "ids": [
+            "CH-204",
+            "CH-207"
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "label": "Ср 28.10",
+          "count": 2,
+          "cumulative": 6,
+          "ids": [
+            "CH-111",
+            "CH-202"
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "label": "Бс 29.10",
+          "count": 2,
+          "cumulative": 8,
+          "ids": [
+            "CH-205",
+            "CH-206"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "label": "Жм 30.10",
+          "count": 3,
+          "cumulative": 11,
+          "ids": [
+            "CH-201",
+            "CH-203",
+            "CH-208"
+          ]
+        }
+      ],
+      "throughput_avg_per_day": 2.2,
+      "completion_pct": 91.66666666666666,
+      "sp_scope": 40,
+      "sp_done": 37,
+      "sp_completion_pct": 92.5,
+      "cycle_time": {
+        "n": 11,
+        "avg_days": 2.0132575757575757,
+        "median_days": 1.9270833333333333,
+        "p85_days": 3.9479166666666665,
+        "p85_rank": 10,
+        "p85_linear_days": 3.34375,
+        "min_days": 0.9583333333333334,
+        "max_days": 3.96875,
+        "values": [
+          {
+            "id": "CH-207",
+            "hours": 23.0,
+            "days": 0.9583333333333334
+          },
+          {
+            "id": "CH-111",
+            "hours": 25.25,
+            "days": 1.0520833333333333
+          },
+          {
+            "id": "CH-206",
+            "hours": 26.75,
+            "days": 1.1145833333333333
+          },
+          {
+            "id": "CH-203",
+            "hours": 27.25,
+            "days": 1.1354166666666667
+          },
+          {
+            "id": "CH-204",
+            "hours": 27.75,
+            "days": 1.15625
+          },
+          {
+            "id": "CH-202",
+            "hours": 46.25,
+            "days": 1.9270833333333333
+          },
+          {
+            "id": "CH-205",
+            "hours": 46.75,
+            "days": 1.9479166666666667
+          },
+          {
+            "id": "CH-208",
+            "hours": 52.75,
+            "days": 2.1979166666666665
+          },
+          {
+            "id": "CH-201",
+            "hours": 65.75,
+            "days": 2.7395833333333335
+          },
+          {
+            "id": "CH-104",
+            "hours": 94.75,
+            "days": 3.9479166666666665
+          },
+          {
+            "id": "CH-108",
+            "hours": 95.25,
+            "days": 3.96875
+          }
+        ]
+      },
+      "cycle_time_new": {
+        "n": 9,
+        "avg_days": 1.5810185185185184,
+        "median_days": 1.15625,
+        "p85_days": 2.1979166666666665,
+        "p85_rank": 8,
+        "p85_linear_days": 2.1479166666666667,
+        "min_days": 0.9583333333333334,
+        "max_days": 2.7395833333333335,
+        "values": [
+          {
+            "id": "CH-207",
+            "hours": 23.0,
+            "days": 0.9583333333333334
+          },
+          {
+            "id": "CH-111",
+            "hours": 25.25,
+            "days": 1.0520833333333333
+          },
+          {
+            "id": "CH-206",
+            "hours": 26.75,
+            "days": 1.1145833333333333
+          },
+          {
+            "id": "CH-203",
+            "hours": 27.25,
+            "days": 1.1354166666666667
+          },
+          {
+            "id": "CH-204",
+            "hours": 27.75,
+            "days": 1.15625
+          },
+          {
+            "id": "CH-202",
+            "hours": 46.25,
+            "days": 1.9270833333333333
+          },
+          {
+            "id": "CH-205",
+            "hours": 46.75,
+            "days": 1.9479166666666667
+          },
+          {
+            "id": "CH-208",
+            "hours": 52.75,
+            "days": 2.1979166666666665
+          },
+          {
+            "id": "CH-201",
+            "hours": 65.75,
+            "days": 2.7395833333333335
+          }
+        ]
+      },
+      "cfd": [
+        {
+          "t": "2026-10-26T09:00:00+05:00",
+          "label": "Басы",
+          "counts": {
+            "backlog": 9,
+            "ready": 1,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 1,
+            "done": 0
+          }
+        },
+        {
+          "t": "2026-10-26T18:00:00+05:00",
+          "label": "Дс 26.10",
+          "counts": {
+            "backlog": 5,
+            "ready": 2,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1,
+            "done": 2
+          }
+        },
+        {
+          "t": "2026-10-27T18:00:00+05:00",
+          "label": "Сс 27.10",
+          "counts": {
+            "backlog": 3,
+            "ready": 1,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1,
+            "done": 4
+          }
+        },
+        {
+          "t": "2026-10-28T18:00:00+05:00",
+          "label": "Ср 28.10",
+          "counts": {
+            "backlog": 1,
+            "ready": 1,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1,
+            "done": 6
+          }
+        },
+        {
+          "t": "2026-10-29T18:00:00+05:00",
+          "label": "Бс 29.10",
+          "counts": {
+            "backlog": 0,
+            "ready": 1,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1,
+            "done": 8
+          }
+        },
+        {
+          "t": "2026-10-30T18:00:00+05:00",
+          "label": "Жм 30.10",
+          "counts": {
+            "backlog": 0,
+            "ready": 0,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 0,
+            "done": 11
+          }
+        }
+      ],
+      "wip": {
+        "eod": [
+          {
+            "label": "Дс 26.10",
+            "value": 3
+          },
+          {
+            "label": "Сс 27.10",
+            "value": 4
+          },
+          {
+            "label": "Ср 28.10",
+            "value": 4
+          },
+          {
+            "label": "Бс 29.10",
+            "value": 3
+          },
+          {
+            "label": "Жм 30.10",
+            "value": 1
+          }
+        ],
+        "avg_eod": 3.0,
+        "tw_avg": 3.2222222222222223,
+        "peak": 4,
+        "limit_total": 7,
+        "hourly": [
+          {
+            "t": "2026-10-26T09:00:00+05:00",
+            "label": "Дс 26.10 09:00",
+            "wip": 2,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-26T10:00:00+05:00",
+            "label": "Дс 26.10 10:00",
+            "wip": 2,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-26T11:00:00+05:00",
+            "label": "Дс 26.10 11:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-26T12:00:00+05:00",
+            "label": "Дс 26.10 12:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-26T13:00:00+05:00",
+            "label": "Дс 26.10 13:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-26T14:00:00+05:00",
+            "label": "Дс 26.10 14:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-26T15:00:00+05:00",
+            "label": "Дс 26.10 15:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-26T16:00:00+05:00",
+            "label": "Дс 26.10 16:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-26T17:00:00+05:00",
+            "label": "Дс 26.10 17:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-26T18:00:00+05:00",
+            "label": "Дс 26.10 18:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-27T09:00:00+05:00",
+            "label": "Сс 27.10 09:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-27T10:00:00+05:00",
+            "label": "Сс 27.10 10:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-27T11:00:00+05:00",
+            "label": "Сс 27.10 11:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-27T12:00:00+05:00",
+            "label": "Сс 27.10 12:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-27T13:00:00+05:00",
+            "label": "Сс 27.10 13:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-27T14:00:00+05:00",
+            "label": "Сс 27.10 14:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-27T15:00:00+05:00",
+            "label": "Сс 27.10 15:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-27T16:00:00+05:00",
+            "label": "Сс 27.10 16:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-27T17:00:00+05:00",
+            "label": "Сс 27.10 17:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-27T18:00:00+05:00",
+            "label": "Сс 27.10 18:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-28T09:00:00+05:00",
+            "label": "Ср 28.10 09:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-28T10:00:00+05:00",
+            "label": "Ср 28.10 10:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 2
+          },
+          {
+            "t": "2026-10-28T11:00:00+05:00",
+            "label": "Ср 28.10 11:00",
+            "wip": 2,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-28T12:00:00+05:00",
+            "label": "Ср 28.10 12:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-28T13:00:00+05:00",
+            "label": "Ср 28.10 13:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-28T14:00:00+05:00",
+            "label": "Ср 28.10 14:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-28T15:00:00+05:00",
+            "label": "Ср 28.10 15:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-28T16:00:00+05:00",
+            "label": "Ср 28.10 16:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-28T17:00:00+05:00",
+            "label": "Ср 28.10 17:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-28T18:00:00+05:00",
+            "label": "Ср 28.10 18:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-29T09:00:00+05:00",
+            "label": "Бс 29.10 09:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-29T10:00:00+05:00",
+            "label": "Бс 29.10 10:00",
+            "wip": 3,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-29T11:00:00+05:00",
+            "label": "Бс 29.10 11:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-29T12:00:00+05:00",
+            "label": "Бс 29.10 12:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-29T13:00:00+05:00",
+            "label": "Бс 29.10 13:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-29T14:00:00+05:00",
+            "label": "Бс 29.10 14:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-29T15:00:00+05:00",
+            "label": "Бс 29.10 15:00",
+            "wip": 4,
+            "in_progress": 3,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-29T16:00:00+05:00",
+            "label": "Бс 29.10 16:00",
+            "wip": 4,
+            "in_progress": 2,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-29T17:00:00+05:00",
+            "label": "Бс 29.10 17:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-29T18:00:00+05:00",
+            "label": "Бс 29.10 18:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-30T09:00:00+05:00",
+            "label": "Жм 30.10 09:00",
+            "wip": 3,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-30T10:00:00+05:00",
+            "label": "Жм 30.10 10:00",
+            "wip": 2,
+            "in_progress": 2,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-30T11:00:00+05:00",
+            "label": "Жм 30.10 11:00",
+            "wip": 2,
+            "in_progress": 1,
+            "code_review": 1,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-30T12:00:00+05:00",
+            "label": "Жм 30.10 12:00",
+            "wip": 2,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-30T13:00:00+05:00",
+            "label": "Жм 30.10 13:00",
+            "wip": 3,
+            "in_progress": 1,
+            "code_review": 1,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-30T14:00:00+05:00",
+            "label": "Жм 30.10 14:00",
+            "wip": 2,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-30T15:00:00+05:00",
+            "label": "Жм 30.10 15:00",
+            "wip": 2,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 1
+          },
+          {
+            "t": "2026-10-30T16:00:00+05:00",
+            "label": "Жм 30.10 16:00",
+            "wip": 1,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-30T17:00:00+05:00",
+            "label": "Жм 30.10 17:00",
+            "wip": 1,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 0
+          },
+          {
+            "t": "2026-10-30T18:00:00+05:00",
+            "label": "Жм 30.10 18:00",
+            "wip": 1,
+            "in_progress": 1,
+            "code_review": 0,
+            "testing": 0
+          }
+        ]
+      },
+      "testing": {
+        "eod": [
+          {
+            "label": "Дс 26.10",
+            "value": 1
+          },
+          {
+            "label": "Сс 27.10",
+            "value": 1
+          },
+          {
+            "label": "Ср 28.10",
+            "value": 1
+          },
+          {
+            "label": "Бс 29.10",
+            "value": 1
+          },
+          {
+            "label": "Жм 30.10",
+            "value": 0
+          }
+        ],
+        "avg_eod": 0.8,
+        "tw_avg": 0.5833333333333334,
+        "peak": 2,
+        "violations": 0,
+        "over_limit_hours": 0.0,
+        "avg_time_hours": 13.704545454545455,
+        "avg_review_hours": 3.159090909090909
+      },
+      "column_stats": {
+        "backlog": {
+          "wip_limit": null,
+          "peak": 9,
+          "avg_eod": 1.8,
+          "tw_avg": 2.2222222222222223,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "ready": {
+          "wip_limit": 5,
+          "peak": 4,
+          "avg_eod": 1.0,
+          "tw_avg": 1.2333333333333334,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "in_progress": {
+          "wip_limit": 3,
+          "peak": 3,
+          "avg_eod": 2.0,
+          "tw_avg": 2.311111111111111,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "code_review": {
+          "wip_limit": 2,
+          "peak": 1,
+          "avg_eod": 0.2,
+          "tw_avg": 0.3277777777777778,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "testing": {
+          "wip_limit": 2,
+          "peak": 2,
+          "avg_eod": 0.8,
+          "tw_avg": 0.5833333333333334,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        },
+        "done": {
+          "wip_limit": null,
+          "peak": 11,
+          "avg_eod": 6.2,
+          "tw_avg": 5.322222222222222,
+          "violations": 0,
+          "violation_events": [],
+          "over_limit_hours": 0.0
+        }
+      },
+      "bottleneck": null,
+      "bottleneck_ranking": [
+        {
+          "stage": "in_progress",
+          "peak_ratio": 1.0,
+          "avg_ratio": 0.6666666666666666,
+          "violations": 0,
+          "over_limit_hours": 0.0
+        },
+        {
+          "stage": "testing",
+          "peak_ratio": 1.0,
+          "avg_ratio": 0.4,
+          "violations": 0,
+          "over_limit_hours": 0.0
+        },
+        {
+          "stage": "code_review",
+          "peak_ratio": 0.5,
+          "avg_ratio": 0.1,
+          "violations": 0,
+          "over_limit_hours": 0.0
+        }
+      ],
+      "age_end": [
+        {
+          "id": "CH-209",
+          "status": "in_progress",
+          "age_hours": 5.0,
+          "age_days": 0.20833333333333334,
+          "assignee": "nazgul"
+        }
+      ],
+      "not_started": [],
+      "aging_daily": [
+        {
+          "label": "Дс 26.10",
+          "t": "2026-10-26T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-202",
+              "status": "in_progress",
+              "age_days": 0.23958333333333334
+            },
+            {
+              "id": "CH-204",
+              "status": "in_progress",
+              "age_days": 0.3229166666666667
+            },
+            {
+              "id": "CH-207",
+              "status": "testing",
+              "age_days": 0.3125
+            }
+          ]
+        },
+        {
+          "label": "Сс 27.10",
+          "t": "2026-10-27T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-111",
+              "status": "code_review",
+              "age_days": 0.34375
+            },
+            {
+              "id": "CH-201",
+              "status": "in_progress",
+              "age_days": 0.07291666666666667
+            },
+            {
+              "id": "CH-202",
+              "status": "testing",
+              "age_days": 1.2395833333333333
+            },
+            {
+              "id": "CH-205",
+              "status": "in_progress",
+              "age_days": 0.28125
+            }
+          ]
+        },
+        {
+          "label": "Ср 28.10",
+          "t": "2026-10-28T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-201",
+              "status": "in_progress",
+              "age_days": 1.0729166666666667
+            },
+            {
+              "id": "CH-205",
+              "status": "testing",
+              "age_days": 1.28125
+            },
+            {
+              "id": "CH-206",
+              "status": "in_progress",
+              "age_days": 0.15625
+            },
+            {
+              "id": "CH-208",
+              "status": "in_progress",
+              "age_days": 0.28125
+            }
+          ]
+        },
+        {
+          "label": "Бс 29.10",
+          "t": "2026-10-29T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-201",
+              "status": "testing",
+              "age_days": 2.0729166666666665
+            },
+            {
+              "id": "CH-203",
+              "status": "in_progress",
+              "age_days": 0.3020833333333333
+            },
+            {
+              "id": "CH-208",
+              "status": "in_progress",
+              "age_days": 1.28125
+            }
+          ]
+        },
+        {
+          "label": "Жм 30.10",
+          "t": "2026-10-30T18:00:00+05:00",
+          "items": [
+            {
+              "id": "CH-209",
+              "status": "in_progress",
+              "age_days": 0.20833333333333334
+            }
+          ]
+        }
+      ],
+      "rework": [
+        {
+          "task": "CH-201",
+          "t": "2026-10-29T14:00:00+05:00",
+          "from": "testing",
+          "to": "in_progress",
+          "note": "АҚАУ: себетте сан өзгергенде сома қайта есептелмейді — rework"
+        }
+      ],
+      "cross_testing": {
+        "dev_done": 8,
+        "with_dev": 7,
+        "pct": 87.5
+      },
+      "per_person": {
+        "nazgul": {
+          "tasks": [
+            "CH-111",
+            "CH-207",
+            "CH-208",
+            "CH-209"
+          ],
+          "task_count": 4,
+          "done": [
+            "CH-111",
+            "CH-207",
+            "CH-208"
+          ],
+          "done_count": 3,
+          "sp_total": 11,
+          "sp_done": 8,
+          "avg_ct_days": 1.4027777777777777,
+          "testing_participations": 8,
+          "reviews": 0
+        },
+        "eleonora": {
+          "tasks": [
+            "CH-104",
+            "CH-201",
+            "CH-202",
+            "CH-203"
+          ],
+          "task_count": 4,
+          "done": [
+            "CH-104",
+            "CH-201",
+            "CH-202",
+            "CH-203"
+          ],
+          "done_count": 4,
+          "sp_total": 16,
+          "sp_done": 16,
+          "avg_ct_days": 2.4375,
+          "testing_participations": 7,
+          "reviews": 5
+        },
+        "nurbibi": {
+          "tasks": [
+            "CH-108",
+            "CH-204",
+            "CH-205",
+            "CH-206"
+          ],
+          "task_count": 4,
+          "done": [
+            "CH-108",
+            "CH-204",
+            "CH-205",
+            "CH-206"
+          ],
+          "done_count": 4,
+          "sp_total": 13,
+          "sp_done": 13,
+          "avg_ct_days": 2.046875,
+          "testing_participations": 3,
+          "reviews": 6
+        }
+      },
+      "daily_log": [
+        {
+          "date": "2026-10-26",
+          "label": "Дс 26.10",
+          "events": [
+            {
+              "t": "2026-10-26T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-202",
+              "title": "Үстел брондау формасы (UI)",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-26T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-204",
+              "title": "Тапсырыс модельдері (Order, OrderItem) және API келісімшарты",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-26T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-207",
+              "title": "Sprint 2 тест-жоспары: тапсырыс және брондау тест-кейстері",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint Planning: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-26T10:15:00+05:00",
+              "time": "10:15",
+              "task": "CH-204",
+              "title": "Тапсырыс модельдері (Order, OrderItem) және API келісімшарты",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-26T10:30:00+05:00",
+              "time": "10:30",
+              "task": "CH-207",
+              "title": "Sprint 2 тест-жоспары: тапсырыс және брондау тест-кейстері",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-26T11:30:00+05:00",
+              "time": "11:30",
+              "task": "CH-108",
+              "title": "Тапсырма тарихын жүргізу (event log, CSV экспорт)",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul",
+                "eleonora"
+              ],
+              "note": "Sprint 2: бірлескен тексеру (Назгүл + Элеонора)"
+            },
+            {
+              "t": "2026-10-26T12:00:00+05:00",
+              "time": "12:00",
+              "task": "CH-104",
+              "title": "Өнім карточкасы және өнімнің толық беті",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Sprint 2: CH-107 түзетілген соң аяқталды, PR ашылды"
+            },
+            {
+              "t": "2026-10-26T12:15:00+05:00",
+              "time": "12:15",
+              "task": "CH-202",
+              "title": "Үстел брондау формасы (UI)",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-26T13:30:00+05:00",
+              "time": "13:30",
+              "task": "CH-104",
+              "title": "Өнім карточкасы және өнімнің толық беті",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-26T15:00:00+05:00",
+              "time": "15:00",
+              "task": "CH-104",
+              "title": "Өнім карточкасы және өнімнің толық беті",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul",
+                "nurbibi"
+              ],
+              "note": "Бірлескен тексеру: Назгүл + Нұрбиби"
+            },
+            {
+              "t": "2026-10-26T15:00:00+05:00",
+              "time": "15:00",
+              "task": "CH-205",
+              "title": "Онлайн тапсырыс API және бизнес-логика (POST/GET /api/orders)",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-26T16:00:00+05:00",
+              "time": "16:00",
+              "task": "CH-207",
+              "title": "Sprint 2 тест-жоспары: тапсырыс және брондау тест-кейстері",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тест-жоспар шолуға жіберілді (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-26T17:00:00+05:00",
+              "time": "17:00",
+              "task": "CH-207",
+              "title": "Sprint 2 тест-жоспары: тапсырыс және брондау тест-кейстері",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-27",
+          "label": "Сс 27.10",
+          "events": [
+            {
+              "t": "2026-10-27T09:30:00+05:00",
+              "time": "09:30",
+              "task": "CH-207",
+              "title": "Sprint 2 тест-жоспары: тапсырыс және брондау тест-кейстері",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Тест-кейстер расталды"
+            },
+            {
+              "t": "2026-10-27T09:45:00+05:00",
+              "time": "09:45",
+              "task": "CH-111",
+              "title": "Мәзір мен өнім беттерінің регрессиялық тестілеуі",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Sprint 2: барлық тәуелділіктер аяқталған соң басталды"
+            },
+            {
+              "t": "2026-10-27T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-204",
+              "title": "Тапсырыс модельдері (Order, OrderItem) және API келісімшарты",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "PR ашылды (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-27T11:15:00+05:00",
+              "time": "11:15",
+              "task": "CH-205",
+              "title": "Онлайн тапсырыс API және бизнес-логика (POST/GET /api/orders)",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "CH-204 шолуға кеткен соң басталды"
+            },
+            {
+              "t": "2026-10-27T12:00:00+05:00",
+              "time": "12:00",
+              "task": "CH-201",
+              "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-27T12:00:00+05:00",
+              "time": "12:00",
+              "task": "CH-206",
+              "title": "Брондау деректерін сақтау: Reservation моделі және POST /api/reservations",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-27T12:30:00+05:00",
+              "time": "12:30",
+              "task": "CH-204",
+              "title": "Тапсырыс модельдері (Order, OrderItem) және API келісімшарты",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-27T14:00:00+05:00",
+              "time": "14:00",
+              "task": "CH-204",
+              "title": "Тапсырыс модельдері (Order, OrderItem) және API келісімшарты",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul",
+                "eleonora"
+              ],
+              "note": "Бірлескен тексеру: Назгүл + Элеонора"
+            },
+            {
+              "t": "2026-10-27T15:00:00+05:00",
+              "time": "15:00",
+              "task": "CH-202",
+              "title": "Үстел брондау формасы (UI)",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "eleonora"
+              ],
+              "note": "PR ашылды (шолушы: Нұрбиби)"
+            },
+            {
+              "t": "2026-10-27T16:00:00+05:00",
+              "time": "16:00",
+              "task": "CH-202",
+              "title": "Үстел брондау формасы (UI)",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-27T16:15:00+05:00",
+              "time": "16:15",
+              "task": "CH-201",
+              "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Testing-те 1 тапсырма (< 2) — ереже бойынша жаңа жұмыс басталды"
+            },
+            {
+              "t": "2026-10-27T16:30:00+05:00",
+              "time": "16:30",
+              "task": "CH-111",
+              "title": "Мәзір мен өнім беттерінің регрессиялық тестілеуі",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тест есебі шолуға жіберілді (шолушы: Элеонора)"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "label": "Ср 28.10",
+          "events": [
+            {
+              "t": "2026-10-28T09:30:00+05:00",
+              "time": "09:30",
+              "task": "CH-111",
+              "title": "Мәзір мен өнім беттерінің регрессиялық тестілеуі",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-28T10:30:00+05:00",
+              "time": "10:30",
+              "task": "CH-202",
+              "title": "Үстел брондау формасы (UI)",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тексерілді (Нұрбиби CH-205-пен бос болмады)"
+            },
+            {
+              "t": "2026-10-28T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-111",
+              "title": "Мәзір мен өнім беттерінің регрессиялық тестілеуі",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Тест нәтижелері расталды"
+            },
+            {
+              "t": "2026-10-28T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-203",
+              "title": "API интеграциясы: тапсырыс және брондау формаларын backend-ке қосу",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Backlog refinement: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-28T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-208",
+              "title": "Онлайн тапсырыс ағынының функционалдық (E2E) тестілеуі",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Backlog refinement: DoR тексерілді"
+            },
+            {
+              "t": "2026-10-28T11:15:00+05:00",
+              "time": "11:15",
+              "task": "CH-208",
+              "title": "Онлайн тапсырыс ағынының функционалдық (E2E) тестілеуі",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тест сценарийлері ерте дайындала бастады"
+            },
+            {
+              "t": "2026-10-28T14:00:00+05:00",
+              "time": "14:00",
+              "task": "CH-205",
+              "title": "Онлайн тапсырыс API және бизнес-логика (POST/GET /api/orders)",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "PR ашылды (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-28T14:15:00+05:00",
+              "time": "14:15",
+              "task": "CH-206",
+              "title": "Брондау деректерін сақтау: Reservation моделі және POST /api/reservations",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Testing бос — ереже бойынша жаңа жұмыс басталды"
+            },
+            {
+              "t": "2026-10-28T15:30:00+05:00",
+              "time": "15:30",
+              "task": "CH-205",
+              "title": "Онлайн тапсырыс API және бизнес-логика (POST/GET /api/orders)",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-29",
+          "label": "Бс 29.10",
+          "events": [
+            {
+              "t": "2026-10-29T09:00:00+05:00",
+              "time": "09:00",
+              "task": "CH-209",
+              "title": "Брондау ағынының функционалдық тестілеуі",
+              "from": "backlog",
+              "to": "ready",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Ready толықтырылды, DoR тексерілді"
+            },
+            {
+              "t": "2026-10-29T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-205",
+              "title": "Онлайн тапсырыс API және бизнес-логика (POST/GET /api/orders)",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul",
+                "eleonora"
+              ],
+              "note": "Бірлескен тексеру: Назгүл + Элеонора"
+            },
+            {
+              "t": "2026-10-29T10:30:00+05:00",
+              "time": "10:30",
+              "task": "CH-201",
+              "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "eleonora"
+              ],
+              "note": "PR ашылды (шолушы: Нұрбиби)"
+            },
+            {
+              "t": "2026-10-29T10:45:00+05:00",
+              "time": "10:45",
+              "task": "CH-203",
+              "title": "API интеграциясы: тапсырыс және брондау формаларын backend-ке қосу",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Жұмыс басталды"
+            },
+            {
+              "t": "2026-10-29T12:00:00+05:00",
+              "time": "12:00",
+              "task": "CH-201",
+              "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-29T13:00:00+05:00",
+              "time": "13:00",
+              "task": "CH-206",
+              "title": "Брондау деректерін сақтау: Reservation моделі және POST /api/reservations",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "PR ашылды (шолушы: Элеонора)"
+            },
+            {
+              "t": "2026-10-29T14:00:00+05:00",
+              "time": "14:00",
+              "task": "CH-201",
+              "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+              "from": "testing",
+              "to": "in_progress",
+              "by": [
+                "nazgul",
+                "nurbibi"
+              ],
+              "note": "АҚАУ: себетте сан өзгергенде сома қайта есептелмейді — rework"
+            },
+            {
+              "t": "2026-10-29T14:30:00+05:00",
+              "time": "14:30",
+              "task": "CH-206",
+              "title": "Брондау деректерін сақтау: Reservation моделі және POST /api/reservations",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-29T16:00:00+05:00",
+              "time": "16:00",
+              "task": "CH-201",
+              "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Түзету шолуға жіберілді"
+            },
+            {
+              "t": "2026-10-29T16:45:00+05:00",
+              "time": "16:45",
+              "task": "CH-201",
+              "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-29T17:00:00+05:00",
+              "time": "17:00",
+              "task": "CH-206",
+              "title": "Брондау деректерін сақтау: Reservation моделі және POST /api/reservations",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul",
+                "eleonora"
+              ],
+              "note": "16:00 бірлескен тексеру сессиясында тексерілді"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "label": "Жм 30.10",
+          "events": [
+            {
+              "t": "2026-10-30T10:00:00+05:00",
+              "time": "10:00",
+              "task": "CH-201",
+              "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul",
+                "nurbibi"
+              ],
+              "note": "Бірлескен тексеру: ақау түзетілгені расталды"
+            },
+            {
+              "t": "2026-10-30T11:00:00+05:00",
+              "time": "11:00",
+              "task": "CH-203",
+              "title": "API интеграциясы: тапсырыс және брондау формаларын backend-ке қосу",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "eleonora"
+              ],
+              "note": "PR ашылды (шолушы: Нұрбиби)"
+            },
+            {
+              "t": "2026-10-30T12:00:00+05:00",
+              "time": "12:00",
+              "task": "CH-203",
+              "title": "API интеграциясы: тапсырыс және брондау формаларын backend-ке қосу",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-30T12:30:00+05:00",
+              "time": "12:30",
+              "task": "CH-208",
+              "title": "Онлайн тапсырыс ағынының функционалдық (E2E) тестілеуі",
+              "from": "in_progress",
+              "to": "code_review",
+              "by": [
+                "nazgul"
+              ],
+              "note": "Тест есебі шолуға жіберілді (шолушы: Нұрбиби)"
+            },
+            {
+              "t": "2026-10-30T13:00:00+05:00",
+              "time": "13:00",
+              "task": "CH-209",
+              "title": "Брондау ағынының функционалдық тестілеуі",
+              "from": "ready",
+              "to": "in_progress",
+              "by": [
+                "nazgul"
+              ],
+              "note": "CH-203 Testing-ке өткен соң басталды"
+            },
+            {
+              "t": "2026-10-30T14:00:00+05:00",
+              "time": "14:00",
+              "task": "CH-203",
+              "title": "API интеграциясы: тапсырыс және брондау формаларын backend-ке қосу",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "nazgul",
+                "nurbibi"
+              ],
+              "note": "Бірлескен тексеру: Назгүл + Нұрбиби"
+            },
+            {
+              "t": "2026-10-30T14:00:00+05:00",
+              "time": "14:00",
+              "task": "CH-208",
+              "title": "Онлайн тапсырыс ағынының функционалдық (E2E) тестілеуі",
+              "from": "code_review",
+              "to": "testing",
+              "by": [
+                "nurbibi"
+              ],
+              "note": "Шолу мақұлданды"
+            },
+            {
+              "t": "2026-10-30T16:00:00+05:00",
+              "time": "16:00",
+              "task": "CH-208",
+              "title": "Онлайн тапсырыс ағынының функционалдық (E2E) тестілеуі",
+              "from": "testing",
+              "to": "done",
+              "by": [
+                "eleonora"
+              ],
+              "note": "Нәтижелер расталды"
+            }
+          ]
+        }
+      ],
+      "stage_time_hours": {
+        "CH-104": {
+          "backlog": 115.0,
+          "ready": 30.25,
+          "in_progress": 91.75,
+          "code_review": 1.5,
+          "testing": 1.5,
+          "done": 99.0
+        },
+        "CH-108": {
+          "backlog": 93.5,
+          "ready": 47.75,
+          "in_progress": 23.25,
+          "code_review": 5.0,
+          "testing": 67.0,
+          "done": 102.5
+        },
+        "CH-111": {
+          "backlog": 140.0,
+          "ready": 118.75,
+          "in_progress": 6.75,
+          "code_review": 17.0,
+          "testing": 1.5,
+          "done": 55.0
+        },
+        "CH-201": {
+          "backlog": 261.0,
+          "ready": 4.25,
+          "in_progress": 44.25,
+          "code_review": 2.25,
+          "testing": 19.25,
+          "done": 8.0
+        },
+        "CH-202": {
+          "backlog": 235.0,
+          "ready": 2.25,
+          "in_progress": 26.75,
+          "code_review": 1.0,
+          "testing": 18.5,
+          "done": 55.5
+        },
+        "CH-203": {
+          "backlog": 284.0,
+          "ready": 23.75,
+          "in_progress": 24.25,
+          "code_review": 1.0,
+          "testing": 2.0,
+          "done": 4.0
+        },
+        "CH-204": {
+          "backlog": 235.0,
+          "ready": 0.25,
+          "in_progress": 24.75,
+          "code_review": 1.5,
+          "testing": 1.5,
+          "done": 76.0
+        },
+        "CH-205": {
+          "backlog": 240.0,
+          "ready": 20.25,
+          "in_progress": 26.75,
+          "code_review": 1.5,
+          "testing": 18.5,
+          "done": 32.0
+        },
+        "CH-206": {
+          "backlog": 261.0,
+          "ready": 26.25,
+          "in_progress": 22.75,
+          "code_review": 1.5,
+          "testing": 2.5,
+          "done": 25.0
+        },
+        "CH-207": {
+          "backlog": 235.0,
+          "ready": 0.5,
+          "in_progress": 5.5,
+          "code_review": 1.0,
+          "testing": 16.5,
+          "done": 80.5
+        },
+        "CH-208": {
+          "backlog": 284.0,
+          "ready": 0.25,
+          "in_progress": 49.25,
+          "code_review": 1.5,
+          "testing": 2.0,
+          "done": 2.0
+        },
+        "CH-209": {
+          "backlog": 306.0,
+          "ready": 28.0,
+          "in_progress": 5.0,
+          "code_review": 0.0,
+          "testing": 0.0,
+          "done": 0.0
+        }
+      }
+    }
+  },
+  "comparison": [
+    {
+      "key": "throughput",
+      "label": "Throughput (аяқталған тапсырмалар)",
+      "unit": "дана",
+      "better": "higher",
+      "s1": 9,
+      "s2": 11,
+      "delta": 2,
+      "pct": 22.22222222222222,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "avg_ct",
+      "label": "Average Cycle Time",
+      "unit": "күн",
+      "better": "lower",
+      "s1": 1.9965277777777777,
+      "s2": 2.0132575757575757,
+      "delta": 0.01672979797979801,
+      "pct": 0.8379446640316223,
+      "improved": false,
+      "trend": "same"
+    },
+    {
+      "key": "p85_ct",
+      "label": "P85 Cycle Time (nearest-rank)",
+      "unit": "күн",
+      "better": "lower",
+      "s1": 2.75,
+      "s2": 3.9479166666666665,
+      "delta": 1.1979166666666665,
+      "pct": 43.560606060606055,
+      "improved": false,
+      "trend": "worse"
+    },
+    {
+      "key": "avg_ct_new",
+      "label": "Average Cycle Time — спринт ішінде басталғандар",
+      "unit": "күн",
+      "better": "lower",
+      "s1": 1.9965277777777777,
+      "s2": 1.5810185185185184,
+      "delta": -0.4155092592592593,
+      "pct": -20.811594202898554,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "p85_ct_new",
+      "label": "P85 Cycle Time — спринт ішінде басталғандар",
+      "unit": "күн",
+      "better": "lower",
+      "s1": 2.75,
+      "s2": 2.1979166666666665,
+      "delta": -0.5520833333333335,
+      "pct": -20.07575757575758,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "avg_wip_eod",
+      "label": "Орташа WIP (күн соңы)",
+      "unit": "дана",
+      "better": "lower",
+      "s1": 4.4,
+      "s2": 3.0,
+      "delta": -1.4000000000000004,
+      "pct": -31.818181818181824,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "avg_wip_tw",
+      "label": "Орташа WIP (жұмыс уақыты бойынша)",
+      "unit": "дана",
+      "better": "lower",
+      "s1": 4.15,
+      "s2": 3.2222222222222223,
+      "delta": -0.927777777777778,
+      "pct": -22.35609103078983,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "peak_wip",
+      "label": "Ең үлкен WIP",
+      "unit": "дана",
+      "better": "lower",
+      "s1": 6,
+      "s2": 4,
+      "delta": -2,
+      "pct": -33.33333333333333,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "avg_eod_testing",
+      "label": "Testing: күн соңындағы орташа саны",
+      "unit": "дана",
+      "better": "lower",
+      "s1": 1.8,
+      "s2": 0.8,
+      "delta": -1.0,
+      "pct": -55.55555555555556,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "peak_testing",
+      "label": "Testing: ең үлкен саны",
+      "unit": "дана",
+      "better": "lower",
+      "s1": 4,
+      "s2": 2,
+      "delta": -2,
+      "pct": -50.0,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "testing_violations",
+      "label": "Testing WIP лимитінің бұзылуы",
+      "unit": "рет",
+      "better": "lower",
+      "s1": 2,
+      "s2": 0,
+      "delta": -2,
+      "pct": -100.0,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "avg_testing_hours",
+      "label": "Testing кезеңінде болудың орташа уақыты",
+      "unit": "сағ",
+      "better": "lower",
+      "s1": 18.666666666666668,
+      "s2": 13.704545454545455,
+      "delta": -4.962121212121213,
+      "pct": -26.58279220779221,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "completion_pct",
+      "label": "Аяқталған тапсырмалар үлесі",
+      "unit": "%",
+      "better": "higher",
+      "s1": 75.0,
+      "s2": 91.66666666666666,
+      "delta": 16.666666666666657,
+      "pct": 22.22222222222221,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "sp_completion_pct",
+      "label": "Аяқталған Story Points үлесі",
+      "unit": "%",
+      "better": "higher",
+      "s1": 74.35897435897436,
+      "s2": 92.5,
+      "delta": 18.141025641025635,
+      "pct": 24.39655172413792,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "cross_testing_pct",
+      "label": "Testing → Done ауысуына әзірлеушінің қатысуы",
+      "unit": "%",
+      "better": "higher",
+      "s1": 0.0,
+      "s2": 87.5,
+      "delta": 87.5,
+      "pct": null,
+      "improved": true,
+      "trend": "better"
+    },
+    {
+      "key": "rework",
+      "label": "Rework (кері қайтару) саны",
+      "unit": "рет",
+      "better": "lower",
+      "s1": 1,
+      "s2": 1,
+      "delta": 0,
+      "pct": 0.0,
+      "improved": null,
+      "trend": "same"
+    }
+  ],
+  "action_evaluation": {
+    "action_id": "RETRO-1-A1",
+    "metric_id": "avg_eod_testing",
+    "metric_name": "Testing бағанындағы күн соңындағы тапсырмалардың орташа саны",
+    "before": 1.8,
+    "after": 0.8,
+    "reduction_pct": 55.55555555555556,
+    "target_reduction_pct": 30,
+    "achieved": true,
+    "threshold_value": 1.26,
+    "supporting": {
+      "testing_violations": [
+        2,
+        0
+      ],
+      "peak_testing": [
+        4,
+        2
+      ],
+      "avg_testing_hours": [
+        18.666666666666668,
+        13.704545454545455
+      ],
+      "cross_testing_pct": [
+        0.0,
+        87.5
+      ]
+    }
+  }
+}

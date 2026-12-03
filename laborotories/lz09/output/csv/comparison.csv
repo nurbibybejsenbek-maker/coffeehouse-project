@@ -1,0 +1,17 @@
+﻿key,label,unit,sprint1,sprint2,delta,delta_pct,trend
+throughput,Throughput (аяқталған тапсырмалар),дана,9.0,11.0,2.0,22.22,better
+avg_ct,Average Cycle Time,күн,2.0,2.01,0.02,0.84,same
+p85_ct,P85 Cycle Time (nearest-rank),күн,2.75,3.95,1.2,43.56,worse
+avg_ct_new,Average Cycle Time — спринт ішінде басталғандар,күн,2.0,1.58,-0.42,-20.81,better
+p85_ct_new,P85 Cycle Time — спринт ішінде басталғандар,күн,2.75,2.2,-0.55,-20.08,better
+avg_wip_eod,Орташа WIP (күн соңы),дана,4.4,3.0,-1.4,-31.82,better
+avg_wip_tw,Орташа WIP (жұмыс уақыты бойынша),дана,4.15,3.22,-0.93,-22.36,better
+peak_wip,Ең үлкен WIP,дана,6.0,4.0,-2.0,-33.33,better
+avg_eod_testing,Testing: күн соңындағы орташа саны,дана,1.8,0.8,-1.0,-55.56,better
+peak_testing,Testing: ең үлкен саны,дана,4.0,2.0,-2.0,-50.0,better
+testing_violations,Testing WIP лимитінің бұзылуы,рет,2.0,0.0,-2.0,-100.0,better
+avg_testing_hours,Testing кезеңінде болудың орташа уақыты,сағ,18.67,13.7,-4.96,-26.58,better
+completion_pct,Аяқталған тапсырмалар үлесі,%,75.0,91.67,16.67,22.22,better
+sp_completion_pct,Аяқталған Story Points үлесі,%,74.36,92.5,18.14,24.4,better
+cross_testing_pct,Testing → Done ауысуына әзірлеушінің қатысуы,%,0.0,87.5,87.5,,better
+rework,Rework (кері қайтару) саны,рет,1.0,1.0,0.0,0.0,same

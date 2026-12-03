@@ -1,0 +1,118 @@
+{
+  "accessed": "2026-12-03",
+  "note": "Мәтін үзіндісі 2026-12-03 күні ашық беттен алынды. Талап тек сол бетте көрінген тұжырым болса ғана белгіленді.",
+  "items": [
+    {
+      "id": 1,
+      "role": "IT Project Manager (менеджер изменений)",
+      "employer": "Kaspi.kz, банк, Алматы",
+      "channel": "hh.kz",
+      "published": "2026-11-27",
+      "url": "https://almaty.hh.kz/vacancy/139929752",
+      "tags": ["experience", "tracker", "agile", "requirements", "english", "customer", "documentation", "sdlc"]
+    },
+    {
+      "id": 2,
+      "role": "Project Manager",
+      "employer": "ТОО КДС-Азия, аутсорс, Алматы",
+      "channel": "hh.kz",
+      "published": "2026-11-24",
+      "url": "https://almaty.hh.kz/vacancy/139778871",
+      "tags": ["experience", "tracker", "requirements", "customer", "documentation", "sdlc", "risk", "testing", "handover", "planning"]
+    },
+    {
+      "id": 3,
+      "role": "Project Manager (1С)",
+      "employer": "ТОО Кибернетика.com, интегратор, Алматы",
+      "channel": "hh.kz",
+      "published": "2026-11-23",
+      "url": "https://almaty.hh.kz/vacancy/139739187",
+      "tags": ["experience", "agile", "planning", "budget", "customer", "documentation", "risk"]
+    },
+    {
+      "id": 4,
+      "role": "Project Manager, Online bank",
+      "employer": "Freedom Bank Kazakhstan, Алматы",
+      "channel": "hh.kz",
+      "published": "2026-10-12",
+      "url": "https://almaty.hh.kz/vacancy/136211946",
+      "tags": ["experience", "documentation", "planning", "risk", "customer", "backlog"]
+    },
+    {
+      "id": 5,
+      "role": "IT Project Manager",
+      "employer": "ТОО Техинвест проект, Алматы, қашықтан",
+      "channel": "hh.kz",
+      "published": "2026-08-28",
+      "url": "https://almaty.hh.kz/vacancy/136744896",
+      "tags": ["experience", "requirements", "agile", "customer", "api", "backlog"]
+    },
+    {
+      "id": 6,
+      "role": "Scrum Master",
+      "employer": "Home Credit Bank / ForteBank, Алматы",
+      "channel": "hh.kz",
+      "published": null,
+      "url": "https://almaty.hh.kz/vacancy/135495854",
+      "tags": ["agile", "customer", "metrics"]
+    },
+    {
+      "id": 7,
+      "role": "Product Owner (KYC)",
+      "employer": "Beeline, Алматы",
+      "channel": "hh.kz",
+      "published": null,
+      "url": "https://almaty.hh.kz/vacancy/140044942",
+      "tags": ["experience", "metrics", "sql", "tracker", "agile", "compliance", "customer", "documentation"]
+    },
+    {
+      "id": 8,
+      "role": "Delivery Manager",
+      "employer": "Freedom Finance Global, Алматы",
+      "channel": "hh.kz",
+      "published": null,
+      "url": "https://almaty.hh.kz/vacancy/139773461",
+      "tags": ["experience", "tracker", "planning", "risk", "documentation", "agile", "reporting"]
+    },
+    {
+      "id": 9,
+      "role": "Бизнес-аналитик",
+      "employer": "Agile Soft, Алматы, қашықтан",
+      "channel": "hh.kz",
+      "published": null,
+      "url": "https://almaty.hh.kz/vacancy/130034029",
+      "tags": ["experience", "requirements", "customer", "documentation", "compliance", "backlog", "bpmn"]
+    },
+    {
+      "id": 10,
+      "role": "Жоба үйлестірушісі / бизнес-аналитик",
+      "employer": "Smart Parking Technologies, Алматы",
+      "channel": "joblum.com",
+      "published": null,
+      "url": "https://kz.joblum.com/job/proektnyj-koordinator-biznes-analitik-scrum/2040936",
+      "tags": ["experience", "tracker", "agile", "requirements", "planning", "customer", "risk"]
+    }
+  ],
+  "labels": {
+    "experience": "Жобалық тәжірибе кемінде 1 жыл",
+    "tracker": "Тапсырма трекері (Jira және аналогы)",
+    "agile": "Agile / Scrum / Kanban",
+    "requirements": "Талаптар, ТЗ, user story",
+    "english": "Ағылшын тілі",
+    "customer": "Тапсырыс берушімен коммуникация",
+    "documentation": "Құжаттау және вики",
+    "sdlc": "SDLC / шығару кезеңдері",
+    "risk": "Тәуекел мен тәуелділік",
+    "testing": "Тестілеуге қатысу",
+    "handover": "Пайдалануға беру",
+    "planning": "Мерзім мен жоспар",
+    "budget": "Бюджет және еңбек сыйымдылығы",
+    "backlog": "Бэклог және басымдық",
+    "api": "API, интеграция, дерекқор",
+    "metrics": "Процесс немесе өнім метрикасы",
+    "sql": "SQL",
+    "compliance": "Комплаенс / ИБ талабы",
+    "reporting": "Басшылыққа есеп",
+    "bpmn": "Процесті модельдеу (BPMN, UML)"
+  }
+}

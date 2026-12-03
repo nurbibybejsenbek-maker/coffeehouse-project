@@ -1,0 +1,763 @@
+{
+  "_comment": "CoffeeHouse №9 зертханалық жұмыс: тапсырмалар базасы. history — тапсырманың бағандар арасындағы әр ауысуы (to, at, by, note). Барлық метрика осы тарихтан автоматты есептеледі. Уақыт белдеуі +05:00.",
+  "tasks": [
+    {
+      "id": "CH-101",
+      "title": "Функционалдық талаптар және Acceptance Criteria (мәзір, өнім)",
+      "sprint": 1,
+      "assignee": "eleonora",
+      "reviewer": "nazgul",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "BA",
+      "user_story": "Команда мүшесі ретінде мен мәзір мен өнім беттерінің функционалдық талаптарын User Story және Acceptance Criteria түрінде көргім келеді, сонда әзірлеу бір мағыналы болады.",
+      "acceptance_criteria": [
+        "Мәзір мен өнім бойынша кемінде 6 User Story INVEST қағидасымен жазылған",
+        "Әр User Story-де Given/When/Then форматындағы кемінде 3 AC бар",
+        "Story-лер 1–2 күндік тапсырмаларға бөлінген",
+        "Талаптарды PM (Назгүл) және SA (Нұрбиби) келісті"
+      ],
+      "depends_on": [],
+      "code_refs": ["messages/kk.json", "README.md"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Backlog refinement кезінде Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-19T10:00:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-19T10:15:00+05:00", "by": ["eleonora"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-20T12:00:00+05:00", "by": ["eleonora"], "note": "Талаптар құжаты шолуға жіберілді (шолушы: Назгүл)" },
+        { "to": "testing", "at": "2026-10-20T15:00:00+05:00", "by": ["nazgul"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-21T10:00:00+05:00", "by": ["nazgul"], "note": "AC тексерілді, талаптар репозиторийге біріктірілді" }
+      ]
+    },
+    {
+      "id": "CH-102",
+      "title": "UI/UX: басты бет макеті, навигация және футер",
+      "sprint": 1,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "Frontend",
+      "user_story": "Келуші ретінде мен басты бетте кофехана туралы ақпаратты және мәзірге өтетін навигацияны көргім келеді, сонда сайтта оңай бағдарлаймын.",
+      "acceptance_criteria": [
+        "Header-де логотип, «Мәзір», «Брондау», «Байланыс» сілтемелері және тіл ауыстырғыш бар",
+        "≤768px экранда burger-мәзір ашылады",
+        "Footer-де мекенжай, жұмыс уақыты, байланыс телефоны көрсетілген",
+        "Lighthouse Accessibility ≥ 90"
+      ],
+      "depends_on": [{ "id": "CH-101", "type": "hard" }],
+      "code_refs": ["components/navbar.tsx", "components/footer.tsx", "components/hero-section.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-19T10:00:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-20T12:15:00+05:00", "by": ["eleonora"], "note": "CH-101 шолуға кеткен соң басталды" },
+        { "to": "code_review", "at": "2026-10-21T13:00:00+05:00", "by": ["eleonora"], "note": "PR ашылды (шолушы: Нұрбиби)" },
+        { "to": "testing", "at": "2026-10-21T17:00:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-22T14:00:00+05:00", "by": ["nazgul"], "note": "Мобильді және десктоп нұсқалары тексерілді, main-ге біріктірілді" }
+      ]
+    },
+    {
+      "id": "CH-103",
+      "title": "Мәзір беті: санаттар, іздеу және сүзгі",
+      "sprint": 1,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Жоғары",
+      "story_points": 5,
+      "area": "Frontend",
+      "user_story": "Клиент ретінде мен мәзірді санаттар бойынша (кофе, шай, десерт) көріп, атауы бойынша іздегім келеді, сонда қажетті сусынды тез табамын.",
+      "acceptance_criteria": [
+        "Санаттар табтар түрінде көрсетіледі, таңдалған санат белгіленеді",
+        "Іздеу 300 мс кідіріспен (debounce) жұмыс істейді",
+        "Нәтиже бос болса, «Ештеңе табылмады» хабарламасы шығады",
+        "Баға ₸ форматында көрсетіледі",
+        "Деректер GET /api/menu арқылы алынады"
+      ],
+      "depends_on": [{ "id": "CH-102", "type": "hard" }, { "id": "CH-106", "type": "soft", "note": "API келісімшарты бойынша mock деректермен басталады, біріктіру CH-106 аяқталған соң" }],
+      "code_refs": ["app/[locale]/menu/page.tsx", "components/menu-client.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-20T12:30:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-21T13:15:00+05:00", "by": ["eleonora"], "note": "Mock деректермен басталды" },
+        { "to": "code_review", "at": "2026-10-22T16:00:00+05:00", "by": ["eleonora"], "note": "PR ашылды (шолушы: Нұрбиби)" },
+        { "to": "testing", "at": "2026-10-22T17:30:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды. Testing-те 4 тапсырма — WIP лимиті (2) бұзылды" },
+        { "to": "done", "at": "2026-10-23T15:00:00+05:00", "by": ["nazgul"], "note": "Тест-кейстер өтті, main-ге біріктірілді" }
+      ]
+    },
+    {
+      "id": "CH-104",
+      "title": "Өнім карточкасы және өнімнің толық беті",
+      "sprint": 1,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Орташа",
+      "story_points": 5,
+      "area": "Frontend",
+      "user_story": "Клиент ретінде мен өнімнің суретін, құрамын, көлемін және бағасын көргім келеді, сонда таңдау жасау оңай болады.",
+      "acceptance_criteria": [
+        "Карточкада сурет, атауы, бағасы және «Толығырақ» батырмасы бар",
+        "/menu/[id] бетінде сипаттама, құрамы, калория және көлемі көрсетіледі",
+        "Жоқ id үшін 404 беті шығады",
+        "Суреттер lazy-load арқылы жүктеледі"
+      ],
+      "depends_on": [{ "id": "CH-103", "type": "hard" }, { "id": "CH-107", "type": "soft", "note": "Өнім API-і (CH-107) аяқталмайынша бет біріктірілмейді" }],
+      "code_refs": ["app/[locale]/menu/[id]/page.tsx", "app/[locale]/menu/[id]/menu-item-client.tsx", "components/featured-products.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-21T10:00:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-22T16:15:00+05:00", "by": ["eleonora"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-26T12:00:00+05:00", "by": ["eleonora"], "note": "Sprint 2: CH-107 түзетілген соң аяқталды, PR ашылды" },
+        { "to": "testing", "at": "2026-10-26T13:30:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-26T15:00:00+05:00", "by": ["nazgul", "nurbibi"], "note": "Бірлескен тексеру: Назгүл + Нұрбиби" }
+      ]
+    },
+    {
+      "id": "CH-105",
+      "title": "Жүйелік архитектура және ДБ сызбасы (Category, MenuItem)",
+      "sprint": 1,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "Backend",
+      "user_story": "Әзірлеуші ретінде мен мәзір деректерінің бірыңғай моделін алғым келеді, сонда frontend пен backend бір құрылыммен жұмыс істейді.",
+      "acceptance_criteria": [
+        "ER-диаграмма және архитектура сызбасы (Next.js App Router + API Routes + PostgreSQL) дайын",
+        "prisma/schema.prisma ішінде Category және MenuItem (kk/ru/en атаулары, баға, сурет, isAvailable) бар",
+        "Миграция таза ДБ-да қатесіз өтеді"
+      ],
+      "depends_on": [],
+      "code_refs": ["prisma/schema.prisma", "ARCHITECTURE.md"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-19T10:00:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-19T10:15:00+05:00", "by": ["nurbibi"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-20T11:00:00+05:00", "by": ["nurbibi"], "note": "PR ашылды (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-20T14:00:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-20T17:00:00+05:00", "by": ["nazgul"], "note": "Миграция тест ортасында тексерілді" }
+      ]
+    },
+    {
+      "id": "CH-106",
+      "title": "Мәзір API: GET /api/menu (санат және іздеу сүзгісі)",
+      "sprint": 1,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Жоғары",
+      "story_points": 5,
+      "area": "Backend",
+      "user_story": "Frontend әзірлеушісі ретінде мен мәзірді санат пен іздеу параметрі бойынша қайтаратын API алғым келеді, сонда мәзір беті нақты деректермен жұмыс істейді.",
+      "acceptance_criteria": [
+        "GET /api/menu?category=&q= 200 мәртебесімен JSON қайтарады",
+        "isAvailable=false өнімдер нәтижеге кірмейді",
+        "Қате параметрге 400 қайтарылады",
+        "Seed деректерінде жауап уақыты < 300 мс",
+        "ALL_API_ENDPOINTS.md жаңартылды"
+      ],
+      "depends_on": [{ "id": "CH-105", "type": "hard" }],
+      "code_refs": ["app/api/menu/route.ts", "ALL_API_ENDPOINTS.md"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-19T10:00:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-20T11:15:00+05:00", "by": ["nurbibi"], "note": "CH-105 шолуға кеткен соң басталды" },
+        { "to": "code_review", "at": "2026-10-21T16:00:00+05:00", "by": ["nurbibi"], "note": "PR ашылды (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-22T10:00:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-23T10:00:00+05:00", "by": ["nazgul"], "note": "API тест-кейстері өтті (Testing кезегінде 1 күн күтті)" }
+      ]
+    },
+    {
+      "id": "CH-107",
+      "title": "Өнім API: GET /api/menu/[id] және seed деректері",
+      "sprint": 1,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Орташа",
+      "story_points": 3,
+      "area": "Backend",
+      "user_story": "Frontend әзірлеушісі ретінде мен бір өнімнің толық ақпаратын id бойынша алғым келеді, сонда өнім беті толық ақпарат көрсетеді.",
+      "acceptance_criteria": [
+        "GET /api/menu/[id] 200 мәртебесімен толық өнімді қайтарады",
+        "Жоқ id үшін 404 қайтарылады",
+        "Seed деректерінде кемінде 20 өнім суретімен бар",
+        "Барлық өнімнің сипаттамасы үш тілде (kk/ru/en)"
+      ],
+      "depends_on": [{ "id": "CH-105", "type": "hard" }],
+      "code_refs": ["app/api/menu/[id]/route.ts", "prisma/seed.ts"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-19T10:30:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-21T16:15:00+05:00", "by": ["nurbibi"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-22T12:00:00+05:00", "by": ["nurbibi"], "note": "PR ашылды (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-22T15:00:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды. Testing-те 3 тапсырма — WIP лимиті (2) бұзылды" },
+        { "to": "in_progress", "at": "2026-10-23T13:00:00+05:00", "by": ["nazgul"], "note": "АҚАУ: 6 өнімде сурет пен қазақша сипаттама жоқ — rework" },
+        { "to": "code_review", "at": "2026-10-23T15:30:00+05:00", "by": ["nurbibi"], "note": "Seed түзетілді, қайта шолуға жіберілді" },
+        { "to": "testing", "at": "2026-10-23T16:30:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-23T17:30:00+05:00", "by": ["nazgul"], "note": "Ақау түзетілгені расталды" }
+      ]
+    },
+    {
+      "id": "CH-108",
+      "title": "Тапсырма тарихын жүргізу (event log, CSV экспорт)",
+      "sprint": 1,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Төмен",
+      "story_points": 2,
+      "area": "Backend",
+      "user_story": "PM ретінде мен әр тапсырманың бағандар арасындағы ауысу уақытын көргім келеді, сонда Cycle Time мен Throughput автоматты есептеледі.",
+      "acceptance_criteria": [
+        "Әр ауысу (баған, уақыт, кім) сақталады",
+        "Тарих CSV форматына экспортталады",
+        "Уақыт белгілері ISO-8601 (+05:00) форматында",
+        "Тарихтан Cycle Time есептейтін функция бар"
+      ],
+      "depends_on": [{ "id": "CH-109", "type": "hard" }],
+      "code_refs": ["lab09/data/tasks.json", "lab09/scripts/metrics.py", "lab09/scripts/export_csv.py"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-20T12:30:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-22T12:15:00+05:00", "by": ["nurbibi"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-23T11:30:00+05:00", "by": ["nurbibi"], "note": "PR ашылды (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-23T16:30:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды, спринт соңына дейін тексеріліп үлгермеді" },
+        { "to": "done", "at": "2026-10-26T11:30:00+05:00", "by": ["nazgul", "eleonora"], "note": "Sprint 2: бірлескен тексеру (Назгүл + Элеонора)" }
+      ]
+    },
+    {
+      "id": "CH-109",
+      "title": "Kanban тақтасын, WIP лимиттерін және DoR/DoD баптау",
+      "sprint": 1,
+      "assignee": "nazgul",
+      "reviewer": "nurbibi",
+      "priority": "Жоғары",
+      "story_points": 2,
+      "area": "PM",
+      "user_story": "Команда ретінде біз ортақ ережелері бар тақтада жұмыс істегіміз келеді, сонда жұмыс ағыны мен кедергілер бәрімізге көрінеді.",
+      "acceptance_criteria": [
+        "6 баған құрылған (Product Backlog → Done)",
+        "WIP лимиттері белгіленген және негізделген",
+        "DoR (5 критерий) және DoD (6 критерий) жазылған",
+        "Бағандар арасындағы ауысу ережелерін команда қабылдады"
+      ],
+      "depends_on": [],
+      "code_refs": ["lab09/data/project.json", "lab09/dashboard/index.html"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-19T10:00:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-19T10:15:00+05:00", "by": ["nazgul"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-19T15:00:00+05:00", "by": ["nazgul"], "note": "Тақта ережелері шолуға жіберілді (шолушы: Нұрбиби)" },
+        { "to": "testing", "at": "2026-10-19T17:00:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-20T09:30:00+05:00", "by": ["eleonora"], "note": "Стендапта команда қабылдады" }
+      ]
+    },
+    {
+      "id": "CH-110",
+      "title": "Sprint 1 тест-жоспары және тест-кейстер (мәзір, өнім)",
+      "sprint": 1,
+      "assignee": "nazgul",
+      "reviewer": "eleonora",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "QA",
+      "user_story": "QA ретінде мен әр AC үшін тест-кейстер дайындағым келеді, сонда тестілеу толық әрі қайталанатын болады.",
+      "acceptance_criteria": [
+        "Әр AC-ге кемінде 1 тест-кейс жазылған",
+        "Позитивті және негативті сценарийлер бар",
+        "Тест деректері дайындалған",
+        "User Story → Test Case трассалану матрицасы бар"
+      ],
+      "depends_on": [{ "id": "CH-101", "type": "soft", "note": "Алғашқы нұсқа жоба US-тері бойынша, соңғы нұсқа CH-101 аяқталған соң" }],
+      "code_refs": ["test-api.sh"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-19T10:30:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-19T15:30:00+05:00", "by": ["nazgul"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-21T11:00:00+05:00", "by": ["nazgul"], "note": "Тест-жоспар шолуға жіберілді (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-21T14:00:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-22T09:30:00+05:00", "by": ["eleonora"], "note": "Трассалану матрицасы тексерілді" }
+      ]
+    },
+    {
+      "id": "CH-111",
+      "title": "Мәзір мен өнім беттерінің регрессиялық тестілеуі",
+      "sprint": 1,
+      "assignee": "nazgul",
+      "reviewer": "eleonora",
+      "priority": "Орташа",
+      "story_points": 3,
+      "area": "QA",
+      "user_story": "Өнім иесі ретінде мен мәзір мен өнім беттерінің бірге дұрыс жұмыс істейтініне сенімді болғым келеді, сонда оларды пайдаланушыларға көрсете аламын.",
+      "acceptance_criteria": [
+        "CH-110 тест-кейстерінің барлығы орындалды",
+        "Critical/Major ақау жоқ",
+        "Chrome, Safari және мобильді браузерде тексерілді",
+        "Тест есебі дайын"
+      ],
+      "depends_on": [
+        { "id": "CH-103", "type": "hard" },
+        { "id": "CH-104", "type": "hard" },
+        { "id": "CH-106", "type": "hard" },
+        { "id": "CH-107", "type": "hard" },
+        { "id": "CH-110", "type": "hard" }
+      ],
+      "code_refs": ["test-api.sh"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-22T11:00:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-27T09:45:00+05:00", "by": ["nazgul"], "note": "Sprint 2: барлық тәуелділіктер аяқталған соң басталды" },
+        { "to": "code_review", "at": "2026-10-27T16:30:00+05:00", "by": ["nazgul"], "note": "Тест есебі шолуға жіберілді (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-28T09:30:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-28T11:00:00+05:00", "by": ["eleonora"], "note": "Тест нәтижелері расталды" }
+      ]
+    },
+    {
+      "id": "CH-112",
+      "title": "Бейімделгіш дизайн және қолжетімділік тексерісі",
+      "sprint": 1,
+      "assignee": "nazgul",
+      "reviewer": "nurbibi",
+      "priority": "Орташа",
+      "story_points": 2,
+      "area": "QA",
+      "user_story": "Смартфон қолданушысы ретінде мен сайтты кез келген экранда ыңғайлы оқығым келеді, сонда мәзірді телефоннан қарай аламын.",
+      "acceptance_criteria": [
+        "360 / 768 / 1280 px брейкпоинттерде тексерілді",
+        "Мәтін контрасты WCAG AA талабына сай",
+        "Табылған ақаулар трекерге тіркелді"
+      ],
+      "depends_on": [{ "id": "CH-102", "type": "hard" }],
+      "code_refs": ["tailwind.config.ts", "app/globals.css"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-21T10:00:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-21T15:00:00+05:00", "by": ["nazgul"], "note": "Жұмыс басталды (CH-102 шолу нұсқасында)" },
+        { "to": "code_review", "at": "2026-10-22T11:00:00+05:00", "by": ["nazgul"], "note": "Тексеру есебі шолуға жіберілді (шолушы: Нұрбиби)" },
+        { "to": "testing", "at": "2026-10-22T14:30:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-23T11:00:00+05:00", "by": ["nurbibi"], "note": "Нәтижелер расталды" }
+      ]
+    },
+    {
+      "id": "CH-201",
+      "title": "Онлайн тапсырыс интерфейсі: себет және тапсырысты рәсімдеу",
+      "sprint": 2,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Жоғары",
+      "story_points": 5,
+      "area": "Frontend",
+      "user_story": "Клиент ретінде мен мәзірден өнімдерді себетке қосып, онлайн тапсырыс бергім келеді, сонда кезекте күтпеймін.",
+      "acceptance_criteria": [
+        "Себетке қосу, өшіру және санын өзгерту жұмыс істейді",
+        "Жалпы сома әр өзгерісте автоматты қайта есептеледі",
+        "Тапсырыс формасы: аты, телефон (+7), тапсырыс түрі (өзімен алып кету / орында)",
+        "Валидация хабарламалары қазақ тілінде",
+        "Сәтті тапсырыстан кейін тапсырыс нөмірі мен QR-код көрсетіледі"
+      ],
+      "depends_on": [{ "id": "CH-204", "type": "hard" }, { "id": "CH-205", "type": "soft", "note": "API келісімшарты бойынша басталады" }],
+      "code_refs": ["app/[locale]/cart/page.tsx", "app/[locale]/order/page.tsx", "components/cart-button.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-27T12:00:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-27T16:15:00+05:00", "by": ["eleonora"], "note": "Testing-те 1 тапсырма (< 2) — ереже бойынша жаңа жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-29T10:30:00+05:00", "by": ["eleonora"], "note": "PR ашылды (шолушы: Нұрбиби)" },
+        { "to": "testing", "at": "2026-10-29T12:00:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "in_progress", "at": "2026-10-29T14:00:00+05:00", "by": ["nazgul", "nurbibi"], "note": "АҚАУ: себетте сан өзгергенде сома қайта есептелмейді — rework" },
+        { "to": "code_review", "at": "2026-10-29T16:00:00+05:00", "by": ["eleonora"], "note": "Түзету шолуға жіберілді" },
+        { "to": "testing", "at": "2026-10-29T16:45:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-30T10:00:00+05:00", "by": ["nazgul", "nurbibi"], "note": "Бірлескен тексеру: ақау түзетілгені расталды" }
+      ]
+    },
+    {
+      "id": "CH-202",
+      "title": "Үстел брондау формасы (UI)",
+      "sprint": 2,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "Frontend",
+      "user_story": "Клиент ретінде мен күнді, уақытты және қонақ санын таңдап үстел брондағым келеді, сонда келгенде орын дайын болады.",
+      "acceptance_criteria": [
+        "Күнтізбеде өткен күндер бұғатталған",
+        "Уақыт слоттары 30 минут қадаммен",
+        "Қонақ саны 1–10 аралығында",
+        "Телефон нөмірі валидацияланады",
+        "Форма мобильді экранда дұрыс көрсетіледі"
+      ],
+      "depends_on": [],
+      "code_refs": ["app/[locale]/reservation/page.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-26T10:00:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-26T12:15:00+05:00", "by": ["eleonora"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-27T15:00:00+05:00", "by": ["eleonora"], "note": "PR ашылды (шолушы: Нұрбиби)" },
+        { "to": "testing", "at": "2026-10-27T16:00:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-28T10:30:00+05:00", "by": ["nazgul"], "note": "Тексерілді (Нұрбиби CH-205-пен бос болмады)" }
+      ]
+    },
+    {
+      "id": "CH-203",
+      "title": "API интеграциясы: тапсырыс және брондау формаларын backend-ке қосу",
+      "sprint": 2,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "Frontend",
+      "user_story": "Клиент ретінде мен жіберген тапсырыс пен бронь шынымен сақталып, растау алғым келеді, сонда өз тапсырысыма сенімді боламын.",
+      "acceptance_criteria": [
+        "Формалар POST /api/orders және POST /api/reservations шақырады",
+        "Жіберу кезінде жүктелу күйі көрсетіледі",
+        "4xx/5xx жауаптарында түсінікті қате хабарламасы шығады",
+        "Сәтті жауаптан кейін /order/[id] немесе /reservation/[id] растау беті ашылады"
+      ],
+      "depends_on": [
+        { "id": "CH-201", "type": "hard" },
+        { "id": "CH-202", "type": "hard" },
+        { "id": "CH-205", "type": "hard" },
+        { "id": "CH-206", "type": "soft", "note": "Алдымен тапсырыс интеграцияланады, брондау CH-206 аяқталған соң" }
+      ],
+      "code_refs": ["app/[locale]/order/[id]/page.tsx", "app/[locale]/reservation/[id]/page.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-28T11:00:00+05:00", "by": ["nazgul"], "note": "Backlog refinement: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-29T10:45:00+05:00", "by": ["eleonora"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-30T11:00:00+05:00", "by": ["eleonora"], "note": "PR ашылды (шолушы: Нұрбиби)" },
+        { "to": "testing", "at": "2026-10-30T12:00:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-30T14:00:00+05:00", "by": ["nazgul", "nurbibi"], "note": "Бірлескен тексеру: Назгүл + Нұрбиби" }
+      ]
+    },
+    {
+      "id": "CH-204",
+      "title": "Тапсырыс модельдері (Order, OrderItem) және API келісімшарты",
+      "sprint": 2,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "Backend",
+      "user_story": "Жүйелік аналитик ретінде мен тапсырыс деректерінің моделі мен API келісімшартын бекіткім келеді, сонда frontend пен backend қатар жұмыс істей алады.",
+      "acceptance_criteria": [
+        "Order (status, type: PICKUP/DINE_IN, total) және OrderItem модельдері бар",
+        "Миграция қатесіз өтеді",
+        "API келісімшарты API_DOCUMENTATION.md-де сипатталған",
+        "Баға серверде есептелетіні туралы ереже бекітілген"
+      ],
+      "depends_on": [{ "id": "CH-105", "type": "hard" }],
+      "code_refs": ["prisma/schema.prisma", "API_DOCUMENTATION.md"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nurbibi"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-26T10:00:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-26T10:15:00+05:00", "by": ["nurbibi"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-27T11:00:00+05:00", "by": ["nurbibi"], "note": "PR ашылды (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-27T12:30:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-27T14:00:00+05:00", "by": ["nazgul", "eleonora"], "note": "Бірлескен тексеру: Назгүл + Элеонора" }
+      ]
+    },
+    {
+      "id": "CH-205",
+      "title": "Онлайн тапсырыс API және бизнес-логика (POST/GET /api/orders)",
+      "sprint": 2,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Жоғары",
+      "story_points": 5,
+      "area": "Backend",
+      "user_story": "Кофехана иесі ретінде мен әр тапсырыстың сомасы серверде дұрыс есептеліп сақталғанын қалаймын, сонда төлем мен есеп дұрыс болады.",
+      "acceptance_criteria": [
+        "POST /api/orders zod арқылы валидацияланады",
+        "Бағалар ДБ-дан алынады (клиент жіберген бағаға сенбейді)",
+        "isAvailable=false өнімге 409 қайтарылады",
+        "Тапсырыс нөмірі қайталанбайды",
+        "GET /api/orders/[id] тапсырыс мәртебесін қайтарады",
+        "Негізгі логикаға unit-тесттер жазылған"
+      ],
+      "depends_on": [{ "id": "CH-204", "type": "hard" }],
+      "code_refs": ["app/api/orders/route.ts", "app/api/orders/[id]/route.ts"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nurbibi"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-26T15:00:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-27T11:15:00+05:00", "by": ["nurbibi"], "note": "CH-204 шолуға кеткен соң басталды" },
+        { "to": "code_review", "at": "2026-10-28T14:00:00+05:00", "by": ["nurbibi"], "note": "PR ашылды (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-28T15:30:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-29T10:00:00+05:00", "by": ["nazgul", "eleonora"], "note": "Бірлескен тексеру: Назгүл + Элеонора" }
+      ]
+    },
+    {
+      "id": "CH-206",
+      "title": "Брондау деректерін сақтау: Reservation моделі және POST /api/reservations",
+      "sprint": 2,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "Backend",
+      "user_story": "Әкімші ретінде мен әр бронь деректер базасында сақталып, бір үстелге қайталанған бронь жасалмағанын қалаймын, сонда қонақтар арасында шиеленіс болмайды.",
+      "acceptance_criteria": [
+        "Reservation моделі: күні, уақыты, қонақ саны, үстел, телефон, мәртебе",
+        "Бір үстелге бір уақытқа екінші бронь 409 қайтарады",
+        "Өткен уақытқа бронь 400 қайтарады",
+        "GET /api/reservations/[id] броньды қайтарады"
+      ],
+      "depends_on": [{ "id": "CH-105", "type": "hard" }],
+      "code_refs": ["app/api/reservations/route.ts", "app/api/reservations/[id]/route.ts", "prisma/schema.prisma"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nurbibi"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-27T12:00:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-28T14:15:00+05:00", "by": ["nurbibi"], "note": "Testing бос — ереже бойынша жаңа жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-29T13:00:00+05:00", "by": ["nurbibi"], "note": "PR ашылды (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-29T14:30:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-29T17:00:00+05:00", "by": ["nazgul", "eleonora"], "note": "16:00 бірлескен тексеру сессиясында тексерілді" }
+      ]
+    },
+    {
+      "id": "CH-207",
+      "title": "Sprint 2 тест-жоспары: тапсырыс және брондау тест-кейстері",
+      "sprint": 2,
+      "assignee": "nazgul",
+      "reviewer": "eleonora",
+      "priority": "Жоғары",
+      "story_points": 2,
+      "area": "QA",
+      "user_story": "QA ретінде мен тапсырыс пен брондаудың тест-кейстерін спринт басында дайындағым келеді, сонда әзірлеушілер тестілеуге ерте қатыса алады.",
+      "acceptance_criteria": [
+        "CH-201…CH-206 әр AC-іне тест-кейс жазылған",
+        "Шекаралық мәндер (қонақ саны 0/1/10/11, бос себет) қамтылған",
+        "API тест жиынтығы (test-api.sh) кеңейтілген"
+      ],
+      "depends_on": [],
+      "code_refs": ["test-api.sh"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-26T10:00:00+05:00", "by": ["nazgul"], "note": "Sprint Planning: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-26T10:30:00+05:00", "by": ["nazgul"], "note": "Жұмыс басталды" },
+        { "to": "code_review", "at": "2026-10-26T16:00:00+05:00", "by": ["nazgul"], "note": "Тест-жоспар шолуға жіберілді (шолушы: Элеонора)" },
+        { "to": "testing", "at": "2026-10-26T17:00:00+05:00", "by": ["eleonora"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-27T09:30:00+05:00", "by": ["eleonora"], "note": "Тест-кейстер расталды" }
+      ]
+    },
+    {
+      "id": "CH-208",
+      "title": "Онлайн тапсырыс ағынының функционалдық (E2E) тестілеуі",
+      "sprint": 2,
+      "assignee": "nazgul",
+      "reviewer": "nurbibi",
+      "priority": "Жоғары",
+      "story_points": 3,
+      "area": "QA",
+      "user_story": "Өнім иесі ретінде мен мәзірден растау бетіне дейінгі тапсырыс сценарийінің толық жұмыс істейтініне сенімді болғым келеді.",
+      "acceptance_criteria": [
+        "Мәзір → себет → тапсырыс → растау сценарийі өтті",
+        "Негативті сценарийлер: бос себет, қате телефон, қолжетімсіз өнім",
+        "Табылған ақаулар тіркеліп, қайта тексерілді",
+        "Тест есебі дайын"
+      ],
+      "depends_on": [
+        { "id": "CH-201", "type": "soft", "note": "Тест сценарийлері ерте дайындалады, орындау CH-201/203/205 аяқталған соң" },
+        { "id": "CH-203", "type": "soft" },
+        { "id": "CH-205", "type": "soft" }
+      ],
+      "code_refs": ["test-api.sh"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-28T11:00:00+05:00", "by": ["nazgul"], "note": "Backlog refinement: DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-28T11:15:00+05:00", "by": ["nazgul"], "note": "Тест сценарийлері ерте дайындала бастады" },
+        { "to": "code_review", "at": "2026-10-30T12:30:00+05:00", "by": ["nazgul"], "note": "Тест есебі шолуға жіберілді (шолушы: Нұрбиби)" },
+        { "to": "testing", "at": "2026-10-30T14:00:00+05:00", "by": ["nurbibi"], "note": "Шолу мақұлданды" },
+        { "to": "done", "at": "2026-10-30T16:00:00+05:00", "by": ["eleonora"], "note": "Нәтижелер расталды" }
+      ]
+    },
+    {
+      "id": "CH-209",
+      "title": "Брондау ағынының функционалдық тестілеуі",
+      "sprint": 2,
+      "assignee": "nazgul",
+      "reviewer": "nurbibi",
+      "priority": "Орташа",
+      "story_points": 3,
+      "area": "QA",
+      "user_story": "Өнім иесі ретінде мен брондау сценарийінің (форма → API → растау) дұрыс жұмыс істейтініне сенімді болғым келеді.",
+      "acceptance_criteria": [
+        "Брондау → растау беті сценарийі өтті",
+        "Қайталанған бронь және өткен уақыт сценарийлері тексерілді",
+        "Тест есебі дайын"
+      ],
+      "depends_on": [
+        { "id": "CH-202", "type": "hard" },
+        { "id": "CH-203", "type": "hard" },
+        { "id": "CH-206", "type": "hard" }
+      ],
+      "code_refs": ["test-api.sh"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" },
+        { "to": "ready", "at": "2026-10-29T09:00:00+05:00", "by": ["nazgul"], "note": "Ready толықтырылды, DoR тексерілді" },
+        { "to": "in_progress", "at": "2026-10-30T13:00:00+05:00", "by": ["nazgul"], "note": "CH-203 Testing-ке өткен соң басталды" }
+      ]
+    },
+    {
+      "id": "CH-301",
+      "title": "Адалдық бағдарламасы: бонус жинау және жұмсау",
+      "sprint": null,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Жоғары",
+      "story_points": 8,
+      "area": "Backend",
+      "user_story": "Тұрақты клиент ретінде мен әр тапсырыстан бонус жинап, келесі тапсырыста жұмсағым келеді, сонда кофехананы қайта таңдаймын.",
+      "acceptance_criteria": [
+        "Тапсырыс сомасының 2%-ы бонус ретінде есептеледі",
+        "Бонус тапсырыс сомасының 30%-ына дейін жұмсалады",
+        "Профильде бонус тарихы көрсетіледі"
+      ],
+      "depends_on": [{ "id": "CH-205", "type": "hard" }],
+      "code_refs": ["app/[locale]/profile/page.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": false },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді (Sprint 3 үміткері)" }
+      ]
+    },
+    {
+      "id": "CH-302",
+      "title": "Өзіммен алып кету: дайын болу уақытын таңдау",
+      "sprint": null,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Жоғары",
+      "story_points": 5,
+      "area": "Frontend",
+      "user_story": "Асығыс клиент ретінде мен тапсырысымды алып кететін уақытты таңдағым келеді, сонда келгенде кофе дайын болады.",
+      "acceptance_criteria": [
+        "Тапсырыс түрі «Өзіммен алып кету» болса, 15 минуттық слоттар ұсынылады",
+        "Растау бетінде болжамды дайын болу уақыты көрсетіледі"
+      ],
+      "depends_on": [{ "id": "CH-201", "type": "hard" }],
+      "code_refs": ["app/[locale]/order/page.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" }
+      ]
+    },
+    {
+      "id": "CH-303",
+      "title": "Байланыс беті және интерактивті карта",
+      "sprint": null,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Орташа",
+      "story_points": 3,
+      "area": "Frontend",
+      "user_story": "Жаңа клиент ретінде мен кофехананың мекенжайын картадан көріп, байланыс телефонын тапқым келеді.",
+      "acceptance_criteria": [
+        "Картада барлық филиалдар белгіленген",
+        "Байланыс формасы POST /api/contact арқылы жіберіледі"
+      ],
+      "depends_on": [],
+      "code_refs": ["app/[locale]/contact/page.tsx", "app/api/contact/route.ts"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Product Backlog-қа енгізілді" }
+      ]
+    },
+    {
+      "id": "CH-304",
+      "title": "Kaspi Pay өндірістік интеграциясы",
+      "sprint": null,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Орташа",
+      "story_points": 8,
+      "area": "Backend",
+      "user_story": "Клиент ретінде мен онлайн тапсырысты Kaspi арқылы төлегім келеді.",
+      "acceptance_criteria": [
+        "Төлем sandbox режимінен өндірістік режимге ауысады",
+        "Төлем мәртебесі тапсырыспен синхрондалады"
+      ],
+      "depends_on": [{ "id": "CH-205", "type": "hard" }],
+      "code_refs": ["app/api/payments/route.ts"],
+      "dor": { "story_clear": true, "ac_defined": false, "assignee": true, "estimated": false, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nurbibi"], "note": "Product Backlog-қа енгізілді (AC нақтылануы керек)" }
+      ]
+    },
+    {
+      "id": "CH-305",
+      "title": "Тапсырыс мәртебесі туралы Telegram/SMS хабарлама",
+      "sprint": null,
+      "assignee": "nurbibi",
+      "reviewer": "eleonora",
+      "priority": "Төмен",
+      "story_points": 5,
+      "area": "Backend",
+      "user_story": "Клиент ретінде мен тапсырысым дайын болғанда хабарлама алғым келеді.",
+      "acceptance_criteria": [
+        "Мәртебе READY болғанда хабарлама жіберіледі"
+      ],
+      "depends_on": [{ "id": "CH-205", "type": "hard" }],
+      "code_refs": [],
+      "dor": { "story_clear": true, "ac_defined": false, "assignee": false, "estimated": false, "deps_identified": false },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["eleonora"], "note": "Идея ретінде енгізілді" }
+      ]
+    },
+    {
+      "id": "CH-306",
+      "title": "Жүктемелік тестілеу (мәзір және тапсырыс API)",
+      "sprint": null,
+      "assignee": "nazgul",
+      "reviewer": "nurbibi",
+      "priority": "Орташа",
+      "story_points": 3,
+      "area": "QA",
+      "user_story": "PM ретінде мен түскі уақыттағы жүктемеде (50 RPS) API-дің тұрақты жұмыс істейтінін білгім келеді.",
+      "acceptance_criteria": [
+        "50 RPS жүктемеде p95 жауап уақыты < 500 мс",
+        "Қателер үлесі < 1%"
+      ],
+      "depends_on": [{ "id": "CH-205", "type": "hard" }],
+      "code_refs": ["test-api.sh"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-16T15:00:00+05:00", "by": ["nazgul"], "note": "Product Backlog-қа енгізілді" }
+      ]
+    },
+    {
+      "id": "CH-307",
+      "title": "Өнім карточкасында аллергендерді көрсету",
+      "sprint": null,
+      "assignee": "eleonora",
+      "reviewer": "nurbibi",
+      "priority": "Төмен",
+      "story_points": 2,
+      "area": "Frontend",
+      "user_story": "Аллергиясы бар клиент ретінде мен өнімнің құрамындағы аллергендерді көргім келеді.",
+      "acceptance_criteria": [
+        "Карточкада аллерген белгішелері (сүт, жаңғақ, глютен) көрсетіледі"
+      ],
+      "depends_on": [{ "id": "CH-104", "type": "hard" }],
+      "code_refs": ["app/[locale]/menu/[id]/menu-item-client.tsx"],
+      "dor": { "story_clear": true, "ac_defined": true, "assignee": true, "estimated": true, "deps_identified": true },
+      "history": [
+        { "to": "backlog", "at": "2026-10-23T16:30:00+05:00", "by": ["eleonora"], "note": "Sprint 1 Review кері байланысы бойынша қосылды" }
+      ]
+    }
+  ]
+}
