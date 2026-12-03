@@ -1,0 +1,150 @@
+{
+  "n": 10,
+  "accessed": "2026-12-03",
+  "channels": {
+    "hh.kz": 9,
+    "joblum.com": 1
+  },
+  "rows": [
+    {
+      "tag": "experience",
+      "label": "Жобалық тәжірибе кемінде 1 жыл",
+      "count": 9,
+      "share": 0.9,
+      "group": "ядро"
+    },
+    {
+      "tag": "customer",
+      "label": "Тапсырыс берушімен коммуникация",
+      "count": 9,
+      "share": 0.9,
+      "group": "ядро"
+    },
+    {
+      "tag": "agile",
+      "label": "Agile / Scrum / Kanban",
+      "count": 7,
+      "share": 0.7,
+      "group": "ядро"
+    },
+    {
+      "tag": "documentation",
+      "label": "Құжаттау және вики",
+      "count": 7,
+      "share": 0.7,
+      "group": "ядро"
+    },
+    {
+      "tag": "planning",
+      "label": "Мерзім мен жоспар",
+      "count": 5,
+      "share": 0.5,
+      "group": "ядро"
+    },
+    {
+      "tag": "requirements",
+      "label": "Талаптар, ТЗ, user story",
+      "count": 5,
+      "share": 0.5,
+      "group": "ядро"
+    },
+    {
+      "tag": "tracker",
+      "label": "Тапсырма трекері (Jira және аналогы)",
+      "count": 5,
+      "share": 0.5,
+      "group": "ядро"
+    },
+    {
+      "tag": "risk",
+      "label": "Тәуекел мен тәуелділік",
+      "count": 5,
+      "share": 0.5,
+      "group": "ядро"
+    },
+    {
+      "tag": "backlog",
+      "label": "Бэклог және басымдық",
+      "count": 3,
+      "share": 0.3,
+      "group": "жиі"
+    },
+    {
+      "tag": "sdlc",
+      "label": "SDLC / шығару кезеңдері",
+      "count": 2,
+      "share": 0.2,
+      "group": "сирек"
+    },
+    {
+      "tag": "compliance",
+      "label": "Комплаенс / ИБ талабы",
+      "count": 2,
+      "share": 0.2,
+      "group": "сирек"
+    },
+    {
+      "tag": "metrics",
+      "label": "Процесс немесе өнім метрикасы",
+      "count": 2,
+      "share": 0.2,
+      "group": "сирек"
+    },
+    {
+      "tag": "api",
+      "label": "API, интеграция, дерекқор",
+      "count": 1,
+      "share": 0.1,
+      "group": "сирек"
+    },
+    {
+      "tag": "sql",
+      "label": "SQL",
+      "count": 1,
+      "share": 0.1,
+      "group": "сирек"
+    },
+    {
+      "tag": "english",
+      "label": "Ағылшын тілі",
+      "count": 1,
+      "share": 0.1,
+      "group": "сирек"
+    },
+    {
+      "tag": "reporting",
+      "label": "Басшылыққа есеп",
+      "count": 1,
+      "share": 0.1,
+      "group": "сирек"
+    },
+    {
+      "tag": "budget",
+      "label": "Бюджет және еңбек сыйымдылығы",
+      "count": 1,
+      "share": 0.1,
+      "group": "сирек"
+    },
+    {
+      "tag": "handover",
+      "label": "Пайдалануға беру",
+      "count": 1,
+      "share": 0.1,
+      "group": "сирек"
+    },
+    {
+      "tag": "bpmn",
+      "label": "Процесті модельдеу (BPMN, UML)",
+      "count": 1,
+      "share": 0.1,
+      "group": "сирек"
+    },
+    {
+      "tag": "testing",
+      "label": "Тестілеуге қатысу",
+      "count": 1,
+      "share": 0.1,
+      "group": "сирек"
+    }
+  ]
+}

@@ -29,7 +29,7 @@ A modern, responsive, and accessible coffee shop web application with public sto
 
 - **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS, Framer Motion
 - **Backend**: Next.js API Routes
-- **Database**: PostgreSQL with Prisma ORM
+- **Database**: PostgreSQL is the documented target. The current Prisma schema uses SQLite for local and CI runs.
 - **Authentication**: NextAuth.js
 - **i18n**: next-intl
 - **PWA**: Service Worker, Manifest
@@ -193,6 +193,10 @@ See `.env.example` for all required variables:
 - Considers taste preferences (bitter/sweet)
 - Milk preference (with milk/black)
 - Strength preference (light/medium/strong)
+
+## Course portfolio
+
+The 15 lab assignments for this service are indexed in `docs/assignments/00-inventory.md`. Calculated figures (vacancy frequency, 3-year cost, Monte Carlo forecast, WSJF) come from `docs/assignments/scripts/compute_lz.py`. Assumptions and known gaps are in `docs/decision-log.md`. The completion report is `docs/reports/FINAL-REPORT.md`.
 
 ## Contributing
 

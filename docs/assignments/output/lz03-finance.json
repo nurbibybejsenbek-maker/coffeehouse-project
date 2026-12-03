@@ -1,0 +1,34 @@
+{
+  "assumptions": {
+    "rate_kzt_per_hour": 3500,
+    "hours": {
+      "ali": 60,
+      "nazgul": 90,
+      "eleonora": 120,
+      "nurbibi": 120
+    },
+    "hosting_kzt_per_month": 12000,
+    "support_hours_per_month": 4,
+    "saas_kzt_per_month": 25000,
+    "missed_orders_per_day": 8,
+    "margin_kzt": 1644,
+    "working_days": 312,
+    "benefit_capture": 0.35
+  },
+  "build_hours": 390,
+  "own_kzt": {
+    "year1": 1509000,
+    "year2": 312000,
+    "year3": 312000
+  },
+  "own_3y_kzt": 2133000,
+  "saas_3y_kzt": 900000,
+  "inaction_year_kzt": 4103424,
+  "benefit_3y_kzt": 4308595,
+  "roi_3y": 1.02,
+  "sensitivity": {
+    "cost_plus_30_kzt": 2772900,
+    "benefit_half_kzt": 2154297,
+    "roi": -0.2231
+  }
+}
