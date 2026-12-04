@@ -14,7 +14,33 @@
   const M = LM.computeAll(P, BASE); // Dashboard өз метрикаларын тарихтан қайта есептейді
   const COLS = P.columns;
   const COL = Object.fromEntries(COLS.map((c) => [c.id, c]));
-  const TEAM = Object.fromEntries(P.team.map((m) => [m.id, m]));
+  const ALI = {
+    id: "ali",
+    name: "Мұхамеджан Әли",
+    short: "Әли",
+    role: "Project Manager",
+    role_full: "Жоба менеджері",
+    color: "#2563eb",
+    responsibilities: [
+      "Релиз қақпасы және бір беттік күй",
+      "Мерзімді емес, көлемді кесу",
+      "P85-ті айту, медиананы жеткізу күні деп атамау",
+      "Сыртқы тәуелділік және тәуекел журналы",
+      "Спонсорға үш сандық нұсқа дайындау",
+    ],
+  };
+  const DISPLAY_TEAM = [ALI, ...P.team.map((m) => m.id === "nazgul" ? {
+    ...m,
+    role: "QA Engineer",
+    role_full: "QA инженер",
+    responsibilities: [
+      "Қабылдау хаттамасы және өтпеген сценарийді жасырмау",
+      "UAT-02 және UAT-07 ашық күйін бақылау",
+      "Тест қақпасы: pnpm test не өткізетінін жазу",
+      "Қазан симуляциясында PM ретінде жазылған. Сол тарих қайта саналмайды. Қазіргі рөлі — QA",
+    ],
+  } : m)];
+  const TEAM = Object.fromEntries(DISPLAY_TEAM.map((m) => [m.id, m]));
   const TASK = Object.fromEntries(BASE.map((t) => [t.id, t]));
   const SPR = Object.fromEntries(P.sprints.map((s) => [String(s.id), s]));
   const RETRO = P.retrospectives[0];
@@ -66,6 +92,18 @@
     return LM.iso(Math.max(Date.now(), S2_END + 60000, last + 60000));
   }
   const liveNow = () => Math.max(Date.now(), S2_END, liveEvents.length ? Date.parse(liveEvents[liveEvents.length - 1].at) : 0);
+  function columnOf(t, t0) {
+    if (t && t.current && state.boardMode === "live" && (state.boardSprint === "now" || state.boardSprint === "all")) {
+      const moves = liveEvents.filter((e) => e.task === t.id);
+      if (moves.length) return moves[moves.length - 1].to;
+      return t.current_column || "backlog";
+    }
+    return LM.statusAt(t, t0);
+  }
+  function countIn(tasksNow, col) {
+    if (state.boardSprint === "now") return tasksNow.filter((x) => x.current && columnOf(x, FAR) === col).length;
+    return LM.countsAt(tasksNow, FAR)[col];
+  }
 
   /* ------------------------------------------------------------ charts */
   let charts = [];
@@ -120,7 +158,7 @@
   function openTask(tid) {
     const tasksNow = liveTasks();
     const t = tasksNow.find((x) => x.id === tid);
-    const cur = LM.statusAt(t, FAR);
+    const cur = columnOf(t, FAR);
     const ip = LM.firstAt(t, "in_progress"), dn = LM.firstAt(t, "done");
     const reached = (st) => t.history.some((e) => e.to === st || (st === "testing" && e.to === "done") || (st === "code_review" && ["testing", "done"].includes(e.to)));
     const dodHtml = P.dod.map((d) => {
@@ -182,7 +220,7 @@
   async function attemptMove(tid, to) {
     const tasksNow = liveTasks();
     const t = tasksNow.find((x) => x.id === tid);
-    const cur = LM.statusAt(t, FAR);
+    const cur = columnOf(t, FAR);
     if (cur === to) return;
     const rule = P.transitions.find((r) => r.from === cur && r.to === to);
     if (!rule) {
@@ -204,7 +242,7 @@
           body: `<p>«Hard» тәуелділіктер кемінде Code Review кезеңінде болуы керек:</p>${blocked.map((d) => `<div>${d.id} — ${colBadge(LM.statusAt(tasksNow.find((x) => x.id === d.id), FAR))}</div>`).join("")}` });
         return;
       }
-      const testingNow = LM.countsAt(tasksNow, FAR).testing;
+      const testingNow = countIn(tasksNow, "testing");
       if (testingNow >= COL.testing.wip) {
         const go = await askModal({ title: "«Алдымен аяқта» ережесі (RETRO-1-A1)", okText: "Бәрібір бастау",
           body: `<p>Testing бағанында ${testingNow} тапсырма тұр (WIP ${COL.testing.wip}). Sprint 2-ден бастап жаңа жұмысты бастамай, алдымен тексеруге көмектесу керек.</p>` });
@@ -212,7 +250,7 @@
       }
     }
     const lim = COL[to].wip;
-    const count = LM.countsAt(tasksNow, FAR)[to];
+    const count = countIn(tasksNow, to);
     if (lim && count >= lim) {
       if (state.strictWip) {
         toast(`⛔ WIP лимиті толы: <b>${esc(COL[to].name)}</b> ${count}/${lim}. Қатаң режимде ауыстыруға болмайды.`, "bad");
@@ -234,7 +272,7 @@
   }
 
   /* ------------------------------------------------------------ pages */
-  const state = { boardMode: "live", boardSprint: "all", boardPerson: "all", strictWip: false, metricsSprint: "1", cfdSprint: "1", cfdGran: "eod" };
+  const state = { boardMode: "live", boardSprint: "now", boardPerson: "all", strictWip: false, metricsSprint: "1", cfdSprint: "1", cfdGran: "eod" };
 
   function kpi(label, value, sub = "", accent = false) {
     return `<div class="card kpi${accent ? " accent" : ""}"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`;
@@ -264,7 +302,7 @@
             <span class="small muted">Ауқым: ${s.scope.length} тапсырма${s.carry_over ? ` (оның ішінде ауысқан: ${s.carry_over.join(", ")})` : ""}</span></div>`).join("")}
         </div>
         <div class="card"><h2>☕ Жобаның функционалдары</h2><ul class="clean">${P.project.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-          <p class="small muted">Кодтық база: Next.js 14, TypeScript, Prisma, PostgreSQL. Әр тапсырма репозиторийдегі нақты файлдарға байланған.</p></div>
+          <p class="small muted">Код: Next.js 14, TypeScript, Prisma. Схема провайдері sqlite. Қазіргі тақта төрт адамға және репозиторийдегі күйге тураланған. Қазан симуляциясының метрикасы өзгермеген.</p></div>
       </div>
       <div class="card mt"><h2>🧪 Зертханалық жұмыстың 5 тапсырмасы және Dashboard бөлімдері</h2>
         <table class="t"><thead><tr><th>№</th><th>Тапсырма</th><th>Нәтиже</th><th>Бөлім</th></tr></thead><tbody>
@@ -283,7 +321,15 @@
   /* 2. Team */
   function pageTeam() {
     const s1 = M.sprints["1"], s2 = M.sprints["2"];
-    const cards = P.team.map((m) => {
+    const cards = DISPLAY_TEAM.map((m) => {
+      if (m.id === "ali") {
+        const own = BASE.filter((t) => t.current && t.assignee === "ali");
+        return `<div class="card">
+          <div style="display:flex;gap:12px;align-items:center">${avatar(m.id, true)}<div><h2 style="margin:0">${esc(m.name)}</h2><div class="muted">${esc(m.role)} · ${esc(m.role_full)}</div></div></div>
+          <h3>Жауапкершілігі</h3><ul class="clean small">${m.responsibilities.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+          <p class="small muted">Қазан симуляциясының Sprint 1 және Sprint 2 тарихына кірмейді. Қазіргі тақтадағы жұмысы:</p>
+          <p>${own.map((t) => chip(t.id)).join(" ") || "—"}</p></div>`;
+      }
       const a = s1.per_person[m.id], b = s2.per_person[m.id];
       return `<div class="card">
         <div style="display:flex;gap:12px;align-items:center">${avatar(m.id, true)}<div><h2 style="margin:0">${esc(m.name)}</h2><div class="muted">${esc(m.role)} · ${esc(m.role_full)}</div></div></div>
@@ -307,7 +353,7 @@
         }
       }
     }
-    return `<div class="grid g3">${cards}</div>
+    return `<div class="grid g2">${cards}</div>
       <div class="card mt"><h2>🔗 Қатысушылар арасындағы тәуелділіктер</h2>
         <p class="small muted">hard — тәуелділік кемінде Code Review кезеңінде болмайынша жұмыс басталмайды; soft — келісімшарт/mock бойынша басталады, бірақ тәуелділік аяқталмайынша Done болмайды.</p>
         <div class="table-wrap"><table class="t"><thead><tr><th>Спринт</th><th>Тәуелді тапсырма</th><th>Неге тәуелді</th><th>Түрі</th><th>Түсініктеме</th></tr></thead><tbody>${deps.join("")}</tbody></table></div></div>`;
@@ -328,11 +374,16 @@
       tasksNow = BASE;
       ageRef = t0;
     }
-    const filterSet = state.boardSprint === "all" ? null : state.boardSprint === "backlog" ? new Set(BASE.filter((t) => t.sprint === null).map((t) => t.id)) : new Set(SPR[state.boardSprint].scope);
+    const filterSet = state.boardSprint === "all" ? null
+      : state.boardSprint === "now" ? new Set(BASE.filter((t) => t.current).map((t) => t.id))
+      : state.boardSprint === "backlog" ? new Set(BASE.filter((t) => t.sprint === null && !t.current).map((t) => t.id))
+      : new Set(SPR[state.boardSprint].scope);
     const visible = tasksNow.filter((t) => (!filterSet || filterSet.has(t.id)) && (state.boardPerson === "all" || t.assignee === state.boardPerson));
-    const counts = LM.countsAt(tasksNow, t0);
+    const counts = state.boardSprint === "now"
+      ? Object.fromEntries(COLS.map((c) => [c.id, tasksNow.filter((t) => t.current && columnOf(t, t0) === c.id).length]))
+      : LM.countsAt(tasksNow, t0);
     const colsHtml = COLS.map((c) => {
-      const items = visible.filter((t) => LM.statusAt(t, t0) === c.id);
+      const items = visible.filter((t) => columnOf(t, t0) === c.id);
       const n = counts[c.id];
       const cls = c.wip ? (n > c.wip ? "over" : n === c.wip ? "full" : "") : "";
       return `<div class="col" data-col="${c.id}" role="region" aria-label="Баған: ${esc(c.name)}">
@@ -345,13 +396,13 @@
     return `
       <div class="board-toolbar">
         <select id="b-mode">${boardModes().map(([v, l]) => `<option value="${v}" ${v === state.boardMode ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
-        <select id="b-sprint">${[["all", "Барлық тапсырмалар"], ["1", "Sprint 1 ауқымы"], ["2", "Sprint 2 ауқымы"], ["backlog", "Product Backlog (Sprint 3)"]].map(([v, l]) => `<option value="${v}" ${v === state.boardSprint ? "selected" : ""}>${l}</option>`).join("")}</select>
-        <select id="b-person"><option value="all">Барлық қатысушылар</option>${P.team.map((m) => `<option value="${m.id}" ${m.id === state.boardPerson ? "selected" : ""}>${esc(m.name)}</option>`).join("")}</select>
+        <select id="b-sprint">${[["now", "Қазіргі өнім"], ["all", "Барлық тапсырмалар"], ["1", "Sprint 1 ауқымы"], ["2", "Sprint 2 ауқымы"], ["backlog", "Кезек, SoW сыртымен"]].map(([v, l]) => `<option value="${v}" ${v === state.boardSprint ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <select id="b-person"><option value="all">Барлық қатысушылар</option>${DISPLAY_TEAM.map((m) => `<option value="${m.id}" ${m.id === state.boardPerson ? "selected" : ""}>${esc(m.name)}</option>`).join("")}</select>
         <label class="small"><input type="checkbox" id="b-strict" ${state.strictWip ? "checked" : ""}> WIP лимитін қатаң сақтау</label>
         <span style="flex:1"></span>
         ${live ? `<button class="btn danger" id="b-reset" ${liveEvents.length ? "" : "disabled"}>↺ Тікелей өзгерістерді тазалау (${liveEvents.length})</button>` : `<span class="pill pill-gray">Тарих режимі: тек қарау</span>`}
       </div>
-      ${live ? `<div class="note info small" style="margin-bottom:12px">Тікелей режим: карточканы сүйреп ауыстырыңыз. Ауысу ережелері, DoR (Ready), тәуелділіктер, WIP лимиттері және DoD (Done) автоматты тексеріледі. Тікелей қозғалыстар Sprint 2 аяқталғаннан кейінгі уақытпен жазылады және спринт метрикаларына әсер етпейді.</div>` : ""}
+      ${live ? `<div class="note info small" style="margin-bottom:12px">Қазіргі өнім: мәзір, себет, тапсырыс, бронь, пікір, әкімші, sandbox. Төртінші адам — Мұхамеджан Әли, Project Manager. Карточканы сүйреп ауыстыруға болады. Sprint 1 және Sprint 2 — қазан симуляциясы, оның метрикасы қайта саналмайды.</div>` : ""}
       <div class="board">${colsHtml}</div>
       <div class="grid g2 mt">
         <div class="card"><h2>📜 Ауысу ережелері</h2><div class="table-wrap"><table class="t"><thead><tr><th>Қайдан → Қайда</th><th>Ереже</th></tr></thead><tbody>
@@ -366,7 +417,7 @@
       </div>`;
   }
   function card(t, t0, ageRef, live) {
-    const st = LM.statusAt(t, t0);
+    const st = columnOf(t, t0);
     const ip = LM.firstAt(t, "in_progress");
     const age = LM.WIP_STATES.includes(st) && ip !== null && ip <= ageRef ? LM.hoursBetween(ip, ageRef) / 24 : null;
     const rework = t.history.filter((e) => Date.parse(e.at) <= t0).some((e, i, arr) => i > 0 && e.to === "in_progress" && ["testing", "code_review"].includes(arr[i - 1].to));
