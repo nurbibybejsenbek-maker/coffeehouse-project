@@ -24,6 +24,8 @@ Projects v2 тақтасын осы токенмен ашу мүмкін бол�
 
 `next build` `lab11/e2e/playwright.config.ts` файлын типтексеріске кіргізген. `@playwright/test` CI тәуелділігінде жоқ. `tsconfig.json` енді `lab11`, `lab12`, `lab13` және `laborotories` қалталарын типтексерістен шығарады. Лаборатория тесттері өз job-ында қалады.
 
+PM status facts `lab09/data/project.json` іздейді. Ол файл репозиторийде `laborotories/lz09` ішінде. Workflow көшірмесін сол жолдан алады.
+
 ## Pull requests
 
 CI түзетуі бөлек PR-да. Сұрақ белгісі бар бет атауы, `prisma/prisma/dev.db` және `lab12/output` бұл PR-ға кірмейді.

@@ -24,6 +24,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Point the status script at the committed lab 9 files
+        run: |
+          mkdir -p lab09/data lab09/output
+          cp laborotories/lz09/data/project.json laborotories/lz09/data/tasks.json lab09/data/
+          cp laborotories/lz09/output/metrics.json lab09/output/
       - name: Collect tracker and repository facts
         env:
           GITHUB_TOKEN: ${{ github.token }}
