@@ -2,6 +2,8 @@
 
 A modern, responsive, and accessible coffee shop web application with public storefront and admin dashboard. Built with Next.js, TypeScript, Tailwind CSS, and PostgreSQL.
 
+Laboratory package for the 15 course assignments: [docs/submission-log.md](docs/submission-log.md). Five-minute portfolio: [docs/portfolio/README.md](docs/portfolio/README.md).
+
 ## Features
 
 ### Public Storefront
