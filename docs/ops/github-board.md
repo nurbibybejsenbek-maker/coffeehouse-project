@@ -26,6 +26,12 @@ Projects v2 тақтасын осы токенмен ашу мүмкін бол�
 
 PM status facts `lab09/data/project.json` іздейді. Ол файл репозиторийде `laborotories/lz09` ішінде. Workflow көшірмесін сол жолдан алады.
 
+## Wiki
+
+Курс wiki беттері `docs/wiki/` және `wiki/` қалтасында. Жария бет: https://nurbibybejsenbek-maker.github.io/coffeehouse-project/wiki/
+
+GitHub Wiki қойындысының бос репозиторийі (`*.wiki.git`) бірінші бетті қолмен ашқанша 404 қайтарады. Токен wiki git-ті инициализациялай алмайды.
+
 ## Pull requests
 
 CI түзетуі бөлек PR-да. Сұрақ белгісі бар бет атауы, `prisma/prisma/dev.db` және `lab12/output` бұл PR-ға кірмейді.

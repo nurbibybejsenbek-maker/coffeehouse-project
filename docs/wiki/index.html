@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoffeeHouse wiki</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1a1a1a; }
+    nav a { margin-right: 0.8rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { border-bottom: 1px solid #ddd; text-align: left; padding: 0.35rem 0.4rem; vertical-align: top; }
+    a { color: #1b4332; }
+    code { font-family: ui-monospace, monospace; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>CoffeeHouse wiki</h1>
+  <p>CoffeeHouse - Сіздің демалу орныңыз?</p>
+  <nav>
+    <a href="#team">Команда</a>
+    <a href="#labs">Лаборатория</a>
+    <a href="#uat">Қабылдау</a>
+    <a href="#process">Процесс</a>
+    <a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project">Код</a>
+  </nav>
+
+  <h2 id="about">Жоба</h2>
+  <p>Қонақ мәзірді, себетті, тапсырысты және броньды бір сервистен өткізеді. Төлем sandbox. Тіл: kk, ru, en. Қазіргі база SQLite. Мақсатты база PostgreSQL, хост жоқ.</p>
+  <p>Кіреді: мәзір, себет, тапсырыс, бронь, пікір, әкімші, sandbox, үш тіл. Кірмейді: өндірістік эквайринг, адалдық, POS.</p>
+  <p>3 жылдық өз құн 2 133 000 ₸. ROI 1,02. Қосарлы нашар сценарий −0,22. Capacity 204 сағат. Портфель WIP = 3.</p>
+
+  <h2 id="team">Команда</h2>
+  <table>
+    <tr><th>Адам</th><th>Рөл</th></tr>
+    <tr><td>Мұхамеджан Әли</td><td>PM</td></tr>
+    <tr><td>Естемес Назгүл</td><td>QA</td></tr>
+    <tr><td>Жаукарбекова Элеонора</td><td>BA / frontend</td></tr>
+    <tr><td>Бейсенбек Нұрбибі</td><td>SA / backend</td></tr>
+  </table>
+
+  <h2 id="labs">15 лаборатория</h2>
+  <table>
+    <tr><th>ЛЗ</th><th>Нәтиже</th><th>Қайда</th></tr>
+    <tr><td>1</td><td>10 вакансия, TSB, карточка</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/market/lz01.md">нарық</a></td></tr>
+    <tr><td>2</td><td>ADR-001. Scrum және бір қабылдау қабылданбады</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/adr/0001-model-postavki.md">ADR</a></td></tr>
+    <tr><td>3</td><td>TCO 2 133 000 ₸, ROI 1,02</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/finance/business-case.md">кейс</a></td></tr>
+    <tr><td>4</td><td>18 тарих, 12 NFR</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/docs/requirements">талап</a></td></tr>
+    <tr><td>5</td><td>WBS, RACI, 204 сағат</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/plan/wbs.md">жоспар</a></td></tr>
+    <tr><td>6</td><td>P50 2026-12-14, P85 2026-12-28, seed 42</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/notebooks/monte_carlo.py">скрипт</a></td></tr>
+    <tr><td>7</td><td>20 тәуекел, STRIDE</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/docs/security">қауіпсіздік</a></td></tr>
+    <tr><td>8</td><td>SoW және SLA</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/finance/sow-sla.md">шарт</a></td></tr>
+    <tr><td>9</td><td>Екі спринт. Симуляция</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/plan/sprints.md">спринт</a> · <a href="../kanban/#board">тақта</a></td></tr>
+    <tr><td>10</td><td>CI жасыл</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/actions/runs/48043170660">Actions</a></td></tr>
+    <tr><td>11</td><td>UAT. Екеуі өтпеді</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/qa/uat.md">хаттама</a></td></tr>
+    <tr><td>12</td><td>F1 0,797. Сайтқа қосылмаған</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/evals/README.md">ЖИ</a></td></tr>
+    <tr><td>13</td><td>Таза үнем жоқ</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/ops/pm-assistant.md">көмекші</a></td></tr>
+    <tr><td>14</td><td>WSJF 7,0 / 7,0 / 5,8. WIP 3</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/portfolio/status.md">бір бет</a></td></tr>
+    <tr><td>15</td><td>Қорғау жинағы</td><td><a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/portfolio/defense.md">қорғау</a></td></tr>
+  </table>
+  <p>Issue тізімі: <a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues">#13–#45</a>. Журнал: <a href="https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/submission-log.md">docs/submission-log.md</a>.</p>
+
+  <h2 id="uat">Қабылдау, 2026-11-13</h2>
+  <p>Өтті: UAT-01, 03, 04, 09. Ескертумен: UAT-05, UAT-06. Өтпеді: UAT-02 (тіл, Элеонора), UAT-07 (асүй күйі, Нұрбибі, DEF-11-01). UAT-08 бірден жарияланды.</p>
+  <p>Бір бет 2026-12-08: сары.</p>
+
+  <h2 id="process">Процесс</h2>
+  <p>Бағандар: Backlog, Ready, In Progress, Review, Blocked, Done. WIP: In Progress 3, Review 2. Testing-те екі тапсырма тұрса, жаңа жұмыс басталмайды.</p>
+  <p>Монте-Карло: 10 000 жүгіру, seed 42, тарих орташа 4,77. P50 9 апта / 2026-12-14. P85 11 апта / 2026-12-28.</p>
+
+  <h2>Шешімдер</h2>
+  <ul>
+    <li>2026-12-03. Апталық мақсат, WIP, үш релиз. Толық Scrum және бір қабылдау қабылданбады.</li>
+    <li>2026-12-03. Ашық стек. Sandbox. Адалдық пен POS кірмейді.</li>
+    <li>2026-10-09. Пікірді адам жариялайды. Модель сайттан шақырылмайды.</li>
+    <li>2026-11-27. PM көмекшісі санды өзі санамайды.</li>
+    <li>2026-12-08. CI-ден Playwright типтексерісі шығарылды. PR #46.</li>
+  </ul>
+  <p><a href="../">Басты бет</a></p>
+</body>
+</html>
