@@ -31,6 +31,7 @@ export default function Navbar() {
   const navItems = [
     { href: `/${locale}`, label: t('home') },
     { href: `/${locale}/menu`, label: t('menu') },
+    { href: `/${locale}/reservation`, label: t('reservation') },
     { href: `/${locale}/about`, label: t('about') },
     { href: `/${locale}/gallery`, label: t('gallery') },
     { href: `/${locale}/reviews`, label: t('reviews') },
@@ -157,15 +158,24 @@ export default function Navbar() {
                 </>
               )}
               {isAuthenticated && (
-                <button
-                  onClick={() => {
-                    logout()
-                    setMobileMenuOpen(false)
-                  }}
-                  className="block py-2 text-sm font-medium transition-colors hover:text-primary text-muted-foreground w-full text-left"
-                >
-                  {tAuth('logout')}
-                </button>
+                <>
+                  <Link
+                    href={`/${locale}/profile`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-2 text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
+                  >
+                    {t('profile')}
+                  </Link>
+                  <button
+                    onClick={() => {
+                      logout()
+                      setMobileMenuOpen(false)
+                    }}
+                    className="block py-2 text-sm font-medium transition-colors hover:text-primary text-muted-foreground w-full text-left"
+                  >
+                    {tAuth('logout')}
+                  </button>
+                </>
               )}
             </div>
           </motion.div>

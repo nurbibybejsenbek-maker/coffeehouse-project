@@ -2,9 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { SignJWT } from 'jose'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
-import { prisma } from '@/lib/prisma'
 import { loginSchema } from '@/lib/dto'
-import { normalizePhone } from '@/lib/utils'
+import { findCustomerByEmail } from '@/lib/customer-lookup'
 
 const secret = new TextEncoder().encode(
   process.env.NEXTAUTH_SECRET || 'your-secret-key-change-in-production'
@@ -14,11 +13,9 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const data = loginSchema.parse(body)
+    const email = data.email.trim().toLowerCase()
 
-    // Find customer by email
-    const customer = await prisma.customer.findUnique({
-      where: { email: data.email },
-    })
+    const customer = await findCustomerByEmail(email)
 
     if (!customer || !customer.passwordHash) {
       return NextResponse.json(

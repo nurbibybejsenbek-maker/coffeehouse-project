@@ -20,9 +20,12 @@ export default async function LocaleLayout({
   }
 
   const messages = await getMessages()
+  const { admin: _adminMessages, ...customerMessages } = messages as Record<string, unknown> & {
+    admin?: unknown
+  }
 
   return (
-    <NextIntlClientProvider messages={messages}>
+    <NextIntlClientProvider messages={customerMessages}>
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>

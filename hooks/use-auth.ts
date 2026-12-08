@@ -1,5 +1,8 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useCallback } from 'react'
+import { usePathname } from 'next/navigation'
 import { authApi } from '@/lib/api-client'
+
+export const AUTH_CHANGED = 'coffeehouse-auth'
 
 interface Customer {
   id: string
@@ -10,28 +13,32 @@ interface Customer {
 }
 
 export function useAuth() {
+  const pathname = usePathname()
   const [customer, setCustomer] = useState<Customer | null>(null)
   const [loading, setLoading] = useState(true)
-  const hasChecked = useRef(false)
 
-  useEffect(() => {
-    // Предотвращаем двойной запрос в React Strict Mode
-    if (!hasChecked.current) {
-      hasChecked.current = true
-      checkAuth()
-    }
-  }, [])
-
-  const checkAuth = async () => {
+  const checkAuth = useCallback(async () => {
     try {
       const data = await authApi.me()
       setCustomer(data.customer || null)
-    } catch (error) {
+    } catch {
       setCustomer(null)
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    checkAuth()
+  }, [checkAuth, pathname])
+
+  useEffect(() => {
+    const onChange = () => {
+      checkAuth()
+    }
+    window.addEventListener(AUTH_CHANGED, onChange)
+    return () => window.removeEventListener(AUTH_CHANGED, onChange)
+  }, [checkAuth])
 
   const logout = async () => {
     try {

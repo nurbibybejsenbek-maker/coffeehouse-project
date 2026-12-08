@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { authOptions } from '@/lib/auth'
 import { SessionProvider } from '@/components/session-provider'
 import { AdminContainer } from '@/components/admin/admin-container'
+import { isBackOffice } from '@/lib/roles'
 
 export default async function ProtectedAdminLayout({
   children,
@@ -16,7 +17,7 @@ export default async function ProtectedAdminLayout({
   }
 
   const userRole = (session.user as any).role
-  if (userRole !== 'ADMIN' && userRole !== 'STAFF') {
+  if (!isBackOffice(userRole)) {
     redirect('/admin/login')
   }
 

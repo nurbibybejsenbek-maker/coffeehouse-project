@@ -24,6 +24,7 @@ export const createReservationSchema = z.object({
   time: z.string().min(1, 'Time is required'),
   partySize: z.number().int().min(1, 'Party size must be at least 1'),
   note: z.string().optional(),
+  tableId: z.string().min(1).optional(),
 })
 
 export type CreateReservationDto = z.infer<typeof createReservationSchema>

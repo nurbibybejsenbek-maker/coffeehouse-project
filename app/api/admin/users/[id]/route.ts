@@ -17,12 +17,22 @@ export async function PATCH(
 
     const user = await prisma.user.update({
       where: { id },
-      data: { role: data.role },
+      data: {
+        ...(data.role ? { role: data.role } : {}),
+        ...(data.position !== undefined ? { position: data.position } : {}),
+        ...(data.salary !== undefined ? { salary: data.salary } : {}),
+        ...(data.workStart !== undefined ? { workStart: data.workStart } : {}),
+        ...(data.workEnd !== undefined ? { workEnd: data.workEnd } : {}),
+      },
       select: {
         id: true,
         email: true,
         username: true,
         role: true,
+        position: true,
+        salary: true,
+        workStart: true,
+        workEnd: true,
         createdAt: true,
         updatedAt: true,
       },

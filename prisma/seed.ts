@@ -21,6 +21,31 @@ async function main() {
   })
   console.log('✅ Админ пользователь создан:', admin.email)
 
+  const cookPassword = await bcrypt.hash('cook123', 10)
+  await prisma.user.upsert({
+    where: { email: 'cook@coffeehouse.kz' },
+    update: { role: 'COOK', passwordHash: cookPassword, username: 'cook' },
+    create: {
+      email: 'cook@coffeehouse.kz',
+      username: 'cook',
+      passwordHash: cookPassword,
+      role: 'COOK',
+    },
+  })
+
+  const waiterPassword = await bcrypt.hash('waiter123', 10)
+  await prisma.user.upsert({
+    where: { email: 'waiter@coffeehouse.kz' },
+    update: { role: 'WAITER', passwordHash: waiterPassword, username: 'waiter' },
+    create: {
+      email: 'waiter@coffeehouse.kz',
+      username: 'waiter',
+      passwordHash: waiterPassword,
+      role: 'WAITER',
+    },
+  })
+  console.log('✅ Аспаз және даяшы аккаунттары дайын')
+
   // 2. Создаем категории
   const coffeeCategory = await prisma.category.upsert({
     where: { slug: 'coffee' },
@@ -291,6 +316,8 @@ async function main() {
   console.log('\n📋 Данные для входа:')
   console.log('   Email: admin@coffeehouse.kz')
   console.log('   Password: admin123')
+  console.log('   Cook: cook@coffeehouse.kz / cook123')
+  console.log('   Waiter: waiter@coffeehouse.kz / waiter123')
 }
 
 main()

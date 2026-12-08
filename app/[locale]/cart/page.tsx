@@ -1,21 +1,31 @@
 "use client"
 
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
 import { useCart } from '@/hooks/use-cart'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import Image from 'next/image'
 import { Minus, Plus, Trash2, ShoppingCart } from 'lucide-react'
 import Link from 'next/link'
+
+function money(value: number) {
+  const amount = Number(value)
+  return Number.isFinite(amount) ? amount.toFixed(0) : '0'
+}
 
 export default function CartPage() {
   const t = useTranslations('cart')
   const tCommon = useTranslations('common')
-  const router = useRouter()
   const locale = useLocale()
-  const { items, total, updateQuantity, removeItem, clearCart } = useCart()
+  const { items, total, updateQuantity, removeItem, clearCart, isLoaded } = useCart()
+
+  if (!isLoaded) {
+    return (
+      <div className="container py-16 px-4 text-center text-muted-foreground">
+        {tCommon('loading')}
+      </div>
+    )
+  }
 
   if (items.length === 0) {
     return (
@@ -45,18 +55,17 @@ export default function CartPage() {
                 <div className="flex gap-4">
                   {item.imageUrl && (
                     <div className="relative h-24 w-24 flex-shrink-0">
-                      <Image
+                      <img
                         src={item.imageUrl}
                         alt={item.name}
-                        fill
-                        className="object-cover rounded"
+                        className="h-full w-full object-cover rounded"
                       />
                     </div>
                   )}
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold mb-2">{item.name}</h3>
                     <p className="text-muted-foreground mb-4">
-                      {item.price.toFixed(0)} ₸ × {item.quantity} = {(item.price * item.quantity).toFixed(0)} ₸
+                      {money(item.price)} ₸ × {item.quantity} = {money(item.price * item.quantity)} ₸
                     </p>
                     <div className="flex items-center gap-2">
                       <Button
@@ -97,12 +106,12 @@ export default function CartPage() {
             <CardContent className="space-y-4">
               <div className="flex justify-between">
                 <span>{t('subtotal')}</span>
-                <span>{subtotal.toFixed(0)} ₸</span>
+                <span>{money(subtotal)} ₸</span>
               </div>
               <div className="border-t pt-4">
                 <div className="flex justify-between text-lg font-bold">
                   <span>{t('total')}</span>
-                  <span>{subtotal.toFixed(0)} ₸</span>
+                  <span>{money(subtotal)} ₸</span>
                 </div>
               </div>
               <Link href={`/${locale}/order`} className="block">

@@ -19,6 +19,10 @@ interface User {
   email: string
   username: string
   role: string
+  position?: string
+  salary?: number
+  workStart?: string
+  workEnd?: string
   createdAt: string
   updatedAt: string
 }
@@ -30,6 +34,12 @@ export default function AdminUsersPage() {
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
+  const [newUser, setNewUser] = useState({
+    email: '',
+    username: '',
+    password: '',
+    role: 'WAITER',
+  })
 
   useEffect(() => {
     loadUsers()
@@ -53,6 +63,46 @@ export default function AdminUsersPage() {
       setLoading(false)
     }
   }, [tCommon])
+
+  async function createUser(event: React.FormEvent) {
+    event.preventDefault()
+    const response = await fetch('/api/admin/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newUser),
+    })
+    const body = await response.json().catch(() => ({}))
+    if (!response.ok) {
+      toast({
+        title: tCommon('error'),
+        description: body.message || 'Қызметкер қосылмады',
+        variant: 'destructive',
+      })
+      return
+    }
+    setUsers((prev) => [body, ...prev])
+    setNewUser({ email: '', username: '', password: '', role: 'WAITER' })
+    toast({ title: tCommon('success'), description: 'Қызметкер қосылды' })
+  }
+
+  async function saveStaff(user: User) {
+    const response = await fetch(`/api/admin/users/${user.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        position: user.position || '',
+        salary: Number(user.salary) || 0,
+        workStart: user.workStart || '09:00',
+        workEnd: user.workEnd || '18:00',
+      }),
+    })
+    if (!response.ok) {
+      toast({ title: tCommon('error'), description: 'Қызметкер деректері сақталмады', variant: 'destructive' })
+      return
+    }
+    toast({ title: tCommon('success'), description: user.username })
+    loadUsers()
+  }
 
   const updateUserRole = useCallback(async (userId: string, newRole: string) => {
     try {
@@ -143,7 +193,8 @@ export default function AdminUsersPage() {
           <SelectContent>
             <SelectItem value="ADMIN">{t('admin')}</SelectItem>
             <SelectItem value="STAFF">{t('staff')}</SelectItem>
-            <SelectItem value="USER">{t('user')}</SelectItem>
+            <SelectItem value="COOK">{t('cook')}</SelectItem>
+            <SelectItem value="WAITER">{t('waiter')}</SelectItem>
           </SelectContent>
         </Select>
       ),
@@ -153,7 +204,85 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-4xl font-bold">{t('title')}</h1>
+        <h1 className="text-4xl font-bold">Қызметкерлер</h1>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Қызметкер қосу</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={createUser} className="grid grid-cols-1 md:grid-cols-5 gap-3">
+            <Input
+              type="email"
+              placeholder="Email"
+              value={newUser.email}
+              onChange={(event) => setNewUser({ ...newUser, email: event.target.value })}
+              required
+            />
+            <Input
+              placeholder="Аты"
+              value={newUser.username}
+              onChange={(event) => setNewUser({ ...newUser, username: event.target.value })}
+              required
+            />
+            <Input
+              type="password"
+              placeholder="Құпия сөз"
+              value={newUser.password}
+              onChange={(event) => setNewUser({ ...newUser, password: event.target.value })}
+              required
+              minLength={6}
+            />
+            <Select value={newUser.role} onValueChange={(value) => setNewUser({ ...newUser, role: value })}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ADMIN">{t('admin')}</SelectItem>
+                <SelectItem value="STAFF">{t('staff')}</SelectItem>
+                <SelectItem value="COOK">{t('cook')}</SelectItem>
+                <SelectItem value="WAITER">{t('waiter')}</SelectItem>
+              </SelectContent>
+            </Select>
+            <Button type="submit">Қосу</Button>
+          </form>
+        </CardContent>
+      </Card>
+
+      <div className="space-y-3">
+        {users.map((user) => (
+          <Card key={user.id}>
+            <CardContent className="pt-6 grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
+              <div>
+                <p className="font-medium">{user.username}</p>
+                <p className="text-xs text-muted-foreground">{user.role}</p>
+              </div>
+              <Input
+                placeholder="Қызметі"
+                value={user.position || ''}
+                onChange={(event) => setUsers((current) => current.map((item) => item.id === user.id ? { ...item, position: event.target.value } : item))}
+              />
+              <Input
+                type="number"
+                placeholder="Жалақы"
+                value={user.salary ?? 0}
+                onChange={(event) => setUsers((current) => current.map((item) => item.id === user.id ? { ...item, salary: Number(event.target.value) } : item))}
+              />
+              <Input
+                type="time"
+                value={user.workStart || '09:00'}
+                onChange={(event) => setUsers((current) => current.map((item) => item.id === user.id ? { ...item, workStart: event.target.value } : item))}
+              />
+              <Input
+                type="time"
+                value={user.workEnd || '18:00'}
+                onChange={(event) => setUsers((current) => current.map((item) => item.id === user.id ? { ...item, workEnd: event.target.value } : item))}
+              />
+              <Button type="button" variant="outline" onClick={() => saveStaff(user)}>Сақтау</Button>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
       <Card>
@@ -182,7 +311,8 @@ export default function AdminUsersPage() {
                 <SelectItem value="all">Барлық рөлдер</SelectItem>
                 <SelectItem value="ADMIN">{t('admin')}</SelectItem>
                 <SelectItem value="STAFF">{t('staff')}</SelectItem>
-                <SelectItem value="USER">{t('user')}</SelectItem>
+                <SelectItem value="COOK">{t('cook')}</SelectItem>
+                <SelectItem value="WAITER">{t('waiter')}</SelectItem>
               </SelectContent>
             </Select>
           </div>

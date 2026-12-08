@@ -4,21 +4,18 @@ import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { registerSchema } from '@/lib/dto'
 import { normalizePhone } from '@/lib/utils'
+import { findCustomerByEmail } from '@/lib/customer-lookup'
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const data = registerSchema.parse(body)
+    const email = data.email.trim().toLowerCase()
 
     // Normalize phone number for consistent storage
     const normalizedPhone = normalizePhone(data.phone)
 
-    // Check if email already exists (only if email is provided and not null)
-    const existingCustomerByEmail = data.email 
-      ? await prisma.customer.findUnique({
-          where: { email: data.email },
-        })
-      : null
+    const existingCustomerByEmail = await findCustomerByEmail(email)
 
     if (existingCustomerByEmail && existingCustomerByEmail.passwordHash) {
       return NextResponse.json(
@@ -59,7 +56,7 @@ export async function POST(request: NextRequest) {
         data: {
           firstName: data.firstName,
           lastName: data.lastName,
-          email: data.email,
+          email,
           passwordHash,
         },
         select: {
@@ -91,6 +88,7 @@ export async function POST(request: NextRequest) {
           firstName: data.firstName,
           lastName: data.lastName,
           phone: normalizedPhone,
+          email,
           passwordHash,
         },
         select: {
@@ -120,7 +118,7 @@ export async function POST(request: NextRequest) {
         firstName: data.firstName,
         lastName: data.lastName,
         phone: normalizedPhone,
-        email: data.email,
+        email,
         passwordHash,
       },
       select: {

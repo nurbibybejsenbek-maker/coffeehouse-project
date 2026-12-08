@@ -47,18 +47,20 @@ interface Reservation {
     email?: string
   }
   table?: {
+    id?: string
     number: number
     seats: number
   }
 }
 
-const reservationStatuses = ['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED']
+const reservationStatuses = ['PENDING', 'WAITING', 'CONFIRMED', 'REJECTED', 'CANCELLED', 'COMPLETED']
 
 export default function AdminReservationsPage() {
   const t = useTranslations('admin.reservations')
   const tCommon = useTranslations('admin.common')
   
   const [reservations, setReservations] = useState<Reservation[]>([])
+  const [tables, setTables] = useState<Array<{ id: string; number: number; seats: number; isActive: boolean }>>([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -71,6 +73,8 @@ export default function AdminReservationsPage() {
       setLoading(true)
       const data = await reservationsApi.getReservations()
       setReservations(data)
+      const tablesResponse = await fetch('/api/admin/tables')
+      if (tablesResponse.ok) setTables(await tablesResponse.json())
     } catch (error) {
       console.error('Error loading reservations:', error)
       toast({
@@ -99,6 +103,24 @@ export default function AdminReservationsPage() {
         description: error.message || 'Брондау статусын жаңарту сәтсіз аяқталды',
         variant: 'destructive',
       })
+    }
+  }, [tCommon])
+
+  const assignTable = useCallback(async (reservationId: string, tableId: string) => {
+    try {
+      const response = await fetch(`/api/reservations/${reservationId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tableId }),
+      })
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(body.message || 'Үстел ауыстырылмады')
+      setReservations((prev) => prev.map((item) => (
+        item.id === reservationId ? { ...item, table: body.table } : item
+      )))
+      toast({ title: tCommon('success'), description: 'Үстел тағайындалды' })
+    } catch (error: any) {
+      toast({ title: tCommon('error'), description: error.message, variant: 'destructive' })
     }
   }, [tCommon])
 
@@ -164,8 +186,23 @@ export default function AdminReservationsPage() {
     {
       key: 'table',
       header: t('table'),
-      render: (reservation: Reservation) =>
-        reservation.table ? `Үстел ${reservation.table.number} (${reservation.table.seats} орын)` : 'Жоқ',
+      render: (reservation: Reservation) => (
+        <Select
+          value={reservation.table?.id || ''}
+          onValueChange={(value) => assignTable(reservation.id, value)}
+        >
+          <SelectTrigger className="w-40">
+            <SelectValue placeholder={reservation.table ? `Үстел ${reservation.table.number}` : 'Үстел жоқ'} />
+          </SelectTrigger>
+          <SelectContent>
+            {tables.filter((table) => table.isActive && table.seats >= reservation.partySize).map((table) => (
+              <SelectItem key={table.id} value={table.id}>
+                Үстел {table.number} · {table.seats}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      ),
     },
     {
       key: 'status',
@@ -176,24 +213,31 @@ export default function AdminReservationsPage() {
       key: 'actions',
       header: t('changeStatus'),
       render: (reservation: Reservation) => (
-        <Select
-          value={reservation.status}
-          onValueChange={(value) => updateReservationStatus(reservation.id, value)}
-        >
-          <SelectTrigger className="w-36">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {reservationStatuses.map((status) => (
-              <SelectItem key={status} value={status}>
-                {t(status.toLowerCase())}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="space-y-2">
+          <Select
+            value={reservation.status}
+            onValueChange={(value) => updateReservationStatus(reservation.id, value)}
+          >
+            <SelectTrigger className="w-36">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {reservationStatuses.map((status) => (
+                <SelectItem key={status} value={status}>
+                  {t(status.toLowerCase())}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <div className="flex flex-wrap gap-1">
+            <Button size="sm" variant="outline" onClick={() => updateReservationStatus(reservation.id, 'CONFIRMED')}>Қабылдау</Button>
+            <Button size="sm" variant="outline" onClick={() => updateReservationStatus(reservation.id, 'REJECTED')}>Қабылдамау</Button>
+            <Button size="sm" variant="outline" onClick={() => updateReservationStatus(reservation.id, 'WAITING')}>Күту</Button>
+          </div>
+        </div>
       ),
     },
-  ], [t, updateReservationStatus])
+  ], [t, updateReservationStatus, assignTable, tables])
 
   return (
     <div className="space-y-8">

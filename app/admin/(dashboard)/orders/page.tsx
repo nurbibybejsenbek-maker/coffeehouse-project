@@ -40,7 +40,7 @@ interface Order {
   }
 }
 
-const orderStatuses = ['NEW', 'PAID', 'COOKING', 'READY', 'COMPLETED', 'CANCELED']
+const orderStatuses = ['NEW', 'PENDING', 'PAID', 'CONFIRMED', 'COOKING', 'READY', 'COMPLETED', 'CANCELED']
 
 export default function AdminOrdersPage() {
   const t = useTranslations('admin.orders')
@@ -69,6 +69,26 @@ export default function AdminOrdersPage() {
       })
     } finally {
       setLoading(false)
+    }
+  }, [tCommon])
+
+  const markPaid = useCallback(async (orderId: string) => {
+    try {
+      const response = await fetch(`/api/admin/orders/${orderId}/payment`, { method: 'POST' })
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(body.message || 'Төлемді растау сәтсіз аяқталды')
+      toast({ title: tCommon('success'), description: 'Төлем қабылданды' })
+      setOrders((prev) => prev.map((order) => (
+        order.id === orderId
+          ? { ...order, status: body.status || order.status, payment: body.payment || { method: 'CASH', status: 'COMPLETED' } }
+          : order
+      )))
+    } catch (error: any) {
+      toast({
+        title: tCommon('error'),
+        description: error.message,
+        variant: 'destructive',
+      })
     }
   }, [tCommon])
 
@@ -138,7 +158,13 @@ export default function AdminOrdersPage() {
     {
       key: 'items',
       header: t('items'),
-      render: (order: Order) => `${order.orderItems.length} ${t('items')}`,
+      render: (order: Order) => (
+        <div className="text-sm">
+          {order.orderItems.map((item) => (
+            <p key={item.id}>{item.menuItem.name} × {item.quantity}</p>
+          ))}
+        </div>
+      ),
     },
     {
       key: 'totalAmount',
@@ -159,8 +185,9 @@ export default function AdminOrdersPage() {
       key: 'actions',
       header: t('changeStatus'),
       render: (order: Order) => (
+        <div>
         <Select
-          value={order.status}
+          value={orderStatuses.includes(order.status) ? order.status : 'NEW'}
           onValueChange={(value) => updateOrderStatus(order.id, value)}
         >
           <SelectTrigger className="w-36">
@@ -174,9 +201,32 @@ export default function AdminOrdersPage() {
             ))}
           </SelectContent>
         </Select>
+        <p className="mt-2 text-xs text-muted-foreground">
+          {order.payment?.method || '—'} · {order.payment?.status || 'жоқ'}
+        </p>
+        {order.payment?.status !== 'COMPLETED' && (
+          <Button className="mt-2" size="sm" variant="outline" onClick={() => markPaid(order.id)}>
+            Төлем қабылданды
+          </Button>
+        )}
+        <Button
+          className="mt-2"
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            const lines = (order.orderItems || []).map((item) => `${item.menuItem?.name || 'Тауар'} × ${item.quantity} — ${item.totalPrice} ₸`).join('<br/>')
+            const popup = window.open('', '_blank', 'width=420,height=640')
+            if (!popup) return
+            popup.document.write(`<html><head><title>Чек</title></head><body style="font-family:sans-serif;padding:24px"><h2>Coffee House</h2><p>Тапсырыс ${order.id.slice(0, 8)}</p><p>${order.customer.firstName} ${order.customer.lastName || ''}</p><hr/>${lines}<hr/><p><b>Барлығы: ${order.totalAmount.toFixed(0)} ₸</b></p><p>Төлем: ${order.payment?.method || '—'} · ${order.payment?.status || 'жоқ'}</p></body></html>`)
+            popup.document.close()
+          }}
+        >
+          Чек
+        </Button>
+        </div>
       ),
     },
-  ], [t, updateOrderStatus])
+  ], [t, updateOrderStatus, markPaid])
 
   return (
     <div className="space-y-8">

@@ -57,8 +57,8 @@ export default function MenuClient({
     addItem({
       id: item.id,
       name: item.name,
-      price: item.price,
-      imageUrl: item.imageUrl,
+      price: Number(item.price),
+      imageUrl: item.imageUrl || item.image,
     })
     toast({
       title: t('addToCart'),
@@ -156,14 +156,26 @@ export default function MenuClient({
                   {item.description}
                 </p>
                 <p className="text-2xl font-bold mt-4">
-                  {item.price.toFixed(0)} ₸
+                  {Number(item.discountPercent) > 0 ? (
+                    <>
+                      <span className="line-through text-base text-muted-foreground mr-2">{item.price.toFixed(0)} ₸</span>
+                      {(item.price * (1 - Number(item.discountPercent) / 100)).toFixed(0)} ₸
+                    </>
+                  ) : (
+                    <>{item.price.toFixed(0)} ₸</>
+                  )}
                 </p>
+                {item.inStock === false && <p className="text-sm text-destructive mt-2">Қазір жоқ</p>}
               </CardContent>
               <CardFooter className="flex gap-2">
                 <Button
                   variant="outline"
                   className="flex-1"
-                  onClick={() => handleAddToCart(item)}
+                  disabled={item.inStock === false}
+                  onClick={() => handleAddToCart({
+                    ...item,
+                    price: item.price * (1 - (Number(item.discountPercent) || 0) / 100),
+                  })}
                 >
                   <ShoppingCart className="h-4 w-4 mr-2" />
                   {t('addToCart')}
