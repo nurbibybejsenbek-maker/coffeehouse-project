@@ -23,6 +23,6 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "tests", "lab09", "lab10"]
+  "exclude": ["node_modules", "tests", "lab09", "lab10", "lab11", "lab12", "lab13", "laborotories"]
 }
 
