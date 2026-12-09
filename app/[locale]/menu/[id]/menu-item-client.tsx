@@ -23,14 +23,12 @@ export default function MenuItemClient({ menuItem, locale }: MenuItemClientProps
   const [quantity, setQuantity] = useState(1)
 
   const handleAddToCart = () => {
-    for (let i = 0; i < quantity; i++) {
-      addItem({
-        id: menuItem.id,
-        name: menuItem.name,
-        price: menuItem.price,
-        imageUrl: menuItem.image || undefined,
-      })
-    }
+    addItem({
+      id: menuItem.id,
+      name: menuItem.name,
+      price: Number(menuItem.price),
+      imageUrl: menuItem.image || undefined,
+    }, quantity)
     toast({
       title: t('addToCart'),
       description: `${menuItem.name} (${quantity})`,

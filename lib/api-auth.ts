@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getToken } from 'next-auth/jwt'
 import { jwtVerify } from 'jose'
 import { prisma } from './prisma'
+import { isBackOffice } from './roles'
 
 const secret = new TextEncoder().encode(
   process.env.NEXTAUTH_SECRET || 'your-secret-key-change-in-production'
@@ -15,6 +16,7 @@ export interface AuthResult {
   } | null
   isAuthenticated: boolean
   isAdmin: boolean
+  isStaff: boolean
 }
 
 /**
@@ -48,6 +50,7 @@ export async function checkAuth(request: NextRequest): Promise<AuthResult> {
             },
             isAuthenticated: true,
             isAdmin: user.role === 'ADMIN' || user.role === 'STAFF',
+            isStaff: isBackOffice(user.role),
           }
         }
       }
@@ -74,6 +77,7 @@ export async function checkAuth(request: NextRequest): Promise<AuthResult> {
           },
           isAuthenticated: true,
           isAdmin: false,
+          isStaff: false,
         }
       }
     } catch (error) {
@@ -85,6 +89,7 @@ export async function checkAuth(request: NextRequest): Promise<AuthResult> {
     user: null,
     isAuthenticated: false,
     isAdmin: false,
+    isStaff: false,
   }
 }
 

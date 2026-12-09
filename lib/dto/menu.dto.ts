@@ -36,9 +36,11 @@ export const createMenuItemSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   description: z.string().optional(),
   price: z.number().positive('Price must be positive'),
+  discountPercent: z.number().min(0).max(90).optional(),
   image: z.string().url('Invalid image URL').optional().or(z.literal('')),
   categoryId: z.string().min(1, 'Category ID is required'),
   isActive: z.boolean().default(true),
+  inStock: z.boolean().optional(),
 })
 
 export type CreateMenuItemDto = z.infer<typeof createMenuItemSchema>
@@ -49,9 +51,11 @@ export const updateMenuItemSchema = z.object({
   name: z.string().min(1).optional(),
   description: z.string().optional(),
   price: z.number().positive().optional(),
+  discountPercent: z.number().min(0).max(90).optional(),
   image: z.string().url().optional().or(z.literal('')),
   categoryId: z.string().min(1).optional(),
   isActive: z.boolean().optional(),
+  inStock: z.boolean().optional(),
 })
 
 export type UpdateMenuItemDto = z.infer<typeof updateMenuItemSchema>

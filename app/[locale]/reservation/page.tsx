@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
@@ -16,6 +16,7 @@ import { Calendar } from '@/components/ui/calendar'
 import { format } from 'date-fns'
 import { ru } from 'date-fns/locale'
 import { reservationsApi } from '@/lib/api-client'
+import { TIME_SLOTS } from '@/lib/table-availability'
 
 // Казахские названия месяцев и дней недели
 const kkMonths = [
@@ -32,12 +33,13 @@ const kkDaysShort = [
   'Жк', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'
 ]
 
-const timeSlots = [
-  '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
-  '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
-  '15:00', '15:30', '16:00', '16:30', '17:00', '17:30',
-  '18:00', '18:30', '19:00', '19:30', '20:00', '20:30',
-]
+const timeSlots = TIME_SLOTS
+
+interface AvailabilitySlot {
+  time: string
+  available: boolean
+  freeTables: Array<{ id: string; number: number; seats: number; label?: string | null }>
+}
 
 export default function ReservationPage() {
   const t = useTranslations('reservation')
@@ -45,6 +47,9 @@ export default function ReservationPage() {
   const locale = useLocale()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date())
+  const [slots, setSlots] = useState<AvailabilitySlot[]>([])
+  const [loadingTables, setLoadingTables] = useState(false)
+  const [selectedTableId, setSelectedTableId] = useState('')
 
   const reservationSchema = z.object({
     firstName: z.string().min(1, t('firstNameRequired')),
@@ -74,6 +79,38 @@ export default function ReservationPage() {
   })
 
   const selectedTime = watch('time')
+  const partySize = watch('partySize')
+
+  useEffect(() => {
+    if (!selectedDate || !partySize || partySize < 1) return
+    let cancelled = false
+    setLoadingTables(true)
+    reservationsApi
+      .getAvailability(format(selectedDate, 'yyyy-MM-dd'), partySize)
+      .then((data) => {
+        if (!cancelled) setSlots(data.slots)
+      })
+      .catch(() => {
+        if (!cancelled) setSlots([])
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingTables(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [selectedDate, partySize])
+
+  useEffect(() => {
+    const slot = slots.find((item) => item.time === selectedTime)
+    if (selectedTime && slot && !slot.available) {
+      setValue('time', '')
+      setSelectedTableId('')
+    }
+    if (selectedTableId && slot && !slot.freeTables.some((table) => table.id === selectedTableId)) {
+      setSelectedTableId('')
+    }
+  }, [slots, selectedTime, selectedTableId, setValue])
 
   const onSubmit = async (data: ReservationFormData) => {
     setIsSubmitting(true)
@@ -81,16 +118,19 @@ export default function ReservationPage() {
       const reservation = await reservationsApi.createReservation({
         ...data,
         date: format(data.date, 'yyyy-MM-dd'),
+        tableId: selectedTableId || undefined,
       })
 
       // Для date-fns используем русскую локаль (так как казахской нет)
       const dateLocale = ru
       toast({
-        title: t('reservationMade'),
-        description: t('reservationConfirmed', {
-          date: format(data.date, 'PPP', { locale: dateLocale }),
-          time: data.time,
-        }),
+        title: reservation.status === 'WAITING' ? 'Күту тізімі' : t('reservationMade'),
+        description: reservation.status === 'WAITING'
+          ? 'Бос үстел жоқ. Өтініш күту тізіміне қосылды, қызметкер босаған үстелді тағайындайды.'
+          : t('reservationConfirmed', {
+              date: format(data.date, 'PPP', { locale: dateLocale }),
+              time: data.time,
+            }),
       })
       router.push(`/${locale}/reservation/${reservation.id}`)
     } catch (error: any) {
@@ -171,7 +211,11 @@ export default function ReservationPage() {
                     setValue('date', date)
                   }
                 }}
-                disabled={(date) => date < new Date()}
+                disabled={(date) => {
+                  const today = new Date()
+                  today.setHours(0, 0, 0, 0)
+                  return date < today
+                }}
                 className="rounded-md border"
                 locale={locale === 'ru' ? ru : undefined}
                 components={
@@ -203,22 +247,74 @@ export default function ReservationPage() {
             </div>
             <div>
               <Label>{t('time')}</Label>
+              <p className="text-sm text-muted-foreground mt-1">{t('holdsFor')}</p>
+              {loadingTables && (
+                <p className="text-sm text-muted-foreground mt-2">{t('checking')}</p>
+              )}
               <div className="grid grid-cols-4 gap-2 mt-2">
-                {timeSlots.map((time) => (
-                  <Button
-                    key={time}
-                    type="button"
-                    variant={selectedTime === time ? 'default' : 'outline'}
-                    onClick={() => setValue('time', time)}
-                  >
-                    {time}
-                  </Button>
-                ))}
+                {timeSlots.map((time) => {
+                  const slot = slots.find((item) => item.time === time)
+                  const [hours, minutes] = time.split(':').map(Number)
+                  const slotDate = selectedDate ? new Date(selectedDate) : null
+                  if (slotDate) slotDate.setHours(hours, minutes, 0, 0)
+                  const inPast = slotDate ? slotDate.getTime() < Date.now() : true
+                  const available = Boolean(slot?.available) && !inPast
+                  return (
+                    <Button
+                      key={time}
+                      type="button"
+                      variant={selectedTime === time ? 'default' : 'outline'}
+                      disabled={!available}
+                      onClick={() => {
+                        setValue('time', time)
+                        setSelectedTableId('')
+                      }}
+                    >
+                      {time}
+                    </Button>
+                  )
+                })}
+              </div>
+              <div className="flex gap-4 text-xs text-muted-foreground mt-2">
+                <span>{t('free')}: белсенді</span>
+                <span>{t('busy')}: сұр</span>
               </div>
               {errors.time && (
                 <p className="text-sm text-destructive mt-1">
                   {errors.time.message}
                 </p>
+              )}
+              {selectedTime && (
+                <div className="mt-4 space-y-2">
+                  <Label>{t('chooseTable')}</Label>
+                  {(() => {
+                    const slot = slots.find((item) => item.time === selectedTime)
+                    if (!slot || slot.freeTables.length === 0) {
+                      return <p className="text-sm text-destructive">{t('noTables')}</p>
+                    }
+                    return (
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          type="button"
+                          variant={selectedTableId === '' ? 'default' : 'outline'}
+                          onClick={() => setSelectedTableId('')}
+                        >
+                          {t('anyTable')}
+                        </Button>
+                        {slot.freeTables.map((table) => (
+                          <Button
+                            key={table.id}
+                            type="button"
+                            variant={selectedTableId === table.id ? 'default' : 'outline'}
+                            onClick={() => setSelectedTableId(table.id)}
+                          >
+                            {table.label || `Үстел ${table.number}`} · {table.seats} орын
+                          </Button>
+                        ))}
+                      </div>
+                    )
+                  })()}
+                </div>
               )}
             </div>
             <div>

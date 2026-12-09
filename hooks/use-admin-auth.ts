@@ -17,7 +17,7 @@ export function useAdminAuth() {
     }
 
     const userRole = (session.user as any).role
-    if (userRole !== 'ADMIN' && userRole !== 'STAFF') {
+    if (!['ADMIN', 'STAFF', 'COOK', 'WAITER'].includes(userRole)) {
       router.push('/admin/login')
     }
   }, [session, status, router])

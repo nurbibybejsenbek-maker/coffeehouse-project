@@ -77,9 +77,14 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   try {
     const reviews = await prisma.review.findMany({
-      include: {
-        customer: true,
-        menuItem: true,
+      where: { isPublished: true },
+      select: {
+        id: true,
+        rating: true,
+        comment: true,
+        createdAt: true,
+        customer: { select: { firstName: true, lastName: true } },
+        menuItem: { select: { id: true, name: true } },
       },
       orderBy: { createdAt: 'desc' },
     })

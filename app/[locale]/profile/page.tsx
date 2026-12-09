@@ -18,6 +18,20 @@ const kkMonths = [
 ]
 
 // Функция для форматирования даты в казахском стиле: "Қараша 6, 12:30"
+const orderStatusLabel = (status: string) => {
+  const labels: Record<string, string> = {
+    NEW: 'Жаңа',
+    PENDING: 'Күтуде',
+    PAID: 'Төленді',
+    CONFIRMED: 'Төленді',
+    COOKING: 'Дайындалуда',
+    READY: 'Дайын',
+    COMPLETED: 'Аяқталды',
+    CANCELED: 'Бас тартылды',
+  }
+  return labels[status] || status
+}
+
 function formatDateKazakh(date: Date | string, time?: string): string {
   // Если дата в формате строки 'YYYY-MM-DD', добавляем время для правильного парсинга
   const dateStr = typeof date === 'string' ? date : date.toISOString().split('T')[0]
@@ -57,11 +71,10 @@ export default function ProfilePage() {
       setCustomer(meResponse.customer)
 
       // Загружаем список заказов через GET /api/orders
-      const ordersData = await ordersApi.getOrders()
+      const ordersData = await ordersApi.getOrders(meResponse.customer.id)
       setOrders(ordersData)
 
-      // Загружаем список резерваций через GET /api/reservations
-      const reservationsData = await reservationsApi.getReservations()
+      const reservationsData = await reservationsApi.getReservations(meResponse.customer.id)
       setReservations(reservationsData)
     } catch (error: any) {
       console.error('Error loading profile:', error)
@@ -208,7 +221,7 @@ export default function ProfilePage() {
                       </div>
                       <div className="text-right">
                         <p className="font-semibold text-lg">{order.totalAmount.toFixed(0)} ₸</p>
-                        <p className="text-sm text-muted-foreground">{order.status}</p>
+                        <p className="text-sm text-muted-foreground">{orderStatusLabel(order.status)}</p>
                       </div>
                     </div>
                   </CardHeader>

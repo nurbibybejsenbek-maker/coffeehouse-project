@@ -16,7 +16,11 @@ model User {
   email        String   @unique
   username     String
   passwordHash String
-  role         String   @default("STAFF") // ADMIN, STAFF
+  role         String   @default("STAFF") // ADMIN, STAFF, COOK, WAITER
+  position     String   @default("")
+  salary       Float    @default(0)
+  workStart    String   @default("09:00")
+  workEnd      String   @default("18:00")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -57,10 +61,12 @@ model MenuItem {
   id          String    @id @default(cuid())
   name        String
   description String?
-  price       Float
-  image       String?
-  categoryId  String
-  isActive    Boolean   @default(true)
+  price            Float
+  discountPercent  Float     @default(0)
+  image            String?
+  categoryId       String
+  isActive         Boolean   @default(true)
+  inStock          Boolean   @default(true)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
@@ -120,7 +126,10 @@ model Payment {
 model Table {
   id          String        @id @default(cuid())
   number      Int           @unique
+  label       String?
+  kind        String        @default("HALL") // HALL, VIP
   seats       Int
+  minSeats    Int           @default(1)
   isActive    Boolean       @default(true)
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
@@ -138,7 +147,7 @@ model Reservation {
   time       String
   partySize  Int
   note       String?
-  status     String   @default("PENDING") // PENDING, CONFIRMED, CANCELLED, COMPLETED
+  status     String   @default("PENDING") // PENDING, WAITING, CONFIRMED, REJECTED, CANCELLED, COMPLETED
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
@@ -163,4 +172,46 @@ model Review {
   menuItem MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
 
   @@map("reviews")
+}
+
+model InventoryItem {
+  id          String   @id @default(cuid())
+  name        String
+  unit        String   @default("дана")
+  quantity    Float    @default(0)
+  minQuantity Float    @default(0)
+  unitCost    Float    @default(0)
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+
+  @@map("inventory_items")
+}
+
+model Expense {
+  id       String   @id @default(cuid())
+  title    String
+  category String   @default("OTHER") // RENT, SALARY, SUPPLIES, UTILITIES, OTHER
+  amount   Float
+  note     String?
+  spentAt  DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@map("expenses")
+}
+
+model SiteSetting {
+  id            String   @id @default("main")
+  cafeName      String   @default("CoffeeHouse")
+  heroTitle     String   @default("")
+  heroSubtitle  String   @default("")
+  phone         String   @default("+7 (777) 123-4567")
+  email         String   @default("info@coffeehouse.kz")
+  city          String   @default("Алматы")
+  street        String   @default("Абай даңғылы 150")
+  country       String   @default("Қазақстан")
+  weekdayHours  String   @default("9:00 - 21:00")
+  weekendHours  String   @default("10:00 - 22:00")
+  updatedAt     DateTime @updatedAt
+
+  @@map("site_settings")
 }

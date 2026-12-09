@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
@@ -8,6 +9,14 @@ import { useTranslations, useLocale } from 'next-intl'
 export function HeroSection() {
   const t = useTranslations('home')
   const locale = useLocale()
+  const [site, setSite] = useState<{ cafeName?: string; heroTitle?: string; heroSubtitle?: string } | null>(null)
+
+  useEffect(() => {
+    fetch('/api/site')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => setSite(data))
+      .catch(() => setSite(null))
+  }, [])
 
   return (
     <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
@@ -29,9 +38,9 @@ export function HeroSection() {
         className="relative z-10 text-center text-white px-4"
       >
         <h1 className="text-5xl md:text-7xl font-bold mb-4">
-          {t('title')}
+          {site?.heroTitle || t('title')}
         </h1>
-        <p className="text-xl md:text-2xl mb-8">{t('subtitle')}</p>
+        <p className="text-xl md:text-2xl mb-8">{site?.heroSubtitle || t('subtitle')}</p>
         <Link href={`/${locale}/reservation`}>
           <Button size="lg" className="text-lg px-8 py-6">
             {t('cta')}

@@ -76,6 +76,7 @@ export interface CreateReservationData {
   time: string
   partySize: number
   note?: string
+  tableId?: string
 }
 
 export interface Reservation {
@@ -166,11 +167,43 @@ export interface Payment {
 export interface AIRecommendationPreferences {
   taste?: 'bitter' | 'sweet'
   milk?: 'with_milk' | 'black'
-  strength?: 'light' | 'medium' | 'strong'
+  strength?: 'light' | 'medium' | 'strong' | 'none'
+  intent?: 'drink' | 'food' | 'both' | 'surprise'
+  tastes?: Array<'bitter' | 'sweet' | 'sour' | 'chocolate' | 'creamy' | 'classic' | 'fruity'>
+  drinkStyles?: Array<'hot_coffee' | 'cold_coffee' | 'with_milk' | 'black' | 'tea' | 'juice' | 'any'>
+  occasion?: 'morning' | 'afternoon' | 'evening' | 'social'
+  foodStyles?: Array<'pastry' | 'sweet' | 'chocolate' | 'creamy' | 'none'>
+  budget?: 'low' | 'mid' | 'any'
+  mood?: 'morning' | 'sweet_break' | 'cold_light' | 'cozy' | 'no_coffee' | 'classic'
+}
+
+export interface AIRecommendationItem {
+  id: string
+  name: string
+  description: string | null
+  price: number
+  image?: string | null
+  imageUrl?: string | null
+  kind?: 'drink' | 'food'
+  match?: number
+  reasonKeys?: string[]
+  category?: {
+    id?: string
+    name: string
+    slug?: string
+  } | null
 }
 
 export interface AIRecommendationResponse {
-  recommendations: MenuItem[]
+  recommendations: AIRecommendationItem[]
+  drinks?: AIRecommendationItem[]
+  food?: AIRecommendationItem[]
+  pairing?: {
+    drink: AIRecommendationItem
+    food: AIRecommendationItem
+    reasonKey: string
+  } | null
+  relaxed?: boolean
 }
 
 // ==================== API Error Handler ====================
@@ -222,6 +255,7 @@ export const authApi = {
    */
   async me(): Promise<AuthResponse> {
     const response = await fetch('/api/auth/me', {
+      credentials: 'include',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json; charset=utf-8',
@@ -236,6 +270,7 @@ export const authApi = {
   async login(data: LoginData): Promise<AuthResponse> {
     const response = await fetch('/api/auth/login', {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     })
@@ -248,6 +283,7 @@ export const authApi = {
   async register(data: RegisterData): Promise<AuthResponse> {
     const response = await fetch('/api/auth/register', {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     })
@@ -260,6 +296,7 @@ export const authApi = {
   async logout(): Promise<void> {
     const response = await fetch('/api/auth/logout', {
       method: 'POST',
+      credentials: 'include',
     })
     if (!response.ok) {
       throw new ApiError('Failed to logout', response.status)
@@ -377,6 +414,24 @@ export const paymentsApi = {
  * Reservations API
  */
 export const reservationsApi = {
+  async getAvailability(date: string, partySize: number): Promise<{
+    date: string
+    partySize: number
+    durationMinutes: number
+    slots: Array<{
+      time: string
+      available: boolean
+      freeTables: Array<{ id: string; number: number; seats: number }>
+    }>
+  }> {
+    const params = new URLSearchParams({
+      date,
+      partySize: String(partySize),
+    })
+    const response = await fetch(`/api/reservations/availability?${params.toString()}`)
+    return handleResponse(response)
+  },
+
   /**
    * Создание бронирования
    */
@@ -392,8 +447,9 @@ export const reservationsApi = {
   /**
    * Получение списка бронирований
    */
-  async getReservations(): Promise<Reservation[]> {
-    const response = await fetch('/api/reservations')
+  async getReservations(customerId?: string): Promise<Reservation[]> {
+    const query = customerId ? `?customerId=${encodeURIComponent(customerId)}` : ''
+    const response = await fetch(`/api/reservations${query}`)
     return handleResponse<Reservation[]>(response)
   },
 

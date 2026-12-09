@@ -23,7 +23,7 @@ const authMiddleware = withAuth(
           return true;
         }
         if (pathname.startsWith('/admin')) {
-          return !!token && (token.role === 'ADMIN' || token.role === 'STAFF');
+          return !!token && ['ADMIN', 'STAFF', 'COOK', 'WAITER'].includes(String(token.role));
         }
         return true;
       },
