@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="container py-8 px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4">CoffeeHouse</h3>
+            <h3 className="text-lg font-semibold mb-4">CoffeeHouse - Сіздің демалу орныңыз</h3>
             <p className="text-sm text-muted-foreground">
               {tFooter('tagline')}
             </p>
