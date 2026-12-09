@@ -86,9 +86,11 @@ export async function PATCH(
     if (data.name !== undefined) updateData.name = data.name
     if (data.description !== undefined) updateData.description = data.description || null
     if (data.price !== undefined) updateData.price = data.price
+    if (data.discountPercent !== undefined) updateData.discountPercent = data.discountPercent
     if (data.image !== undefined) updateData.image = data.image || null
     if (data.categoryId !== undefined) updateData.categoryId = data.categoryId
     if (data.isActive !== undefined) updateData.isActive = data.isActive
+    if (data.inStock !== undefined) updateData.inStock = data.inStock
 
     const menuItem = await prisma.menuItem.update({
       where: { id },
@@ -140,6 +142,17 @@ export async function DELETE(
     if (error) return error
 
     const { id } = await params
+    const used = await prisma.orderItem.count({ where: { menuItemId: id } })
+    if (used > 0) {
+      const menuItem = await prisma.menuItem.update({
+        where: { id },
+        data: { isActive: false },
+      })
+      return NextResponse.json(
+        { deactivated: true, menuItem, message: 'Тауар тапсырыстарда бар, сондықтан жасырылды' },
+        { headers: { 'Content-Type': 'application/json; charset=utf-8' } }
+      )
+    }
 
     await prisma.menuItem.delete({
       where: { id },

@@ -6,15 +6,6 @@ import { requireAuth } from '@/lib/api-auth'
 
 export async function GET(request: NextRequest) {
   try {
-    // Проверяем, админ ли это (для админа показываем все товары, включая неактивные)
-    let isAdmin = false
-    try {
-      const { auth } = await requireAuth(request, false)
-      isAdmin = auth.isAdmin
-    } catch {
-      // Не авторизован - это нормально для публичного API
-    }
-
     const { searchParams } = new URL(request.url)
     const query = getMenuQuerySchema.parse({
       category: searchParams.get('category') || undefined,
@@ -22,11 +13,7 @@ export async function GET(request: NextRequest) {
     })
     const { category, search } = query
 
-    const where: any = {}
-    // Для обычных пользователей показываем только активные товары
-    if (!isAdmin) {
-      where.isActive = true
-    }
+    const where: any = { isActive: true }
 
     if (category) {
       const categoryRecord = await prisma.category.findUnique({
@@ -55,17 +42,10 @@ export async function GET(request: NextRequest) {
         })
       : allMenuItems
 
-    // Маппим данные для API
-    // Для админа возвращаем как есть, для обычных пользователей - imageUrl для совместимости
-    const mappedItems = menuItems.map((item) => {
-      if (isAdmin) {
-        return item
-      }
-      return {
-        ...item,
-        imageUrl: item.image,
-      }
-    })
+    const mappedItems = menuItems.map((item) => ({
+      ...item,
+      imageUrl: item.image,
+    }))
 
     return NextResponse.json(mappedItems, {
       headers: {
@@ -112,9 +92,11 @@ export async function POST(request: NextRequest) {
         name: data.name,
         description: data.description || undefined,
         price: data.price,
+        discountPercent: data.discountPercent || 0,
         image: data.image || undefined,
         categoryId: data.categoryId,
         isActive: data.isActive,
+        inStock: data.inStock ?? true,
       },
       include: { category: true },
     })

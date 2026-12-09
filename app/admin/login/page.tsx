@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { toast } from '@/hooks/use-toast'
+import { isBackOffice } from '@/lib/roles'
 
 export default function AdminLoginPage() {
   const t = useTranslations('admin')
@@ -22,7 +23,7 @@ export default function AdminLoginPage() {
   useEffect(() => {
     if (status === 'authenticated' && session?.user) {
       const userRole = (session.user as any).role
-      if (userRole === 'ADMIN' || userRole === 'STAFF') {
+      if (isBackOffice(userRole)) {
         router.push('/admin')
       }
     }
@@ -46,8 +47,7 @@ export default function AdminLoginPage() {
           variant: 'destructive',
         })
       } else {
-        router.push('/admin')
-        router.refresh()
+        window.location.assign('/admin')
       }
     } catch (error) {
       toast({
@@ -61,11 +61,22 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 p-4">
-      <Card className="w-full max-w-md">
+    <div className="grid min-h-screen bg-stone-950 text-stone-100 md:grid-cols-2">
+      <div className="flex flex-col justify-between p-10">
+        <p className="text-xs uppercase tracking-widest text-amber-400">CoffeeHouse</p>
+        <div>
+          <h1 className="text-4xl font-bold">Басқару сайты</h1>
+          <p className="mt-4 max-w-md text-stone-300">
+            Қызметкер, мәзір, тапсырыс, төлем, брон, үстел, қойма және қаржы. Бұл клиент сайты емес.
+          </p>
+        </div>
+        <a href="/kk" className="text-sm text-stone-400 hover:text-white">Клиент сайтына өту</a>
+      </div>
+      <div className="flex items-center justify-center bg-stone-50 p-6 text-stone-900">
+      <Card className="w-full max-w-md border-stone-200">
         <CardHeader>
-          <CardTitle>Админ панеліне кіру</CardTitle>
-          <CardDescription>Басқару панеліне кіру үшін жүйеге кіріңіз</CardDescription>
+          <CardTitle>Қызметкер кіруі</CardTitle>
+          <CardDescription>Басқару сайтына тек кофейня қызметкері кіреді</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -97,6 +108,7 @@ export default function AdminLoginPage() {
           </form>
         </CardContent>
       </Card>
+      </div>
     </div>
   )
 }

@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
-import { requireAuth } from '@/lib/api-auth'
+import { checkAuth, requireAuth } from '@/lib/api-auth'
+import { canSeeReservations } from '@/lib/roles'
+import { freeTablesAt, reservationDayRange } from '@/lib/table-availability'
 
 const updateReservationStatusSchema = z.object({
-  status: z.enum(['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED']),
+  status: z.enum(['PENDING', 'WAITING', 'CONFIRMED', 'REJECTED', 'CANCELLED', 'COMPLETED']).optional(),
+  tableId: z.string().min(1).optional(),
+}).refine((data) => data.status || data.tableId, {
+  message: 'Status or table is required',
 })
 
 export async function PATCH(
@@ -13,16 +18,57 @@ export async function PATCH(
 ) {
   try {
     // Требуем админ доступ для обновления бронирования
-    const { auth, error } = await requireAuth(request, true)
+    const { auth, error } = await requireAuth(request, false)
     if (error) return error
+    if (!canSeeReservations(auth.user?.role)) {
+      return NextResponse.json(
+        { error: 'Forbidden', message: 'Брондауды растауға рұқсат жоқ' },
+        { status: 403 }
+      )
+    }
 
     const { id } = await params
     const body = await request.json()
-    const { status } = updateReservationStatusSchema.parse(body)
+    const data = updateReservationStatusSchema.parse(body)
+    const current = await prisma.reservation.findUnique({ where: { id } })
+    if (!current) {
+      return NextResponse.json({ error: 'Reservation not found' }, { status: 404 })
+    }
 
+    if (data.tableId && !['CANCELLED', 'COMPLETED'].includes(data.status || current.status)) {
+      const dayKey = current.date.toISOString().slice(0, 10)
+      const day = reservationDayRange(dayKey)
+      const tables = await prisma.table.findMany({
+        where: { isActive: true },
+        select: { id: true, number: true, seats: true, minSeats: true },
+      })
+      const existing = day
+        ? await prisma.reservation.findMany({
+            where: {
+              id: { not: id },
+              date: { gte: day.start, lt: day.end },
+              status: { in: ['PENDING', 'CONFIRMED'] },
+            },
+            select: { tableId: true, time: true, status: true },
+          })
+        : []
+      const open = freeTablesAt(tables, current.time, current.partySize, existing)
+      if (!open.some((table) => table.id === data.tableId)) {
+        return NextResponse.json(
+          { error: 'Table busy', message: 'Таңдалған үстел бұл уақытта бос емес немесе орын жеткіліксіз' },
+          { status: 409 }
+        )
+      }
+    }
+
+    const releaseTable = data.status && ['REJECTED', 'CANCELLED', 'WAITING'].includes(data.status)
     const reservation = await prisma.reservation.update({
       where: { id },
-      data: { status },
+      data: {
+        ...(data.status ? { status: data.status } : {}),
+        ...(data.tableId ? { tableId: data.tableId } : {}),
+        ...(releaseTable && !data.tableId ? { tableId: null } : {}),
+      },
       include: {
         customer: true,
         table: true,
@@ -68,9 +114,7 @@ export async function GET(
 ) {
   try {
     // Проверяем авторизацию (админ видит все, клиент - только свои)
-    const { auth, error } = await requireAuth(request, false)
-    if (error) return error
-
+    const auth = await checkAuth(request)
     const { id } = await params
     const reservation = await prisma.reservation.findUnique({
       where: { id },
@@ -94,7 +138,7 @@ export async function GET(
     }
 
     // Если клиент (не админ), может видеть только свою резервацию
-    if (!auth.isAdmin && auth.user) {
+    if (auth.isAuthenticated && !auth.isStaff && auth.user) {
       const customer = await prisma.customer.findUnique({
         where: { id: auth.user.id },
       })

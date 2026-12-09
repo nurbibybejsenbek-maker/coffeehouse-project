@@ -36,6 +36,15 @@ interface DashboardContentProps {
     customer: { firstName: string | null } | null
     orderItems: Array<unknown>
   }>
+  upcomingReservations: Array<{
+    id: string
+    date: string
+    time: string
+    partySize: number
+    status: string
+    customerName: string
+    tableNumber: number | null
+  }>
 }
 
 export function DashboardContent({
@@ -52,6 +61,7 @@ export function DashboardContent({
   topProductsWithDetails,
   salesData,
   recentOrders,
+  upcomingReservations,
 }: DashboardContentProps) {
   const t = useTranslations('admin.dashboard')
 
@@ -105,17 +115,42 @@ export function DashboardContent({
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t('users.title')}</CardTitle>
+            <CardTitle className="text-sm font-medium">Клиенттер</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalCustomers}</div>
             <p className="text-xs text-muted-foreground">
-              {newCustomers} {t('users.new')}
+              {newCustomers} жаңа клиент
             </p>
           </CardContent>
         </Card>
       </div>
+
+      {upcomingReservations.length > 0 && (
+        <Card className="border-primary">
+          <CardHeader>
+            <CardTitle>Жаңа үстел брондары</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {upcomingReservations.map((reservation) => (
+              <div key={reservation.id} className="flex items-center justify-between gap-4 text-sm">
+                <div>
+                  <p className="font-medium">{reservation.customerName}</p>
+                  <p className="text-muted-foreground">
+                    {format(new Date(reservation.date), 'dd.MM')} · {reservation.time} · {reservation.partySize} адам
+                    {reservation.tableNumber ? ` · үстел ${reservation.tableNumber}` : ''}
+                  </p>
+                </div>
+                <span className="text-xs font-medium">{reservation.status === 'PENDING' ? 'Күтуде' : 'Расталған'}</span>
+              </div>
+            ))}
+            <Link href="/admin/reservations">
+              <Button variant="outline" className="w-full">Брондауларды ашу</Button>
+            </Link>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Charts and Top Products */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

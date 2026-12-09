@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
 import { useTranslations } from 'next-intl'
@@ -8,13 +9,21 @@ export default function Footer() {
   const t = useTranslations('common')
   const tFooter = useTranslations('footer')
   const locale = useLocale()
+  const [contact, setContact] = useState<{ phone: string; email: string; address: { city: string; country: string; street: string } } | null>(null)
+
+  useEffect(() => {
+    fetch('/api/contact')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => setContact(data))
+      .catch(() => setContact(null))
+  }, [])
 
   return (
     <footer className="border-t bg-muted/50">
       <div className="container py-8 px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4">CoffeeHouse</h3>
+            <h3 className="text-lg font-semibold mb-4">CoffeeHouse - Сіздің демалу орныңыз</h3>
             <p className="text-sm text-muted-foreground">
               {tFooter('tagline')}
             </p>
@@ -65,9 +74,9 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold mb-4">{tFooter('contact')}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>Almaty, Kazakhstan</li>
-              <li>+7 (777) 123-4567</li>
-              <li>info@coffeehouse.kz</li>
+              <li>{contact ? `${contact.address.city}, ${contact.address.country}` : 'Almaty, Kazakhstan'}</li>
+              <li>{contact?.phone || '+7 (777) 123-4567'}</li>
+              <li>{contact?.email || 'info@coffeehouse.kz'}</li>
             </ul>
           </div>
         </div>

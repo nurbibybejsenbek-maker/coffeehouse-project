@@ -3,9 +3,14 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { subDays, startOfDay, endOfDay } from 'date-fns'
 import { DashboardContent } from '@/components/admin/dashboard-content'
+import { redirect } from 'next/navigation'
 
 export default async function AdminDashboard() {
   const session = await getServerSession(authOptions)
+  const role = (session?.user as { role?: string } | undefined)?.role
+  if (role === 'COOK') {
+    redirect('/admin/kitchen')
+  }
 
   const now = new Date()
   const todayStart = startOfDay(now)
@@ -29,6 +34,7 @@ export default async function AdminDashboard() {
     recentOrders,
     topProducts,
     salesData,
+    upcomingReservations,
   ] = await Promise.all([
     prisma.order.count(),
     prisma.order.count({
@@ -128,6 +134,18 @@ export default async function AdminDashboard() {
         placedAt: 'asc',
       },
     }),
+    prisma.reservation.findMany({
+      where: {
+        status: { in: ['PENDING', 'CONFIRMED'] },
+        date: { gte: todayStart },
+      },
+      include: {
+        customer: true,
+        table: true,
+      },
+      orderBy: [{ date: 'asc' }, { time: 'asc' }],
+      take: 8,
+    }),
   ])
 
   // Get top products with menu item details
@@ -165,6 +183,15 @@ export default async function AdminDashboard() {
       topProductsWithDetails={topProductsWithDetails}
       salesData={salesData}
       recentOrders={recentOrders}
+      upcomingReservations={upcomingReservations.map((reservation) => ({
+        id: reservation.id,
+        date: reservation.date.toISOString(),
+        time: reservation.time,
+        partySize: reservation.partySize,
+        status: reservation.status,
+        customerName: `${reservation.customer.firstName} ${reservation.customer.lastName || ''}`.trim(),
+        tableNumber: reservation.table?.number ?? null,
+      }))}
     />
   )
 }

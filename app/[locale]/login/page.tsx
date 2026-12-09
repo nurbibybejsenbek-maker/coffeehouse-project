@@ -14,6 +14,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 import { authApi } from '@/lib/api-client'
+import { AUTH_CHANGED } from '@/hooks/use-auth'
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email'),
@@ -41,7 +42,7 @@ export default function LoginPage() {
     authApi
       .me()
       .then(() => {
-        router.push(`/${locale}`)
+        router.push(`/${locale}/profile`)
       })
       .catch(() => {
         // Not logged in, continue
@@ -52,14 +53,14 @@ export default function LoginPage() {
     setIsSubmitting(true)
     try {
       await authApi.login(data)
+      window.dispatchEvent(new Event(AUTH_CHANGED))
 
       toast({
         title: t('loginSuccess'),
         description: t('loginSuccess'),
       })
 
-      // Redirect to home page
-      router.push(`/${locale}`)
+      router.push(`/${locale}/profile`)
       router.refresh()
     } catch (error: any) {
       toast({

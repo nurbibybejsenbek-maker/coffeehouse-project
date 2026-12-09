@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
     if (paymentStatus === 'COMPLETED') {
       await prisma.order.update({
         where: { id: data.orderId },
-        data: { status: 'CONFIRMED' },
+        data: { status: 'PAID' },
       })
     }
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getSiteSettings } from '@/lib/site-settings'
 
 /**
  * GET /api/contact
@@ -6,6 +7,7 @@ import { NextRequest, NextResponse } from 'next/server'
  * Публичный endpoint
  */
 export async function GET(request: NextRequest) {
+  const site = await getSiteSettings()
   // Получаем локаль из заголовков или query параметров
   const locale = request.headers.get('x-locale') || 
                  new URL(request.url).searchParams.get('locale') || 
@@ -67,12 +69,12 @@ export async function GET(request: NextRequest) {
 
   const contactInfo = {
     address: {
-      city: address.city,
-      country: address.country,
-      street: address.street,
+      city: site.city || address.city,
+      country: site.country || address.country,
+      street: site.street || address.street,
     },
-    phone: '+7 (777) 123-4567',
-    email: 'info@coffeehouse.kz',
+    phone: site.phone,
+    email: site.email,
     workingHours: {
       weekdays: {
         days: locale === 'kk' 
@@ -80,7 +82,7 @@ export async function GET(request: NextRequest) {
           : locale === 'ru'
           ? `${days.monday} - ${days.friday}`
           : 'Monday - Friday',
-        hours: '9:00 - 21:00',
+        hours: site.weekdayHours,
       },
       weekend: {
         days: locale === 'kk'
@@ -88,7 +90,7 @@ export async function GET(request: NextRequest) {
           : locale === 'ru'
           ? `${days.saturday} - ${days.sunday}`
           : 'Saturday - Sunday',
-        hours: '10:00 - 22:00',
+        hours: site.weekendHours,
       },
     },
     socialMedia: {

@@ -47,10 +47,13 @@ export default function AdminMenuPage() {
     name: '',
     description: '',
     price: '',
+    discountPercent: '0',
     image: '',
     categoryId: '',
     isActive: true,
+    inStock: true,
   })
+  const [categoryName, setCategoryName] = useState('')
 
   useEffect(() => {
     loadData()
@@ -62,13 +65,11 @@ export default function AdminMenuPage() {
       const response = await fetch('/api/admin/menu')
       if (!response.ok) throw new Error('Failed to load menu')
       const menuItems = await response.json()
+      const categoryResponse = await fetch('/api/admin/categories')
+      const categoryData = categoryResponse.ok ? await categoryResponse.json() : []
       
       setItems(menuItems)
-      
-      const uniqueCategories = Array.from(
-        new Map(menuItems.map((item: any) => [item.category.id, item.category])).values()
-      ) as Category[]
-      setCategories(uniqueCategories)
+      setCategories(categoryData)
     } catch (error) {
       console.error('Error loading menu:', error)
       toast({
@@ -95,9 +96,11 @@ export default function AdminMenuPage() {
       name: '',
       description: '',
       price: '',
+      discountPercent: '0',
       image: '',
       categoryId: categories[0]?.id || '',
       isActive: true,
+      inStock: true,
     })
     setIsDialogOpen(true)
   }
@@ -108,11 +111,51 @@ export default function AdminMenuPage() {
       name: item.name,
       description: item.description || '',
       price: item.price.toString(),
+      discountPercent: String((item as MenuItem & { discountPercent?: number }).discountPercent || 0),
       image: item.image || '',
       categoryId: item.category.id,
       isActive: item.isActive,
+      inStock: (item as MenuItem & { inStock?: boolean }).inStock !== false,
     })
     setIsDialogOpen(true)
+  }
+
+  async function toggleActive(item: MenuItem) {
+    const response = await fetch(`/api/menu/${item.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ isActive: !item.isActive }),
+    })
+    if (!response.ok) {
+      toast({ title: tCommon('error'), description: 'Позиция күйі өзгермеді', variant: 'destructive' })
+      return
+    }
+    toast({
+      title: item.isActive ? 'Уақытша өшірілді' : 'Қайта қосылды',
+      description: item.name,
+    })
+    loadData()
+  }
+
+  async function createCategory(event: React.FormEvent) {
+    event.preventDefault()
+    const response = await fetch('/api/admin/categories', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: categoryName }),
+    })
+    const body = await response.json().catch(() => ({}))
+    if (!response.ok) {
+      toast({
+        title: tCommon('error'),
+        description: body.message || 'Категория қосылмады',
+        variant: 'destructive',
+      })
+      return
+    }
+    setCategoryName('')
+    toast({ title: tCommon('success'), description: 'Категория қосылды' })
+    loadData()
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -122,32 +165,26 @@ export default function AdminMenuPage() {
         name: formData.name,
         description: formData.description || undefined,
         price: parseFloat(formData.price),
+        discountPercent: Number(formData.discountPercent) || 0,
         image: formData.image || undefined,
         categoryId: formData.categoryId,
         isActive: formData.isActive,
+        inStock: formData.inStock,
       }
 
-      if (editingItem) {
-        await fetch(`/api/menu/${editingItem.id}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        })
-        toast({
-          title: tCommon('success'),
-          description: 'Мәзір элементі жаңартылды',
-        })
-      } else {
-        await fetch('/api/menu', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        })
-        toast({
-          title: tCommon('success'),
-          description: 'Мәзір элементі құрылды',
-        })
+      const response = await fetch(editingItem ? `/api/menu/${editingItem.id}` : '/api/menu', {
+        method: editingItem ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        throw new Error(body.message || body.error || 'Мәзір элементін сақтау сәтсіз аяқталды')
       }
+      toast({
+        title: tCommon('success'),
+        description: editingItem ? 'Мәзір элементі жаңартылды' : 'Мәзір элементі құрылды',
+      })
       setIsDialogOpen(false)
       loadData()
     } catch (error: any) {
@@ -163,12 +200,14 @@ export default function AdminMenuPage() {
     if (!confirm(t('delete') + '?')) return
 
     try {
-      await fetch(`/api/menu/${id}`, {
-        method: 'DELETE',
-      })
+      const response = await fetch(`/api/menu/${id}`, { method: 'DELETE' })
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(body.message || 'Мәзір элементін жою сәтсіз аяқталды')
       toast({
         title: tCommon('success'),
-        description: 'Мәзір элементі жойылды',
+        description: body.deactivated
+          ? 'Тауар тапсырыстарда бар, сондықтан мәзірден жасырылды'
+          : 'Мәзір элементі жойылды',
       })
       loadData()
     } catch (error: any) {
@@ -230,6 +269,17 @@ export default function AdminMenuPage() {
                   />
                 </div>
                 <div>
+                  <Label htmlFor="discount">Жеңілдік %</Label>
+                  <Input
+                    id="discount"
+                    type="number"
+                    min="0"
+                    max="90"
+                    value={formData.discountPercent}
+                    onChange={(e) => setFormData({ ...formData, discountPercent: e.target.value })}
+                  />
+                </div>
+                <div>
                   <Label htmlFor="categoryId">{t('category')} *</Label>
                   <Select
                     value={formData.categoryId}
@@ -267,6 +317,16 @@ export default function AdminMenuPage() {
                 />
                 <Label htmlFor="isActive">{t('active')}</Label>
               </div>
+              <div className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  id="inStock"
+                  checked={formData.inStock}
+                  onChange={(e) => setFormData({ ...formData, inStock: e.target.checked })}
+                  className="rounded"
+                />
+                <Label htmlFor="inStock">Қорда бар</Label>
+              </div>
               <div className="flex justify-end gap-2">
                 <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
                   {tActions('cancel')}
@@ -278,9 +338,19 @@ export default function AdminMenuPage() {
         </Dialog>
       </div>
 
+      <form onSubmit={createCategory} className="flex gap-2 max-w-md">
+        <Input
+          value={categoryName}
+          onChange={(event) => setCategoryName(event.target.value)}
+          placeholder="Жаңа категория аты"
+          required
+        />
+        <Button type="submit" variant="outline">Категория қосу</Button>
+      </form>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map((item) => (
-          <Card key={item.id}>
+          <Card key={item.id} className={item.isActive ? '' : 'opacity-60'}>
             {item.image && (
               <div className="relative h-48 w-full">
                 <img
@@ -296,9 +366,9 @@ export default function AdminMenuPage() {
                   <CardTitle>{item.name}</CardTitle>
                   <p className="text-sm text-muted-foreground">{item.category.name}</p>
                 </div>
-                {!item.isActive && (
-                  <span className="text-xs bg-muted px-2 py-1 rounded">{t('inactive')}</span>
-                )}
+                <span className={`text-xs px-2 py-1 rounded ${item.isActive ? 'bg-primary/10' : 'bg-muted'}`}>
+                  {item.isActive ? 'Мәзірде' : 'Уақытша өшірулі'}
+                </span>
               </div>
             </CardHeader>
             <CardContent>
@@ -306,8 +376,23 @@ export default function AdminMenuPage() {
                 {item.description}
               </p>
               <div className="flex justify-between items-center">
-                <p className="text-lg font-bold">{item.price.toFixed(0)} ₸</p>
+                <p className="text-lg font-bold">
+                {item.price.toFixed(0)} ₸
+                {Number((item as MenuItem & { discountPercent?: number }).discountPercent) > 0 && (
+                  <span className="ml-2 text-sm text-primary">
+                    -{(item as MenuItem & { discountPercent?: number }).discountPercent}%
+                  </span>
+                )}
+              </p>
+              <p className="text-xs mt-1">{(item as MenuItem & { inStock?: boolean }).inStock === false ? 'Қорда жоқ' : 'Қорда бар'}</p>
                 <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => toggleActive(item)}
+                  >
+                    {item.isActive ? 'Өшіру' : 'Қосу'}
+                  </Button>
                   <Button
                     variant="outline"
                     size="sm"

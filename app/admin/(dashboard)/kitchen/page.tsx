@@ -8,7 +8,9 @@ import { Badge } from '@/components/ui/badge'
 import { format } from 'date-fns'
 import { ordersApi } from '@/lib/api-client'
 import { toast } from '@/hooks/use-toast'
-import { CheckCircle2, Clock, ChefHat, Play } from 'lucide-react'
+import { CheckCircle2, Clock, ChefHat } from 'lucide-react'
+import { useSession } from 'next-auth/react'
+import { canCook, canServe } from '@/lib/roles'
 
 interface Order {
   id: string
@@ -37,6 +39,10 @@ interface Order {
 export default function KitchenPage() {
   const t = useTranslations('admin.kitchen')
   const tCommon = useTranslations('admin.common')
+  const { data: session } = useSession()
+  const role = (session?.user as { role?: string } | undefined)?.role
+  const cook = canCook(role)
+  const serve = canServe(role)
   
   const [orders, setOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
@@ -53,8 +59,8 @@ export default function KitchenPage() {
       setLoading(true)
       const data = await ordersApi.getOrders()
       // Фильтруем заказы со статусом PAID (оплаченные, готовы к приготовлению) и COOKING (готовятся)
-      const kitchenOrders = data.filter((order: Order) => 
-        order.status === 'COOKING' || order.status === 'PAID'
+      const kitchenOrders = data.filter((order: Order) =>
+        ['NEW', 'PAID', 'CONFIRMED', 'COOKING', 'READY'].includes(order.status)
       )
       // Сортируем: сначала COOKING, потом PAID, затем по времени
       kitchenOrders.sort((a, b) => {
@@ -95,14 +101,13 @@ export default function KitchenPage() {
     }
   }, [tCommon])
 
-  const markAsReady = useCallback(async (orderId: string) => {
+  const markAsServed = useCallback(async (orderId: string) => {
     try {
-      await ordersApi.updateOrderStatus(orderId, 'READY')
+      await ordersApi.updateOrderStatus(orderId, 'COMPLETED')
       toast({
         title: tCommon('success'),
-        description: 'Тапсырыс дайын деп белгіленді',
+        description: 'Тапсырыс қонаққа берілді',
       })
-      // Удаляем заказ из списка
       setOrders(prev => prev.filter(order => order.id !== orderId))
     } catch (error: any) {
       toast({
@@ -113,10 +118,32 @@ export default function KitchenPage() {
     }
   }, [tCommon])
 
+  const markAsReady = useCallback(async (orderId: string) => {
+    try {
+      await ordersApi.updateOrderStatus(orderId, 'READY')
+      toast({
+        title: tCommon('success'),
+        description: 'Тапсырыс дайын деп белгіленді',
+      })
+      setOrders(prev => prev.map(order =>
+        order.id === orderId ? { ...order, status: 'READY' } : order
+      ))
+    } catch (error: any) {
+      toast({
+        title: tCommon('error'),
+        description: error.message || 'Тапсырыс статусын жаңарту сәтсіз аяқталды',
+        variant: 'destructive',
+      })
+    }
+  }, [tCommon])
+
+  const incoming = orders.filter((order) => order.status !== 'READY')
+  const readyOrders = orders.filter((order) => order.status === 'READY')
+
   // Группируем заказы по времени
   const groupedOrders = useMemo(() => {
     const groups: { [key: string]: Order[] } = {}
-    orders.forEach(order => {
+    incoming.forEach(order => {
       const time = format(new Date(order.placedAt), 'HH:mm')
       if (!groups[time]) {
         groups[time] = []
@@ -124,7 +151,7 @@ export default function KitchenPage() {
       groups[time].push(order)
     })
     return groups
-  }, [orders])
+  }, [incoming])
 
   if (loading) {
     return (
@@ -149,7 +176,8 @@ export default function KitchenPage() {
         </Badge>
       </div>
 
-      {orders.length === 0 ? (
+      <h2 className="text-2xl font-semibold">{t('incoming')}</h2>
+      {incoming.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center">
             <Clock className="h-16 w-16 mx-auto mb-4 text-muted-foreground opacity-50" />
@@ -226,7 +254,7 @@ export default function KitchenPage() {
 
                       {/* Кнопки действий */}
                       <div className="space-y-2">
-                        {order.status === 'PAID' && (
+                        {cook && ['NEW', 'PAID', 'CONFIRMED'].includes(order.status) && (
                           <Button
                             onClick={() => startCooking(order.id)}
                             className="w-full"
@@ -237,7 +265,7 @@ export default function KitchenPage() {
                             {t('startCooking')}
                           </Button>
                         )}
-                        {order.status === 'COOKING' && (
+                        {cook && order.status === 'COOKING' && (
                           <Button
                             onClick={() => markAsReady(order.id)}
                             className="w-full"
@@ -247,12 +275,58 @@ export default function KitchenPage() {
                             {t('markAsReady')}
                           </Button>
                         )}
+                        {serve && order.status === 'READY' && (
+                          <Button
+                            onClick={() => markAsServed(order.id)}
+                            className="w-full"
+                            size="lg"
+                          >
+                            <CheckCircle2 className="mr-2 h-5 w-5" />
+                            {t('markServed')}
+                          </Button>
+                        )}
                       </div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
             ))}
+        </div>
+      )}
+
+      <h2 className="text-2xl font-semibold">{t('readyToServe')}</h2>
+      {readyOrders.length === 0 ? (
+        <Card>
+          <CardContent className="py-8 text-center text-muted-foreground">
+            {t('noOrders')}
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+          {readyOrders.map((order) => (
+            <Card key={order.id} className="border-2 border-green-600">
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  {t('order')} #{order.id.slice(0, 8)}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="font-medium">
+                  {order.customer.firstName} {order.customer.lastName || ''}
+                </p>
+                {order.orderItems.map((item) => (
+                  <p key={item.id} className="text-sm">
+                    {item.menuItem.name} × {item.quantity}
+                  </p>
+                ))}
+                {serve && (
+                  <Button className="w-full" onClick={() => markAsServed(order.id)}>
+                    {t('markServed')}
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+          ))}
         </div>
       )}
     </div>
