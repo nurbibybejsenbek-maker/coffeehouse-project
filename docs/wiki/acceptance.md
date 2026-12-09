@@ -1,19 +1,21 @@
 # Қабылдау
 
-Стенд: 2026-11-13, 127.0.0.1:3000. Хаттама: [docs/qa/uat.md](../qa/uat.md). Сыртқы қолтаңба жоқ.
+Күні: 2026-11-13. Стенд: 127.0.0.1:3000. Бұл рөлдік тексеру. Сыртқы қолтаңба жоқ.
 
-| ID | Нәтиже |
-| --- | --- |
-| UAT-01 мәзір | өтті |
-| UAT-02 тіл | өтпеді. ru/en кілттері экранға шығады. Иесі: Элеонора |
-| UAT-03 себет | өтті |
-| UAT-04 тапсырыс нөмірі | өтті |
-| UAT-05 sandbox | ескертумен өтті |
-| UAT-06 бронь | тіл ескертуімен өтті |
-| UAT-07 асүй күйі | өтпеді. Төлем COMPLETED, тапсырыс CONFIRMED, асүй PAID және COOKING күтеді. DEF-11-01. Иесі: Нұрбибі |
-| UAT-08 пікір | бірден жария, S3 |
-| UAT-09 бос себет | өтті |
+Хаттама: [docs/qa/uat.md](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/docs/qa/uat.md). Толық есеп: [ЛЗ 11](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz11/LZ-11-CoffeeHouse.md).
 
-CI `main` бұтағында жасыл: [жүгіру 48043170660](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/actions/runs/48043170660).
+| ID | Нәтиже | Кім |
+| --- | --- | --- |
+| UAT-01 | Өтті. Мәзір, Ice Latte 1190 | Элеонора |
+| UAT-02 | Өтпеді. ru/en тапсырыс кілттері | Элеонора, [#29](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/29) |
+| UAT-03 | Өтті. Себет | Элеонора |
+| UAT-04 | Өтті. Тапсырыс нөмірі | Нұрбибі |
+| UAT-05 | Ескертумен өтті. Төлем күйі | Нұрбибі |
+| UAT-06 | Тіл ескертуімен өтті. Бронь | Элеонора |
+| UAT-07 | Өтпеді. Төлемнен кейін асүй басқа күй күтеді. DEF-11-01 | Нұрбибі, [#39](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/39) |
+| UAT-08 | Пікір бірден жария. S3 | Элеонора |
+| UAT-09 | Өтті. Бос себет 400 | Нұрбибі |
 
-Бір бет 2026-12-08: сары. Себебі UAT-02, UAT-07 және PostgreSQL хосты.
+CI: соңғы `main` жүгіруі сәтті, [CI #16](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/actions/runs/48050672090). Бұған дейін `main` ішінде құлаған жүгіру бар. Жасыл CI өндіріске шыққанын білдірмейді. Өндірістік шығару саны 0.
+
+Бір бет 2026-12-08: сары. Себебі P85 P50-ден екі апта кейін, UAT-02 және UAT-07 ашық, PostgreSQL хосты жоқ.

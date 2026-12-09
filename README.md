@@ -2,7 +2,27 @@
 
 A modern, responsive, and accessible coffee shop web application with public storefront and admin dashboard. Built with Next.js, TypeScript, Tailwind CSS, and PostgreSQL.
 
-Laboratory package for the 15 course assignments: [docs/submission-log.md](docs/submission-log.md). Five-minute portfolio: [docs/portfolio/README.md](docs/portfolio/README.md). Course wiki: [docs/wiki/about.md](docs/wiki/about.md).
+Laboratory package for the 15 course assignments: [laborotories/README.md](laborotories/README.md). Each lab report links from the [GitHub wiki](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/wiki/15-LZ). Submission log: [docs/submission-log.md](docs/submission-log.md). Five-minute portfolio: [docs/portfolio/README.md](docs/portfolio/README.md).
+
+| Lab | Report in `laborotories` |
+| --- | --- |
+| 1 | [Еңбек нарығы және сәтсіз жоба](laborotories/lz01/LZ-01-CoffeeHouse.md) |
+| 2 | [Жеткізу моделі және жұмыс кеңістігі](laborotories/lz02/LZ-02-CoffeeHouse.md) |
+| 3 | [Бизнес-кейс, қаржы және устав](laborotories/lz03/LZ-03-CoffeeHouse.md) |
+| 4 | [Story map, бэклог және NFR](laborotories/lz04/LZ-04-CoffeeHouse.md) |
+| 5 | [WBS, релиз, тәуелділік, RACI және capacity](laborotories/lz05/LZ-05-CoffeeHouse.md) |
+| 6 | [Мерзімнің ықтималдық болжамы](laborotories/lz06/LZ-06-CoffeeHouse.md) |
+| 7 | [Тәуекел, STRIDE және сәйкестік](laborotories/lz07/LZ-07-CoffeeHouse.md) |
+| 8 | [SoW, SLA және бюджет](laborotories/lz08/LZ-08-CoffeeHouse.md) |
+| 9 | [Екі спринт](laborotories/lz09/LZ-09-CoffeeHouse.md) |
+| 10 | [CI, DORA және кері қайтару](laborotories/lz10/LZ-10-CoffeeHouse.md) |
+| 11 | [Тест, қабылдау, инцидент, runbook](laborotories/lz11/LZ-11-CoffeeHouse.md) |
+| 12 | [Пікір ұсынысын өлшеу](laborotories/lz12/LZ-12-CoffeeHouse.md) |
+| 13 | [Жоба менеджерінің көмекшісі](laborotories/lz13/LZ-13-CoffeeHouse.md) |
+| 14 | [WSJF, бір бет және өзгеріс](laborotories/lz14/LZ-14-CoffeeHouse.md) |
+| 15 | [Қорғау, сабақ, түйіндеме](laborotories/lz15/LZ-15-CoffeeHouse.md) |
+
+A written report is not an external acceptance. Interviews in these files are role-play. UAT has no outside signature.
 
 ## Features
 

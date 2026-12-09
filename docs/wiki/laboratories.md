@@ -1,25 +1,27 @@
 # Лабораториялар
 
-Әр ЛЗ-ның артефактісі `main` бұтағында. Толық есеп `laborotories/lzNN/`. Қабылдау пакеті `docs/` ішінде.
+Толық кесте: [[15-LZ]]. Төменде әр ЛЗ-ның кодтағы қалтасы.
 
-| ЛЗ | Не тапсырылды | Артефакт | Issue |
+| ЛЗ | Есеп | Қалта | Issue |
 | --- | --- | --- | --- |
-| 1 | 10 вакансия, жиілік, құзырет, TSB, карточка | [docs/market/lz01.md](../market/lz01.md) | [#13](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/13) |
-| 2 | Үш кейс, ADR, екі қабылданбаған нұсқа | [docs/adr/0001-model-postavki.md](../adr/0001-model-postavki.md) | [#14](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/14) |
-| 3 | 3 жылдық TCO, ROI 1,02, нашар сценарий −0,22 | [docs/finance/business-case.md](../finance/business-case.md) | [#15](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/15) |
-| 4 | 18 тарих, 12 NFR | [docs/requirements/](../requirements/) | [#16](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/16) |
-| 5 | WBS, RACI, capacity 204 сағат | [docs/plan/wbs.md](../plan/wbs.md) | [#17](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/17) |
-| 6 | Монте-Карло, seed 42, P50 2026-12-14, P85 2026-12-28 | [docs/notebooks/monte_carlo.py](../notebooks/monte_carlo.py) | [#18](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/18) |
-| 7 | 20 тәуекел, STRIDE | [docs/security/](../security/) | [#19](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/19) |
-| 8 | SoW, SLA. Кірмейді: эквайринг, адалдық, POS | [docs/finance/sow-sla.md](../finance/sow-sla.md) | [#20](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/20) |
-| 9 | Екі спринт симуляциясы. Testing лимиті 2 | [docs/plan/sprints.md](../plan/sprints.md) | [#21](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/21) |
-| 10 | CI, DORA, кері қайтару | [docs/ops/release-dora.md](../ops/release-dora.md) | [#22](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/22) |
-| 11 | UAT 2026-11-13. UAT-02 және UAT-07 өтпеді | [docs/qa/uat.md](../qa/uat.md) | [#23](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/23) |
-| 12 | Ollama qwen2.5:3b, F1 0,797. Сайтқа қосылмаған | [docs/evals/README.md](../evals/README.md) | [#24](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/24) |
-| 13 | 24 тұжырымның 19-ы қате немесе жартылай. Таза үнем жоқ | [docs/ops/pm-assistant.md](../ops/pm-assistant.md) | [#25](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/25) |
-| 14 | WSJF. Бірінші: бронь қақтығысы 7,0. WIP 3 | [docs/portfolio/status.md](../portfolio/status.md) | [#26](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/26) |
-| 15 | Қорғау жинағы | [docs/portfolio/defense.md](../portfolio/defense.md) | [#27](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/27) |
+| 1 | [Еңбек нарығы және TSB](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz01/LZ-01-CoffeeHouse.md) | [laborotories/lz01](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz01) | [#13](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/13) |
+| 2 | [Жеткізу моделі және ADR-001](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz02/LZ-02-CoffeeHouse.md) | [laborotories/lz02](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz02) | [#14](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/14) |
+| 3 | [Бизнес-кейс және TCO](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz03/LZ-03-CoffeeHouse.md) | [laborotories/lz03](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz03) | [#15](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/15) |
+| 4 | [Story map және NFR](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz04/LZ-04-CoffeeHouse.md) | [laborotories/lz04](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz04) | [#16](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/16) |
+| 5 | [WBS, RACI және capacity](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz05/LZ-05-CoffeeHouse.md) | [laborotories/lz05](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz05) | [#17](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/17) |
+| 6 | [Монте-Карло](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz06/LZ-06-CoffeeHouse.md) | [laborotories/lz06](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz06) | [#18](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/18) |
+| 7 | [RAID және STRIDE](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz07/LZ-07-CoffeeHouse.md) | [laborotories/lz07](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz07) | [#19](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/19) |
+| 8 | [SoW, SLA және бюджет](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz08/LZ-08-CoffeeHouse.md) | [laborotories/lz08](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz08) | [#20](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/20) |
+| 9 | [Екі спринт](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz09/LZ-09-CoffeeHouse.md) | [laborotories/lz09](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz09) | [#21](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/21) |
+| 10 | [CI, DORA, кері қайтару](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz10/LZ-10-CoffeeHouse.md) | [laborotories/lz10](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz10) | [#22](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/22) |
+| 11 | [UAT және runbook](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz11/LZ-11-CoffeeHouse.md) | [laborotories/lz11](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz11) | [#23](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/23) |
+| 12 | [Пікір модерациясының пилоты](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz12/LZ-12-CoffeeHouse.md) | [laborotories/lz12](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz12) | [#24](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/24) |
+| 13 | [PM көмекшісі](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz13/LZ-13-CoffeeHouse.md) | [laborotories/lz13](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz13) | [#25](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/25) |
+| 14 | [WSJF және бір бет](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz14/LZ-14-CoffeeHouse.md) | [laborotories/lz14](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz14) | [#26](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/26) |
+| 15 | [Қорғау жинағы](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/blob/main/laborotories/lz15/LZ-15-CoffeeHouse.md) | [laborotories/lz15](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/tree/main/laborotories/lz15) | [#27](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/27) |
 
-ЛЗ 8, 9, 11, 12, 13 issue-лары жабылған. Қалған лаборатория issue-лары Review-да: артефакт бар, екінші адамның қолы қойылмаған.
+ЛЗ 8, 9, 11, 12, 13 issue-лары жабық. Қалған лаборатория issue-лары Review / Testing бағанында.
 
-User story: issue [#28](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/28)–[#45](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/45). Ашық қалғаны [#29](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/29) (US-02) және [#39](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/39) (US-12).
+User story: [#28](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/28)–[#45](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/45). Ашық қалғаны [#29](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/29) (US-02, тіл) және [#39](https://github.com/nurbibybejsenbek-maker/coffeehouse-project/issues/39) (US-12, асүй күйі).
+
+Қабылдау: [[Qabyldau]]
